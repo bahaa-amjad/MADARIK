@@ -13,7 +13,9 @@
 .top-navigation a[aria-current="page"]{background:rgba(255,255,255,.08)}
 .top-navigation a[aria-current="page"]::after{content:"";position:absolute;right:.58rem;left:.58rem;bottom:.12rem;height:2px;border-radius:2px;background:#64f5ff;box-shadow:0 0 7px #64f5ff,0 0 13px rgba(100,245,255,.8)}
 .top-navigation .nav-icon{width:1rem;height:1rem;flex:none}
-@media(max-width:768px){.top-navigation a{font-size:.72rem;padding:.4rem .48rem}header.fixed{padding:.8rem!important}}
+@media (max-width: 600px) {
+  header.fixed { padding: 8px !important; }
+}header.fixed{padding:.8rem!important}}
 </style>
 </head>
 <body class="bg-[#e8edf6]">
@@ -49,23 +51,74 @@
     </div>
     <!-- الجزء السفلي -->
     <nav class="top-navigation" aria-label="Main navigation">
-        <a href="Home.html" class="top-nav-link"><i data-lucide="house" class="nav-icon"></i><span>الرئيسية</span></a>
-        <a href="subjects.html" class="top-nav-link"><i data-lucide="book" class="nav-icon"></i><span>موادي</span></a>
-        <a href="madarik-aniqadh.html" class="top-nav-link"><i data-lucide="book-open" class="nav-icon"></i><span>مَدارك إنقاذ</span></a>
-        <a href="my-study-plan.html" class="top-nav-link" aria-current="page"><i data-lucide="clipboard-list" class="nav-icon"></i><span>خطتي الدراسية</span></a>
-        <a href="saved-items.html" class="top-nav-link"><i data-lucide="bookmark" class="nav-icon"></i><span>المحفوظات</span></a>
-        <a href="level-analysis.html" class="top-nav-link"><i data-lucide="chart-no-axes-column" class="nav-icon"></i><span>تحليل المستوى</span></a>
-        <a href="focus-mode.html" class="top-nav-link"><i data-lucide="target" class="nav-icon"></i><span>وضع التركيز</span></a>
-        <a href="curriculum-search.html" class="top-nav-link"><i data-lucide="search" class="nav-icon"></i><span>البحث في المنهاج</span></a>
-        <a href="challenges.html" class="top-nav-link"><i data-lucide="award" class="nav-icon"></i><span>التحديات</span></a>
-        <a href="madarik-lab.html" class="top-nav-link"><i data-lucide="flask-conical" class="nav-icon"></i><span>مختبر مَدارِك</span></a>
-        <a href="notifications.html" class="top-nav-link"><i data-lucide="bell" class="nav-icon"></i><span>الإشعارات</span></a>
-        <a href="smart-assistant.html" class="top-nav-link"><i data-lucide="message-square" class="nav-icon"></i><span>المساعد الذكي</span></a>
-        <a href="sponsorships.html" class="top-nav-link"><i data-lucide="users" class="nav-icon"></i><span>الرعايات</span></a>
-        <a href="development-roadmap.html" class="top-nav-link"><i data-lucide="map" class="nav-icon"></i><span>خارطة التطوير</span></a>
-        <a href="admin-dashboard.html" class="top-nav-link"><i data-lucide="layout-dashboard" class="nav-icon"></i><span>لوحة الإدارة</span></a>
-        <a href="personal-profile.html" class="top-nav-link"><i data-lucide="user-round" class="nav-icon"></i><span>الملف الشخصي</span></a>
-        <a href="scholarships.html" class="top-nav-link"><i data-lucide="graduation-cap" class="nav-icon"></i><span>المنح الدراسية</span></a>
+        <a href="Home.html" class="top-nav-link">
+          <i data-lucide="house" class="nav-icon"></i>
+          <span>الرئيسية</span>
+        </a>
+        <a href="subjects.html" class="top-nav-link">
+          <i data-lucide="book" class="nav-icon"></i>
+          <span>موادي</span>
+        </a>
+        <a href="madarik-aniqadh.html" class="top-nav-link">
+          <i data-lucide="book-open" class="nav-icon"></i>
+          <span>مَدارك إنقاذ</span>
+        </a>
+        <a href="my-study-plan.html" class="top-nav-link" aria-current="page">
+          <i data-lucide="clipboard-list" class="nav-icon"></i>
+          <span>خطتي الدراسية</span>
+        </a>
+        <a href="saved-items.html" class="top-nav-link">
+          <i data-lucide="bookmark" class="nav-icon"></i>
+          <span>المحفوظات</span>
+        </a>
+        <a href="level-analysis.html" class="top-nav-link">
+          <i data-lucide="chart-no-axes-column" class="nav-icon"></i>
+          <span>تحليل المستوى</span>
+        </a>
+        <a href="focus-mode.html" class="top-nav-link">
+          <i data-lucide="target" class="nav-icon"></i>
+          <span>وضع التركيز</span>
+        </a>
+        <a href="curriculum-search.html" class="top-nav-link">
+          <i data-lucide="search" class="nav-icon"></i>
+          <span>البحث في المنهاج</span>
+        </a>
+        <a href="challenges.html" class="top-nav-link">
+          <i data-lucide="award" class="nav-icon"></i>
+          <span>التحديات</span>
+        </a>
+        <a href="madarik-lab.html" class="top-nav-link">
+          <i data-lucide="flask-conical" class="nav-icon"></i>
+          <span>مختبر مَدارِك</span>
+        </a>
+        <a href="notifications.html" class="top-nav-link">
+          <i data-lucide="bell" class="nav-icon"></i>
+          <span>الإشعارات</span>
+        </a>
+        <a href="smart-assistant.html" class="top-nav-link">
+          <i data-lucide="message-square" class="nav-icon"></i>
+          <span>المساعد الذكي</span>
+        </a>
+        <a href="sponsorships.html" class="top-nav-link">
+          <i data-lucide="users" class="nav-icon"></i>
+          <span>الرعايات</span>
+        </a>
+        <a href="development-roadmap.html" class="top-nav-link">
+          <i data-lucide="map" class="nav-icon"></i>
+          <span>خارطة التطوير</span>
+        </a>
+        <a href="admin-dashboard.html" class="top-nav-link">
+          <i data-lucide="layout-dashboard" class="nav-icon"></i>
+          <span>لوحة الإدارة</span>
+        </a>
+        <a href="personal-profile.html" class="top-nav-link">
+          <i data-lucide="user-round" class="nav-icon"></i>
+          <span>الملف الشخصي</span>
+        </a>
+        <a href="scholarships.html" class="top-nav-link">
+          <i data-lucide="graduation-cap" class="nav-icon"></i>
+          <span>المنح الدراسية</span>
+        </a>
     </nav>
 </header>
     <script>lucide.createIcons();</script>
