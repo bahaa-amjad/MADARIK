@@ -1,3 +1,5 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
 function Header() {
     return (
         <header className="fixed top-0 left-0 right-0 z-10 p-3 bg-[oklch(55.4%_0.046_257.417)] text-white">
@@ -121,3 +123,5 @@ function Header() {
         </header>
     );
 }
+const root = createRoot(document.getElementById("header")!);
+root.render(<Header />);
