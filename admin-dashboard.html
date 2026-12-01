@@ -6,119 +6,92 @@
     <title>لوحة الإدارة | مَدارِك</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-<style>
-.top-navigation{display:flex;align-items:center;gap:.18rem;width:100%;margin-top:.55rem;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 0 .45rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
-.top-navigation a{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;gap:.35rem;padding:.42rem .58rem;border-radius:.5rem;color:#fff;text-decoration:none;font-size:.78rem;line-height:1.2;transition:background-color .18s ease,color .18s ease}
-.top-navigation a:hover{background:rgba(255,255,255,.13)}
-.top-navigation a[aria-current="page"]{background:rgba(255,255,255,.08)}
-.top-navigation a[aria-current="page"]::after{content:"";position:absolute;right:.58rem;left:.58rem;bottom:.12rem;height:2px;border-radius:2px;background:#64f5ff;box-shadow:0 0 7px #64f5ff,0 0 13px rgba(100,245,255,.8)}
-.top-navigation .nav-icon{width:1rem;height:1rem;flex:none}
-header.fixed{padding:.8rem!important}}
-</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
+    <script src="./Sticky-Header.js" defer></script>
 </head>
 <body class="bg-[#e8edf6]">
     
-    <header class="fixed top-0 left-0 right-0 z-10 p-6 bg-[oklch(55.4%_0.046_257.417)] text-white">
-
-    <!-- الجزء العلوي -->
-    <div class="flex justify-between items-center">
-
-        <!-- اسم الصفحة على اليمين -->
-        <div>
-            <span>مَدارِك /</span>
-            <span>لَوحتي الدراسية</span>
-        </div>
-
-        <!-- الأدوات على اليسار -->
-        <div class="flex items-center gap-4">
-
-            <div>
-                <input type="text" placeholder="ابحث عن مادة او درس...">
-            </div>
-
-
-            <div>
-                <!-- الإشعارات -->
-            </div>
-
-            <div>
-                <!-- الملف الشخصي -->
-            </div>
-
-        </div>
-    </div>
-    <!-- الجزء السفلي -->
-    <nav class="top-navigation" aria-label="Main navigation">
-        <a href="Home.html" class="top-nav-link">
-          <i data-lucide="house" class="nav-icon"></i>
-          <span>الرئيسية</span>
-        </a>
-        <a href="subjects.html" class="top-nav-link">
-          <i data-lucide="book" class="nav-icon"></i>
-          <span>موادي</span>
-        </a>
-        <a href="madarik-aniqadh.html" class="top-nav-link">
-          <i data-lucide="book-open" class="nav-icon"></i>
-          <span>مَدارك إنقاذ</span>
-        </a>
-        <a href="my-study-plan.html" class="top-nav-link">
-          <i data-lucide="clipboard-list" class="nav-icon"></i>
-          <span>خطتي الدراسية</span>
-        </a>
-        <a href="saved-items.html" class="top-nav-link">
-          <i data-lucide="bookmark" class="nav-icon"></i>
-          <span>المحفوظات</span>
-        </a>
-        <a href="level-analysis.html" class="top-nav-link">
-          <i data-lucide="chart-no-axes-column" class="nav-icon"></i>
-          <span>تحليل المستوى</span>
-        </a>
-        <a href="focus-mode.html" class="top-nav-link">
-          <i data-lucide="target" class="nav-icon"></i>
-          <span>وضع التركيز</span>
-        </a>
-        <a href="curriculum-search.html" class="top-nav-link">
-          <i data-lucide="search" class="nav-icon"></i>
-          <span>البحث في المنهاج</span>
-        </a>
-        <a href="challenges.html" class="top-nav-link">
-          <i data-lucide="award" class="nav-icon"></i>
-          <span>التحديات</span>
-        </a>
-        <a href="madarik-lab.html" class="top-nav-link">
-          <i data-lucide="flask-conical" class="nav-icon"></i>
-          <span>مختبر مَدارِك</span>
-        </a>
-        <a href="notifications.html" class="top-nav-link">
-          <i data-lucide="bell" class="nav-icon"></i>
-          <span>الإشعارات</span>
-        </a>
-        <a href="smart-assistant.html" class="top-nav-link">
-          <i data-lucide="message-square" class="nav-icon"></i>
-          <span>المساعد الذكي</span>
-        </a>
-        <a href="sponsorships.html" class="top-nav-link">
-          <i data-lucide="users" class="nav-icon"></i>
-          <span>الرعايات</span>
-        </a>
-        <a href="development-roadmap.html" class="top-nav-link">
-          <i data-lucide="map" class="nav-icon"></i>
-          <span>خارطة التطوير</span>
-        </a>
-        <a href="admin-dashboard.html" class="top-nav-link" aria-current="page">
-          <i data-lucide="layout-dashboard" class="nav-icon"></i>
-          <span>لوحة الإدارة</span>
-        </a>
-        <a href="personal-profile.html" class="top-nav-link">
-          <i data-lucide="user-round" class="nav-icon"></i>
-          <span>الملف الشخصي</span>
-        </a>
-        <a href="scholarships.html" class="top-nav-link">
-          <i data-lucide="graduation-cap" class="nav-icon"></i>
-          <span>المنح الدراسية</span>
-        </a>
-    </nav>
-</header>
+    <div id="header"></div>
     <script>lucide.createIcons();</script>
+    <div id="root"></div>
+    <script type="text/babel">
+        function AdminDashboard() {
+            const [subject, setSubject] = React.useState("الرياضيات");
+            const [question, setQuestion] = React.useState("");
+            const [topic, setTopic] = React.useState("");
+            const [items, setItems] = React.useState([
+                {name: "الرياضيات", type: "مادة", status: "منشور"},
+                {name: "الفيزياء", type: "مادة", status: "منشور"},
+                {name: "نموذج الاشتقاق", type: "سؤال", status: "منشور"},
+                {name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة"},
+                {name: "دولة مصر", type: "منهاج", status: "مفعل"}
+            ]);
+
+            function addQuestion(event) {
+                event.preventDefault();
+                if (question.trim() === "" || topic.trim() === "") return;
+                setItems([...items, {name: question, type: "سؤال - " + subject, status: "بانتظار المراجعة", topic: topic}]);
+                setQuestion("");
+                setTopic("");
+            }
+
+            return (
+                <main className="mt-40 p-6 text-gray-800">
+                    <h1 className="text-2xl font-bold mb-2">لوحة إدارة مدارك</h1>
+                    <p className="mb-6">إدارة المواد والأسئلة والملخصات</p>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div className="bg-white border p-4">المواد: 3</div>
+                        <div className="bg-white border p-4">الأسئلة: {248 + items.length - 5}</div>
+                        <div className="bg-white border p-4">ملخصات للمراجعة: 6</div>
+                        <div className="bg-white border p-4">الدول: 2</div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="bg-white border p-4">
+                            <h2 className="text-lg font-bold mb-4">إدارة المحتوى</h2>
+                            <table className="w-full text-right border-collapse">
+                                <thead className="bg-gray-200">
+                                    <tr>
+                                        <th className="border p-2">العنصر</th>
+                                        <th className="border p-2">النوع</th>
+                                        <th className="border p-2">الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {items.map((item, index) => (
+                                        <tr key={index}>
+                                            <td className="border p-2">{item.name}{item.topic && <div className="text-sm">{item.topic}</div>}</td>
+                                            <td className="border p-2">{item.type}</td>
+                                            <td className="border p-2">{item.status}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <form onSubmit={addQuestion} className="bg-white border p-4">
+                            <h2 className="text-lg font-bold mb-4">إضافة سؤال جديد</h2>
+                            <label className="block mb-2" htmlFor="subject">المادة</label>
+                            <select id="subject" className="border p-2 w-full mb-4" value={subject} onChange={e => setSubject(e.target.value)}>
+                                <option>الرياضيات</option>
+                                <option>الفيزياء</option>
+                            </select>
+                            <label className="block mb-2" htmlFor="question">عنوان السؤال</label>
+                            <input id="question" className="border p-2 w-full mb-4" value={question} onChange={e => setQuestion(e.target.value)} required />
+                            <label className="block mb-2" htmlFor="topic">الموضوع / الوحدة</label>
+                            <input id="topic" className="border p-2 w-full mb-4" value={topic} onChange={e => setTopic(e.target.value)} required />
+                            <button className="bg-blue-600 text-white p-2 w-full" type="submit">إضافة السؤال</button>
+                        </form>
+                    </div>
+                    <p className="text-sm text-gray-600 mt-4">البيانات تجريبية، والأسئلة المضافة لا تحفظ بعد تحديث الصفحة.</p>
+                </main>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(<AdminDashboard />);
+    </script>
 </body>
 </html>
