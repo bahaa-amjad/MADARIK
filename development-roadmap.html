@@ -1,16 +1,96 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خارطة التطوير | مَدارِك</title>
+    <title>تطوير مدارك</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
     <script src="./Sticky-Header.js" defer></script>
 </head>
 <body class="bg-[#e8edf6]">
-    
     <div id="header"></div>
-    <script>lucide.createIcons();</script>
+    <div id="root"></div>
+
+<script type="text/babel">
+    function Features(){
+        const [name,setName] = React.useState("");
+        const [features,setFeatures] = React.useState([
+            {name:"غرف دراسة جماعية", votes:86},
+            {name:"مؤقت بومودورو", votes:72},
+            {name:"الدراسة دون اتصال", votes:61},
+            {name:"مسابقات بين الطلاب", votes:45}
+        ]);
+
+        function vote(index){
+            let arr = [...features];
+            arr[index] = {
+                name: arr[index].name,
+                votes: arr[index].votes + 1
+            };
+        setFeatures(arr);
+        }
+
+    function addFeature(e){
+        e.preventDefault();
+        if(name.trim() === ""){
+            return;
+        }
+        setFeatures([...features,{name:name, votes:0}]);
+        setName("");
+    }
+
+        return (
+            <div className="mt-40 p-6">
+                <h1 className="text-2xl font-bold">تطوير مدارك</h1>
+                <p className="mb-6">شارك في تطوير المنصة</p>
+
+            <div className="grid grid-cols-3 gap-4 mb-5">
+                <div className="bg-white border p-4">ميزات أطلقت: 12</div>
+                <div className="bg-white border p-4">قيد التطوير: 4</div>
+                <div className="bg-white border p-4">المقترحات: {features.length}</div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-white border p-4">
+                    <h2 className="font-bold mb-4">الميزات المقترحة</h2>
+                    
+                    {features.map((f,i)=>(
+                        <div key={i} className="border p-3 mb-3">
+                            <h3 className="font-bold">{f.name}</h3>
+                            <p>عدد الأصوات: {f.votes}</p>
+                        <button onClick={()=>vote(i)} className="bg-blue-600 text-white p-2 mt-2">صوت</button>
+                        </div>
+                    ))}
+                </div>
+
+                <div>
+                    <div className="bg-white border p-4 mb-4">
+                        <h2 className="font-bold mb-3">حالات التطوير</h2>
+                        <p className="mb-2">مقترحة</p>
+                        <p className="text-blue-600 mb-2">قيد التصويت</p>
+                        <p className="text-yellow-600 mb-2">قيد التطوير</p>
+                        <p className="text-green-600">تم الإطلاق</p>
+                    </div>
+
+                <form onSubmit={addFeature} className="bg-white border p-4">
+                    <h2 className="font-bold mb-3">اقترح ميزة جديدة</h2>
+                    <input className="border p-2 w-full mb-3" placeholder="اسم الميزة"
+                        value={name} onChange={e=>setName(e.target.value)} required />
+
+                    <button type="submit" className="bg-blue-600 text-white p-2 w-full">إضافة الميزة</button>
+                </form>
+                </div>
+            </div>
+            </div>
+        );
+    }
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Features />);
+</script>
 </body>
 </html>
