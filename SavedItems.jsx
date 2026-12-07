@@ -80,9 +80,9 @@ function SavedItems({ bookmarks }) {
                     </ul>
                 ) : (
                     <div className="rounded-2xl border border-dashed border-[#b9cae6] bg-[#f7f9fd] px-4 py-8 text-center">
-                        <p className="font-bold">ما في نتائج</p>
+                        <p className="font-bold">محفوظاتك فارغة حاليًا</p>
                         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                            افتح إحدى المواد لتصفح الدروس والأسئلة والملخصات.
+                            افتح إحدى المواد واحفظ درسًا أو قسم الأسئلة أو الملخصات.
                         </p>
                         <a href={subjectsUrl} className="mt-4 inline-block rounded-xl bg-[#2459db] px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">
                             تصفّح المواد
