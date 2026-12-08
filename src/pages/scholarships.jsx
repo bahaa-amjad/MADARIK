@@ -4,38 +4,38 @@ export default function Scholarships() {
   const [show, setShow] = React.useState(false);
 
   return (
-    <main className="mt-40 p-6">
+    <main className="madarik-page mt-40 p-6">
       <div className="flex justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold">المنح الدراسية</h1>
-          <p>استكشف المنح وشروط التقديم لكل جامعة.</p>
+          <p className="madarik-muted">استكشف المنح وشروط التقديم لكل جامعة.</p>
         </div>
-        <a href="/Home.html" className="bg-blue-600 text-white p-3">
+        <a href="/Home.html" className="madarik-action p-3">
           العودة إلى الصفحة الرئيسية
         </a>
       </div>
 
       <div className="grid md:grid-cols-3 gap-4 mb-5">
-        <div className="bg-white border p-5">
-          <p className="text-yellow-600 mb-3">قيد الإعداد</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-warning mb-3">قيد الإعداد</p>
           <h2 className="font-bold mb-3">فرص حسب المعدل</h2>
           <p className="mb-4">عرض المنح المناسبة لمعدل الطالب والدولة.</p>
           <Link
             to="/react/admin-dashboard"
-            className="bg-blue-600 text-white p-2 inline-block"
+            className="madarik-action p-2 inline-block"
           >
             إدارة المحتوى
           </Link>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-gray-500 mb-3">قريباً</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">قريباً</p>
           <h2 className="font-bold mb-3">تقويم مواعيد المنح</h2>
           <p>عرض مواعيد بداية ونهاية التقديم للمنح الدراسية.</p>
-          <p className="mt-4 text-gray-500">لا توجد مواعيد حالياً</p>
+          <p className="mt-4 madarik-muted">لا توجد مواعيد حالياً</p>
         </div>
 
-        <div className="bg-white border p-5">
+        <div className="madarik-panel border p-5">
           <h2 className="font-bold mb-3">المنح المتوفرة</h2>
           <p>عدد المنح: 11</p>
           <p>منحة حقيقية: 1</p>
@@ -46,8 +46,8 @@ export default function Scholarships() {
       <h2 className="text-xl font-bold mb-4">الجامعات والمنح الدراسية</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تفوق</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-success mb-3">منحة تفوق</p>
           <h2 className="font-bold mb-3">جامعة النجاح الوطنية</h2>
           <p>الدولة: فلسطين - نابلس</p>
           <p className="mb-4">
@@ -58,7 +58,7 @@ export default function Scholarships() {
             id="toggle-terms"
             aria-expanded={show}
             onClick={() => setShow(!show)}
-            className="bg-blue-600 text-white p-2"
+            className="madarik-action p-2"
           >
             عرض شروط المنحة
           </button>
@@ -76,7 +76,7 @@ export default function Scholarships() {
                 href="https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 underline"
+                className="madarik-accent underline"
               >
                 الموقع الرسمي للمنحة
               </a>
@@ -84,8 +84,8 @@ export default function Scholarships() {
           )}
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة الأفق للعلوم</h2>
           <p>الدولة: الأردن</p>
           <p>المعدل المطلوب: 90%</p>
@@ -93,8 +93,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة للطلاب المتفوقين</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة المستقبل الدولية</h2>
           <p>الدولة: تركيا</p>
           <p>المعدل المطلوب: 85%</p>
@@ -102,8 +102,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة لدراسة الهندسة والتكنولوجيا</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة النور للمعرفة</h2>
           <p>الدولة: مصر</p>
           <p>المعدل المطلوب: 80%</p>
@@ -111,8 +111,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة لطلاب البكالوريوس</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة الريادة الرقمية</h2>
           <p>الدولة: ألمانيا</p>
           <p>المعدل المطلوب: 95%</p>
@@ -120,8 +120,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة لدراسة علوم الحاسوب</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة المعرفة الحديثة</h2>
           <p>الدولة: ماليزيا</p>
           <p>المعدل المطلوب: 85%</p>
@@ -129,8 +129,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة للطلاب الدوليين</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة الابتكار العالمية</h2>
           <p>الدولة: كندا</p>
           <p>المعدل المطلوب: 92%</p>
@@ -138,8 +138,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة للتخصصات العلمية</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة القمة الأكاديمية</h2>
           <p>الدولة: قطر</p>
           <p>المعدل المطلوب: 90%</p>
@@ -147,8 +147,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة للطلاب المتفوقين</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة التميز للعلوم</h2>
           <p>الدولة: السعودية</p>
           <p>المعدل المطلوب: 88%</p>
@@ -156,8 +156,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة لدراسة الهندسة</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة الجيل الجديد</h2>
           <p>الدولة: بريطانيا</p>
           <p>المعدل المطلوب: 93%</p>
@@ -165,8 +165,8 @@ export default function Scholarships() {
           <p className="mt-3">منحة لدراسة الذكاء الاصطناعي</p>
         </div>
 
-        <div className="bg-white border p-5">
-          <p className="text-green-600 mb-3">منحة تجريبية</p>
+        <div className="madarik-panel border p-5">
+          <p className="madarik-muted mb-3">منحة تجريبية</p>
           <h2 className="font-bold mb-3">جامعة الطموح التقنية</h2>
           <p>الدولة: الإمارات</p>
           <p>المعدل المطلوب: 85%</p>

@@ -43,8 +43,9 @@ export default function Header({
   return (
     <header
       ref={header}
-      className="fixed top-0 left-0 right-0 z-10 max-h-40 overflow-y-auto p-3 bg-[oklch(55.4%_0.046_257.417)] text-white"
+      className="fixed top-0 left-0 right-0 z-10 max-h-40 overflow-y-auto p-3 madarik-header"
     >
+      <link rel="stylesheet" href="/theme.css" precedence="madarik" />
       <div className="flex flex-wrap justify-between items-center gap-2">
         <div>
           <span>مَدارِك / </span>
@@ -65,7 +66,7 @@ export default function Header({
             <a
               href="/notifications.html"
               aria-label="الإشعارات"
-              className="block p-2 hover:bg-gray-600"
+              className="block p-2"
             >
               <i data-lucide="bell" className="w-4 h-4" aria-hidden="true"></i>
             </a>
@@ -75,7 +76,7 @@ export default function Header({
             <a
               href="/personal-profile.html"
               aria-label="الملف الشخصي"
-              className="block p-2 hover:bg-gray-600"
+              className="block p-2"
             >
               <i
                 data-lucide="user-round"
@@ -92,9 +93,7 @@ export default function Header({
       >
         {pages.map(([path, label]) => {
           const current = path === pathname;
-          const classes =
-            "block p-1 text-center " +
-            (current ? "bg-gray-600" : "hover:bg-gray-600");
+          const classes = "block p-1 text-center";
           return renderLink(path, label, classes, current);
         })}
       </nav>

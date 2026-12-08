@@ -33,33 +33,33 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="mt-40 p-6">
+    <main className="madarik-page mt-40 p-6">
       <h1 className="text-2xl font-bold">لوحة إدارة مدارك</h1>
 
-      <p className="mb-6">راجع المحتوى المنشور وأضف أسئلة للمراجعة.</p>
+      <p className="madarik-muted mb-6">راجع المحتوى المنشور وأضف أسئلة للمراجعة.</p>
 
       {/* Statistics */}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div className="bg-white border p-4">المواد: 3</div>
+        <div className="madarik-panel border p-4">المواد: 3</div>
 
-        <div className="bg-white border p-4">
+        <div className="madarik-panel border p-4">
           الأسئلة: <span id="question-count">{items.length + 243}</span>
         </div>
 
-        <div className="bg-white border p-4">ملخصات للمراجعة: 6</div>
+        <div className="madarik-panel border p-4">ملخصات للمراجعة: 6</div>
 
-        <div className="bg-white border p-4">الدول: 2</div>
+        <div className="madarik-panel border p-4">الدول: 2</div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">
         {/* Content Table */}
 
-        <div className="bg-white border p-4">
+        <div className="madarik-panel border p-4">
           <h2 className="font-bold mb-4">إدارة المحتوى</h2>
 
           <table className="w-full text-right">
-            <thead className="bg-gray-200">
+            <thead>
               <tr>
                 <th className="border p-2">العنصر</th>
                 <th className="border p-2">النوع</th>
@@ -77,7 +77,7 @@ export default function AdminDashboard() {
 
                   <td className="border p-2">{item.type}</td>
 
-                  <td className="border p-2">{item.status}</td>
+                  <td className="border p-2"><span className={item.status === "بانتظار المراجعة" ? "madarik-warning" : "madarik-success"}>{item.status}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -86,7 +86,7 @@ export default function AdminDashboard() {
 
         {/* Add Question Form */}
 
-        <form onSubmit={addQuestion} className="bg-white border p-4">
+        <form onSubmit={addQuestion} className="madarik-panel border p-4">
           <h2 className="font-bold mb-4">إضافة سؤال جديد</h2>
 
           <label htmlFor="subject">المادة</label>
@@ -121,13 +121,13 @@ export default function AdminDashboard() {
             required
           />
 
-          <button type="submit" className="bg-blue-600 text-white p-2 w-full">
+          <button type="submit" className="madarik-action p-2 w-full">
             أضف السؤال للمراجعة
           </button>
         </form>
       </div>
 
-      <p className="text-sm text-gray-600 mt-4">
+      <p className="text-sm madarik-muted mt-4">
         البيانات تجريبية ولا تحفظ بعد تحديث الصفحة.
       </p>
     </main>
