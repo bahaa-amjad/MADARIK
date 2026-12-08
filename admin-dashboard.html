@@ -1,215 +1,127 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>لوحة الإدارة | مدارك</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
 
     <script src="./Sticky-Header.js" defer></script>
-</head>
+  </head>
 
-<body class="bg-[#e8edf6]">
-
+  <body class="bg-[#e8edf6]">
     <div id="header"></div>
-    <div id="root"></div>
+    <div class="mt-40 p-6">
+      <h1 class="text-2xl font-bold">لوحة إدارة مدارك</h1>
 
-    <script type="text/babel">
+      <p class="mb-6">راجع المحتوى المنشور وأضف أسئلة للمراجعة.</p>
 
-        function AdminDashboard() {
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white border p-4">المواد: 3</div>
 
-            const [subject, setSubject] = React.useState("الرياضيات");
-            const [question, setQuestion] = React.useState("");
-            const [topic, setTopic] = React.useState("");
+        <div class="bg-white border p-4">الأسئلة: <span id="question-count">248</span></div>
 
-            const [items, setItems] = React.useState([
-                { name: "الرياضيات", type: "مادة", status: "منشور" },
-                { name: "الفيزياء", type: "مادة", status: "منشور" },
-                { name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
-                { name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
-                { name: "دولة مصر", type: "منهاج", status: "مفعل" }
-            ]);
+        <div class="bg-white border p-4">ملخصات للمراجعة: 6</div>
 
-            function addQuestion(e) {
+        <div class="bg-white border p-4">الدول: 2</div>
+      </div>
 
-                e.preventDefault();
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white border p-4">
+          <h2 class="font-bold mb-4">إدارة المحتوى</h2>
 
-                if (question.trim() === "" || topic.trim() === "") {
-                    return;
-                }
+          <table class="w-full text-right">
+            <thead class="bg-gray-200">
+              <tr>
+                <th class="border p-2">العنصر</th>
+                <th class="border p-2">النوع</th>
+                <th class="border p-2">الحالة</th>
+              </tr>
+            </thead>
 
-                const newQuestion = {
-                    name: question,
-                    type: "سؤال - " + subject,
-                    status: "بانتظار المراجعة",
-                    topic: topic
-                };
+            <tbody id="items">
+              <tr>
+                <td class="border p-2">الرياضيات</td>
+                <td class="border p-2">مادة</td>
+                <td class="border p-2">منشور</td>
+              </tr>
+              <tr>
+                <td class="border p-2">الفيزياء</td>
+                <td class="border p-2">مادة</td>
+                <td class="border p-2">منشور</td>
+              </tr>
+              <tr>
+                <td class="border p-2">نموذج الاشتقاق</td>
+                <td class="border p-2">سؤال</td>
+                <td class="border p-2">منشور</td>
+              </tr>
+              <tr>
+                <td class="border p-2">ملخص التفاضل</td>
+                <td class="border p-2">ملخص</td>
+                <td class="border p-2">بانتظار المراجعة</td>
+              </tr>
+              <tr>
+                <td class="border p-2">دولة مصر</td>
+                <td class="border p-2">منهاج</td>
+                <td class="border p-2">مفعل</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-                setItems([...items, newQuestion]);
+        <form id="add-question" class="bg-white border p-4">
+          <h2 class="font-bold mb-4">إضافة سؤال جديد</h2>
 
-                setQuestion("");
-                setTopic("");
-            }
+          <label for="subject">المادة</label>
 
-            return (
-                        
-                <div className="mt-40 p-6">
+          <select id="subject" class="border p-2 w-full mb-4">
+            <option>الرياضيات</option>
+            <option>الفيزياء</option>
+          </select>
 
-                    <h1 className="text-2xl font-bold">
-                        لوحة إدارة مدارك
-                    </h1>
+          <label for="question">عنوان السؤال</label>
 
-                    <p className="mb-6">
-                        إدارة المواد والأسئلة والملخصات
-                    </p>
+          <input id="question" class="border p-2 w-full mb-4" required />
 
-                    {/* Statistics */}
+          <label for="topic">الموضوع / الوحدة</label>
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <input id="topic" class="border p-2 w-full mb-4" required />
 
-                        <div className="bg-white border p-4">
-                            المواد: 3
-                        </div>
+          <button type="submit" class="bg-blue-600 text-white p-2 w-full">
+            أضف السؤال للمراجعة
+          </button>
+        </form>
+      </div>
 
-                        <div className="bg-white border p-4">
-                            الأسئلة: {items.length + 243}
-                        </div>
-
-                        <div className="bg-white border p-4">
-                            ملخصات للمراجعة: 6
-                        </div>
-
-                        <div className="bg-white border p-4">
-                            الدول: 2
-                        </div>
-
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-4">
-
-                        {/* Content Table */}
-
-                        <div className="bg-white border p-4">
-
-                            <h2 className="font-bold mb-4">
-                                إدارة المحتوى
-                            </h2>
-
-                            <table className="w-full text-right">
-
-                                <thead className="bg-gray-200">
-                                    <tr>
-                                        <th className="border p-2">العنصر</th>
-                                        <th className="border p-2">النوع</th>
-                                        <th className="border p-2">الحالة</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-
-                                    {items.map((item, index) => (
-
-                                        <tr key={index}>
-
-                                            <td className="border p-2">
-                                                {item.name}
-                                                <div>{item.topic}</div>
-                                            </td>
-
-                                            <td className="border p-2">
-                                                {item.type}
-                                            </td>
-
-                                            <td className="border p-2">
-                                                {item.status}
-                                            </td>
-
-                                        </tr>
-
-                                    ))}
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                        {/* Add Question Form */}
-
-                        <form onSubmit={addQuestion}
-                              className="bg-white border p-4">
-
-                            <h2 className="font-bold mb-4">
-                                إضافة سؤال جديد
-                            </h2>
-
-                            <label htmlFor="subject">المادة</label>
-
-                            <select
-                                id="subject"
-                                className="border p-2 w-full mb-4"
-                                value={subject}
-                                onChange={e => setSubject(e.target.value)}
-                            >
-                                <option>الرياضيات</option>
-                                <option>الفيزياء</option>
-                            </select>
-
-                            <label htmlFor="question">عنوان السؤال</label>
-
-                            <input
-                                id="question"
-                                className="border p-2 w-full mb-4"
-                                value={question}
-                                onChange={e => setQuestion(e.target.value)}
-                                required
-                            />
-
-                            <label htmlFor="topic">الموضوع / الوحدة</label>
-
-                            <input
-                                id="topic"
-                                className="border p-2 w-full mb-4"
-                                value={topic}
-                                onChange={e => setTopic(e.target.value)}
-                                required
-                            />
-
-                            <button
-                                type="submit"
-                                className="bg-blue-600 text-white p-2 w-full"
-                            >
-                                إضافة السؤال
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                    <p className="text-sm text-gray-600 mt-4">
-                        البيانات تجريبية ولا تحفظ بعد تحديث الصفحة.
-                    </p>
-
-                </div>
-            );
+      <p class="text-sm text-gray-600 mt-4">البيانات تجريبية ولا تحفظ بعد تحديث الصفحة.</p>
+    </div>
+    <script>
+      const form = document.getElementById("add-question");
+      const count = document.getElementById("question-count");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const subject = document.getElementById("subject");
+        const question = document.getElementById("question");
+        const topic = document.getElementById("topic");
+        if (!question.value.trim() || !topic.value.trim()) return;
+        const row = document.getElementById("items").insertRow();
+        for (const value of [
+          question.value.trim(),
+          "سؤال - " + subject.value,
+          "بانتظار المراجعة",
+        ]) {
+          const cell = row.insertCell();
+          cell.className = "border p-2";
+          cell.textContent = value;
         }
-
-        ReactDOM.createRoot(
-            document.getElementById("root")
-        ).render(<AdminDashboard />);
-
-        document.addEventListener("DOMContentLoaded", function () {
-            lucide.createIcons();
-        });
-
+        const unit = document.createElement("div");
+        unit.textContent = topic.value.trim();
+        row.cells[0].append(unit);
+        count.textContent = String(Number(count.textContent) + 1);
+        question.value = topic.value = "";
+      });
     </script>
-
-</body>
+  </body>
 </html>

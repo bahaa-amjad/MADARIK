@@ -1,0 +1,286 @@
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+
+const kindLabels = {
+    subject: "مادة",
+    unit: "وحدة",
+    papers: "أسئلة السنوات",
+    summaries: "ملخصات",
+    question: "سؤال",
+};
+
+const subjectsUrl = "./subjects.html";
+
+const searchUrl = "./curriculum-search.html";
+const cardClass = "rounded-[20px] border border-line bg-panel";
+const buttonClass = "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent-soft px-4 py-2 text-sm font-bold text-accent hover:underline";
+const inputClass = "w-full rounded-xl border border-line bg-soft px-4 py-3 text-sm focus:border-accent focus:outline-none";
+
+const steps = [
+    "احفظ درسًا أو وحدة من موادي",
+    "افتح عنصرًا محفوظًا لمراجعته",
+    "صدّر قائمة المحفوظات أو نظّم مراجعتك",
+];
+
+function readText(key, fallback) {
+    try {
+        return localStorage.getItem(key) || fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function readObject(key) {
+    try {
+        return JSON.parse(readText(key, "{}")) || {};
+    } catch {
+        return {};
+    }
+}
+
+function saveText(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // تظل الصفحة قابلة للاستخدام إذا كان التخزين مغلقًا.
+    }
+}
+
+function downloadBookmarks(bookmarks) {
+    const lines = bookmarks.map((item, index) => {
+        const subject = item.subject ? " — " + item.subject : "";
+        return (index + 1) + ". " + item.title + subject;
+    });
+    const text = "محفوظاتي في مَدارك\n\n" + (lines.join("\n") || "لا توجد محفوظات بعد");
+    const file = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "madarek-bookmarks.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function ReviewOverview({ bookmarks, attempts }) {
+    const currentSubject = readText("m-selected-subject", "رياضيات");
+    const counts = [
+        [bookmarks.length, "عنصر محفوظ"],
+        [bookmarks.filter((item) => item.subject === currentSubject).length, "من المادة الحالية"],
+        [attempts.filter((attempt) => attempt?.correct === false).length, "إجابات للمراجعة"],
+    ];
+
+    return (
+        <section aria-label="مكتبة المراجعة الشخصية" className="mb-[18px] grid gap-[18px] min-[950px]:grid-cols-[1.2fr_1fr]">
+            <div className="flex items-start gap-4 rounded-[20px] border border-line bg-linear-to-bl from-accent-soft to-panel p-5 sm:p-[26px]">
+                <span aria-hidden="true" className="grid size-[56px] shrink-0 place-items-center rounded-2xl border border-line bg-panel text-2xl">🔖</span>
+                <div className="min-w-0">
+                    <h2 className="text-lg font-bold">مكتبة المراجعة الشخصية</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">حوّل المحفوظات من قائمة روابط إلى جلسة مراجعة منظمة، مع تصدير قائمة مصادر قابلة للاستخدام.</p>
+                    <p className="mt-3 text-xs font-bold text-accent sm:text-sm">المصادر تبدأ فارغة وتزداد حين تحفظ شيئًا.</p>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                {counts.map(([count, label]) => (
+                    <div key={label} className={cardClass + " flex min-h-26 flex-col items-center justify-center gap-2 px-2 py-4 text-center min-[950px]:min-h-[146px]"}>
+                        <strong className="text-2xl tabular-nums sm:text-3xl">{count}</strong>
+                        <span className="text-xs leading-relaxed text-muted sm:text-sm">{label}</span>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+function ReviewTools({ bookmarks }) {
+    const [notes, setNotes] = useState(() => {
+        const saved = readObject("m-depth-work").saved || {};
+        return {
+            checks: Array.isArray(saved.checks) ? saved.checks : [],
+            goal: saved.goal || "",
+            note: saved.note || "",
+        };
+    });
+    const completed = steps.filter((_, index) => notes.checks[index]).length;
+
+    function updateNotes(name, value) {
+        const updated = { ...notes, [name]: value };
+        setNotes(updated);
+        const work = readObject("m-depth-work");
+        saveText("m-depth-work", JSON.stringify({ ...work, saved: updated }));
+    }
+
+    function toggleStep(index) {
+        const checks = [...notes.checks];
+        checks[index] = !checks[index];
+        updateNotes("checks", checks);
+    }
+
+    return (
+        <div className="mb-[18px] grid gap-[18px] min-[950px]:grid-cols-[1.25fr_1fr]">
+            <section className={cardClass + " p-4 sm:p-[22px]"}>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h2 className="font-bold">خطوات استخدام الصفحة</h2>
+                    <span className="rounded-lg bg-soft px-3 py-1.5 text-sm font-bold text-muted">{completed} / {steps.length} خطوة</span>
+                </div>
+                <p className="mb-4 mt-1 text-sm leading-relaxed text-muted">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
+
+                <div className="grid gap-2.5">
+                    {steps.map((step, index) => (
+                        <label key={step} className="flex min-h-[53px] cursor-pointer items-center gap-3 rounded-xl border border-line bg-soft px-4 py-3 text-sm">
+                            <input type="checkbox" checked={Boolean(notes.checks[index])} onChange={() => toggleStep(index)} className="size-4 accent-blue-600" />
+                            <span className={notes.checks[index] ? "text-muted line-through" : ""}>{step}</span>
+                        </label>
+                    ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                    <a href={subjectsUrl} className={buttonClass}>فتح موادي <span aria-hidden="true" dir="ltr">‹</span></a>
+                    <a href={searchUrl} className={buttonClass}>بحث عن درس <span aria-hidden="true" dir="ltr">‹</span></a>
+                </div>
+
+                <div className="mt-[18px] border-t border-line pt-4">
+                    <h3 className="font-bold">قائمة المراجعة</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">يمكن تصدير أسماء العناصر المحفوظة كملف نصي، أو العودة لحفظ المزيد.</p>
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                        <button type="button" onClick={() => downloadBookmarks(bookmarks)} className={buttonClass}>
+                            <span aria-hidden="true">📥</span> تصدير المحفوظات
+                        </button>
+                        <a href={subjectsUrl} className="inline-flex min-h-10 items-center rounded-xl border border-line bg-panel px-4 py-2 text-sm font-bold hover:underline">إضافة مصدر جديد</a>
+                    </div>
+                </div>
+            </section>
+
+            <section className={cardClass + " p-4 sm:p-[22px]"}>
+                <h2 className="font-bold">هدفي في هذا القسم</h2>
+                <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
+                <label htmlFor="saved-goal" className="mb-1 block text-sm text-muted">هدفي لهذا الأسبوع</label>
+                <input id="saved-goal" value={notes.goal} onChange={(event) => updateNotes("goal", event.target.value)} maxLength={130} placeholder="مثال: أراجع 3 عناصر" className={inputClass} />
+
+                <label htmlFor="saved-note" className="mb-1 mt-4 block text-sm text-muted">ملاحظاتي</label>
+                <textarea id="saved-note" value={notes.note} onChange={(event) => updateNotes("note", event.target.value)} maxLength={600} rows={4} placeholder="اكتب ملاحظة قصيرة..." className={inputClass} />
+                <p className="mt-3 text-sm leading-relaxed text-muted">الملاحظات شخصية وتجريبية، لا تظهر للطلاب الآخرين.</p>
+            </section>
+        </div>
+    );
+}
+
+function SavedItem({ item }) {
+    const [showMessage, setShowMessage] = useState(false);
+    const date = new Date(item.added);
+    const savedDate = item.added && !Number.isNaN(date.getTime())
+        ? date.toLocaleDateString("ar-PS")
+        : "";
+    const details = [item.subject, kindLabels[item.kind] || "مصدر", savedDate]
+        .filter(Boolean)
+        .join(" · ");
+    const openClass = "w-fit rounded-xl bg-accent-soft px-4 py-2 text-sm font-bold text-accent hover:underline";
+
+    return (
+        <li className="border-b border-line py-4 last:border-b-0">
+            <div className="flex flex-wrap items-center gap-3">
+                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-lg text-accent">▤</span>
+                <div className="min-w-0 flex-1 basis-36">
+                    <h3 className="break-words font-bold">{item.title}</h3>
+                    <p className="mt-1 break-words text-sm text-muted">{details}</p>
+                </div>
+                {item.kind === "subject" ? (
+                    <a className={openClass} href={subjectsUrl}>فتح</a>
+                ) : (
+                    <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>
+                )}
+            </div>
+            {showMessage && (
+                <p role="status" className="mt-3 rounded-xl bg-soft px-4 py-2 text-sm text-ink">ما في نتائج</p>
+            )}
+        </li>
+    );
+}
+
+function SavedItems({ bookmarks, attempts }) {
+    return (
+        <>
+            <header className="mb-[22px] flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <div>
+                    <p className="text-sm font-bold text-accent">مصادري / المحفوظات</p>
+                    <h1 className="mt-2 text-3xl font-bold">محفوظاتي</h1>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                        مراجعات ومواد وأسئلة تحفظها من داخل صفحة المادة أو البحث، وتجد المنشورات المحفوظة داخل منتدى الطلاب.
+                    </p>
+                </div>
+                <span className="rounded-lg bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent">
+                    {bookmarks.length} محفوظ
+                </span>
+            </header>
+
+            <ReviewOverview bookmarks={bookmarks} attempts={attempts} />
+            <ReviewTools bookmarks={bookmarks} />
+
+            <section aria-labelledby="saved-list-title" className="rounded-2xl border border-line bg-panel p-4 shadow-sm sm:p-6">
+                <h2 id="saved-list-title" className="mb-4 text-lg font-bold">المحتوى المحفوظ</h2>
+                {bookmarks.length ? (
+                    <ul>
+                        {bookmarks.map((item, index) => <SavedItem key={item.id ?? index} item={item} />)}
+                    </ul>
+                ) : (
+                    <div className="rounded-2xl border border-dashed border-line bg-soft px-4 py-8 text-center">
+                        <p className="font-bold">محفوظاتك فارغة حاليًا</p>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">
+                            افتح إحدى المواد واحفظ درسًا أو قسم الأسئلة أو الملخصات.
+                        </p>
+                        <a href={subjectsUrl} className="mt-4 inline-block rounded-xl bg-[#2459db] px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">
+                            تصفّح المواد
+                        </a>
+                    </div>
+                )}
+            </section>
+        </>
+    );
+}
+
+function setupTopBar() {
+    const themeButton = document.getElementById("saved-theme");
+
+    function showTheme(dark) {
+        document.documentElement.classList.toggle("saved-dark", dark);
+        themeButton.setAttribute("aria-pressed", String(dark));
+    }
+
+    showTheme(readText("m-theme", "light") === "dark");
+    themeButton.addEventListener("click", () => {
+        const dark = !document.documentElement.classList.contains("saved-dark");
+        showTheme(dark);
+        saveText("m-theme", dark ? "dark" : "light");
+    });
+
+    const rewards = readObject("m-rewards-v1");
+    document.getElementById("saved-cups").textContent = Number(rewards.cups) || 0;
+    document.getElementById("saved-gold").textContent = Number(rewards.gold) || 0;
+    const rewardsButton = document.getElementById("saved-rewards");
+    const message = document.getElementById("saved-rewards-message");
+    rewardsButton.addEventListener("click", () => {
+        message.hidden = false;
+        message.textContent = "ما في نتائج";
+        rewardsButton.setAttribute("aria-expanded", "true");
+    });
+
+    const profile = readObject("m-profile");
+    if (typeof profile.name === "string" && profile.name.trim()) {
+        const name = profile.name.trim();
+        document.getElementById("saved-student").textContent = name;
+        document.getElementById("saved-avatar").textContent = name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("");
+    }
+    const country = readText("m-country", "فلسطين");
+    const track = readText("m-track", "علمي");
+    document.getElementById("saved-track").textContent = country + " • " + track;
+    window.lucide?.createIcons();
+}
+
+setupTopBar();
+const data = readObject("m-features-v1");
+const bookmarks = Array.isArray(data.bookmarks)
+    ? data.bookmarks.filter((item) => item && typeof item.title === "string")
+    : [];
+const attempts = Array.isArray(data.attempts) ? data.attempts : [];
+const container = document.getElementById("saved-items-root");
+createRoot(container).render(<SavedItems bookmarks={bookmarks} attempts={attempts} />);
