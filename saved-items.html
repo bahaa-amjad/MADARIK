@@ -46,14 +46,15 @@
     </style>
 </head>
 <body class="min-h-screen bg-page font-sans text-ink">
-    <div id="header"></div>
-
-    <div class="mx-auto max-w-[1600px] px-4 pb-3 pt-44 sm:px-8">
+    <div class="mx-auto max-w-[1600px] px-4 pb-3 pt-5 sm:px-8 sm:pt-[30px]">
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-            <div class="text-sm">
-                <span class="text-muted">مَدارك <span class="mx-2">/</span></span>
-                <strong class="text-base">المحفوظات</strong>
-            </div>
+            <details class="relative">
+                <summary class="cursor-pointer list-none rounded-lg text-sm [&::-webkit-details-marker]:hidden" aria-label="المحفوظات، افتح قائمة تنقل مَدارك">
+                    <span class="text-muted">مَدارك <span class="mx-2">/</span></span>
+                    <strong class="text-base">المحفوظات</strong>
+                </summary>
+                <div id="header" class="absolute start-0 top-full z-20 mt-3 w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-xl shadow-lg [&_header]:static [&_header]:max-h-none"></div>
+            </details>
 
             <div class="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:gap-4">
                 <form action="./curriculum-search.html" class="flex h-[52px] w-full items-center gap-2 rounded-2xl border border-line bg-panel px-3 sm:w-[318px]">

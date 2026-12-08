@@ -1,18 +1,127 @@
-import { BrowserRouter, Routes, Route } from "react-router";
+import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  Navigate,
+  Link,
+} from "react-router";
 import Subjects from "./pages/Subjects";
 import SmartAssistant from "./pages/SmartAssistant";
 import Challenges from "./pages/Challenges";
 
-function App() {
+import Header from "./pages/Sticky-Header.jsx";
+import Scholarships from "./pages/scholarships.jsx";
+import AdminDashboard from "./pages/admin-dashboard.jsx";
+import DevelopmentRoadmap from "./pages/development-roadmap.jsx";
+
+const documents = [
+  "curriculum-search.html",
+  "focus-mode.html",
+  "Home.html",
+  "level-analysis.html",
+  "madarik-aniqadh.html",
+  "madarik-lab.html",
+  "my-study-plan.html",
+  "notifications.html",
+  "personal-profile.html",
+  "saved-items.html",
+  "sponsorships.html",
+];
+
+function OpenDocument({ file }: { file: string }) {
+  const { search, hash } = useLocation();
+  const url = "/" + file + search + hash;
+  useEffect(() => {
+    window.location.replace(url);
+  }, [url]);
+  return <a href={url}>فتح الصفحة</a>;
+}
+
+function PageRoutes() {
+  const { pathname, search, hash } = useLocation();
+
   return (
-    <BrowserRouter>
+    <>
+      <div id="header">
+        <Header
+          pathname={pathname}
+          renderLink={(
+            path: string,
+            label: string,
+            classes: string,
+            current: boolean,
+          ) =>
+            path.startsWith("/react/") ? (
+              <Link
+                key={path}
+                to={path}
+                className={classes}
+                aria-current={current ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            ) : (
+              <a key={path} href={path} className={classes}>
+                {label}
+              </a>
+            )
+          }
+        />
+      </div>
       <Routes>
+        <Route path="/react/scholarships" element={<Scholarships />} />
+        <Route path="/react/admin-dashboard" element={<AdminDashboard />} />
+        <Route
+          path="/react/development-roadmap"
+          element={<DevelopmentRoadmap />}
+        />
+        {["scholarships", "admin-dashboard", "development-roadmap"].map(
+          (name) => (
+            <Route
+              key={name}
+              path={"/" + name}
+              element={
+                <Navigate
+                  to={"/react/" + name + search + hash}
+                  replace
+                />
+              }
+            />
+          ),
+        )}
+
+        <Route path="/" element={<OpenDocument file="Home.html" />} />
+        <Route path="/index.html" element={<OpenDocument file="Home.html" />} />
         <Route path="/react/subjects" element={<Subjects />} />
         <Route path="/react/smart-assistant" element={<SmartAssistant />} />
         <Route path="/react/challenges" element={<Challenges />} />
+        {documents.map((file) => (
+          <Route
+            key={file}
+            path={"/" + file.slice(0, -5).toLowerCase()}
+            element={<OpenDocument file={file} />}
+          />
+        ))}
+        <Route
+          path="*"
+          element={
+            <main className="mt-40 p-6">
+              <h1>الصفحة غير موجودة</h1>
+              <a href="/Home.html">العودة إلى الرئيسية</a>
+            </main>
+          }
+        />
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <PageRoutes />
+    </BrowserRouter>
+  );
+}

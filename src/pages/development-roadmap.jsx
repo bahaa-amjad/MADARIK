@@ -1,0 +1,94 @@
+import React from "react";
+export default function Features() {
+  const [name, setName] = React.useState("");
+  const [features, setFeatures] = React.useState([
+    { name: "غرف دراسة جماعية", votes: 86 },
+    { name: "مؤقت بومودورو", votes: 72 },
+    { name: "الدراسة دون اتصال", votes: 61 },
+    { name: "مسابقات بين الطلاب", votes: 45 },
+  ]);
+
+  function vote(index) {
+    let arr = [...features];
+    arr[index] = {
+      name: arr[index].name,
+      votes: arr[index].votes + 1,
+    };
+    setFeatures(arr);
+  }
+
+  function addFeature(e) {
+    e.preventDefault();
+    if (name.trim() === "") {
+      return;
+    }
+    setFeatures([...features, { name: name, votes: 0 }]);
+    setName("");
+  }
+
+  return (
+    <main className="mt-40 p-6">
+      <h1 className="text-2xl font-bold">تطوير مدارك</h1>
+      <p className="mb-6">
+        اقترح ميزة لمدارك أو صوّت للميزة التي تود استخدامها.
+      </p>
+
+      <div className="grid grid-cols-3 gap-4 mb-5">
+        <div className="bg-white border p-4">ميزات أُطلقت: 12</div>
+        <div className="bg-white border p-4">قيد التطوير: 4</div>
+        <div className="bg-white border p-4">
+          المقترحات: <span id="proposal-count">{features.length}</span>
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        <div className="bg-white border p-4">
+          <h2 className="font-bold mb-4">الميزات المقترحة</h2>
+
+          <div id="features">
+            {features.map((f, i) => (
+              <div key={i} className="border p-3 mb-3">
+                <h3 className="font-bold">{f.name}</h3>
+                <p>
+                  عدد الأصوات: <span>{f.votes}</span>
+                </p>
+                <button
+                  onClick={() => vote(i)}
+                  className="bg-blue-600 text-white p-2 mt-2"
+                >
+                  صوّت لهذه الميزة
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="bg-white border p-4 mb-4">
+            <h2 className="font-bold mb-3">حالات التطوير</h2>
+            <p className="mb-2">مقترحة</p>
+            <p className="text-blue-600 mb-2">قيد التصويت</p>
+            <p className="text-yellow-600 mb-2">قيد التطوير</p>
+            <p className="text-green-600">تم الإطلاق</p>
+          </div>
+
+          <form onSubmit={addFeature} className="bg-white border p-4">
+            <h2 className="font-bold mb-3">اقترح ميزة جديدة</h2>
+            <input
+              className="border p-2 w-full mb-3"
+              id="feature-name"
+              placeholder="اسم الميزة"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+
+            <button type="submit" className="bg-blue-600 text-white p-2 w-full">
+              إضافة الميزة
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  );
+}
