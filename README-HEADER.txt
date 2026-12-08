@@ -1,3 +1,2 @@
-لتشغيل مدارك، افتح مجلد المشروع ونفّذ npm ci ثم npm run dev.
-لتعديل قائمة التنقّل المشتركة افتح Sticky-Header.js.
-تستخدم صفحات HTML العنصر <div id="header"></div> مع تحميل Sticky-Header.js بخاصية defer.
+لتشغيل مدارك افتح مجلد المشروع ونفّذ npm ci ثم npm run dev.
+الهيدر المشترك في src/pages/Sticky-Header.jsx. تستخدمه صفحات React مباشرة. حدّث نسخته لصفحات HTML بتنفيذ npm run build:header، أو شغّل npm run watch:header أثناء التعديل.

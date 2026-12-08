@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { readdirSync, readFileSync } from "node:fs";
 
 const legacyPaths = new Map(
-  ["subjects", "challenges", "smart-assistant"].map((name) => [
+  ["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships"].map((name) => [
     "/" + name + ".html",
     "/react/" + name,
   ]),

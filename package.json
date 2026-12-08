@@ -8,7 +8,11 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:saved-items": "esbuild SavedItems.jsx --bundle --jsx=automatic --minify --outfile=saved-items.js",
     "check:types": "tsc --noEmit",
-    "build": "vite build"
+    "build": "vite build",
+    "build:header": "esbuild src/header-entry.jsx --bundle --jsx=automatic --minify --outfile=Sticky-Header.js",
+    "watch:header": "esbuild src/header-entry.jsx --bundle --jsx=automatic --minify --outfile=Sticky-Header.js --watch",
+    "predev": "npm run build:header",
+    "prebuild": "npm run build:header"
   },
   "repository": {
     "type": "git",

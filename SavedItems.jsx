@@ -10,8 +10,21 @@ const kindLabels = {
 };
 
 const subjectsUrl = "./subjects.html";
-
 const searchUrl = "./curriculum-search.html";
+const featureKey = "m-features-v1";
+
+// أسماء المواد كما تظهر في صفحة موادي.
+const subjectNames = [
+    "رياضيات",
+    "فيزياء",
+    "كيمياء",
+    "العلوم الحياتية",
+    "اللغة العربية",
+    "اللغة الإنجليزية",
+    "التربية الإسلامية",
+    "تكنولوجيا المعلومات",
+];
+
 const cardClass = "rounded-[20px] border border-line bg-panel";
 const buttonClass = "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent-soft px-4 py-2 text-sm font-bold text-accent hover:underline";
 const inputClass = "w-full rounded-xl border border-line bg-soft px-4 py-3 text-sm focus:border-accent focus:outline-none";
@@ -41,9 +54,18 @@ function readObject(key) {
 function saveText(key, value) {
     try {
         localStorage.setItem(key, value);
+        return true;
     } catch {
-        // تظل الصفحة قابلة للاستخدام إذا كان التخزين مغلقًا.
+        return false;
     }
+}
+
+function getBookmarks(data) {
+    if (!Array.isArray(data.bookmarks)) {
+        return [];
+    }
+
+    return data.bookmarks.filter((item) => item && typeof item.title === "string");
 }
 
 function downloadBookmarks(bookmarks) {
@@ -165,7 +187,7 @@ function ReviewTools({ bookmarks }) {
     );
 }
 
-function SavedItem({ item }) {
+function SavedItem({ item, onRemove }) {
     const [showMessage, setShowMessage] = useState(false);
     const date = new Date(item.added);
     const savedDate = item.added && !Number.isNaN(date.getTime())
@@ -184,11 +206,16 @@ function SavedItem({ item }) {
                     <h3 className="break-words font-bold">{item.title}</h3>
                     <p className="mt-1 break-words text-sm text-muted">{details}</p>
                 </div>
-                {item.kind === "subject" ? (
-                    <a className={openClass} href={subjectsUrl}>فتح</a>
-                ) : (
-                    <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>
-                )}
+                <div className="flex flex-wrap gap-2">
+                    {item.kind === "subject" ? (
+                        <a className={openClass} href={subjectsUrl}>فتح</a>
+                    ) : (
+                        <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>
+                    )}
+                    <button type="button" className="cursor-pointer rounded-xl border border-line px-4 py-2 text-sm font-bold hover:bg-soft" onClick={() => onRemove(item)}>
+                        إزالة
+                    </button>
+                </div>
             </div>
             {showMessage && (
                 <p role="status" className="mt-3 rounded-xl bg-soft px-4 py-2 text-sm text-ink">ما في نتائج</p>
@@ -197,7 +224,134 @@ function SavedItem({ item }) {
     );
 }
 
-function SavedItems({ bookmarks, attempts }) {
+function SavedLibrary({ bookmarks, onRemove }) {
+    const [selectedSubject, setSelectedSubject] = useState("");
+    const filters = ["", ...subjectNames];
+
+    // نضيف المواد المحفوظة من المسارات الدراسية الأخرى أيضًا.
+    for (const item of bookmarks) {
+        if (item.subject && !filters.includes(item.subject)) {
+            filters.push(item.subject);
+        }
+    }
+    if (selectedSubject && !filters.includes(selectedSubject)) {
+        filters.push(selectedSubject);
+    }
+
+    const visibleBookmarks = selectedSubject
+        ? bookmarks.filter((item) => item.subject === selectedSubject)
+        : bookmarks;
+
+    return (
+        <section aria-labelledby="saved-list-title" className={cardClass + " p-4 sm:p-[22px]"}>
+            <h2 id="saved-list-title" className="mb-4 text-lg font-bold">المحتوى المحفوظ</h2>
+            <div role="group" aria-label="تصفية المحفوظات حسب المادة" className="mb-4 flex flex-wrap gap-2">
+                {filters.map((subject) => (
+                    <button
+                        key={subject}
+                        type="button"
+                        aria-pressed={selectedSubject === subject}
+                        className="cursor-pointer rounded-xl border border-line bg-soft px-3 py-2 text-sm font-bold hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent"
+                        onClick={() => setSelectedSubject(subject)}
+                    >
+                        {subject || "كل المواد"}
+                    </button>
+                ))}
+            </div>
+
+            {visibleBookmarks.length > 0 && (
+                <ul>
+                    {visibleBookmarks.map((item, index) => (
+                        <SavedItem key={item.id ?? JSON.stringify(item) + index} item={item} onRemove={onRemove} />
+                    ))}
+                </ul>
+            )}
+            {visibleBookmarks.length === 0 && selectedSubject && (
+                <p role="status" className="rounded-2xl border border-dashed border-line bg-soft px-4 py-8 text-center font-bold">ما في نتائج</p>
+            )}
+            {visibleBookmarks.length === 0 && !selectedSubject && (
+                <div className="rounded-2xl border border-dashed border-line bg-soft px-4 py-8 text-center">
+                    <p className="font-bold">محفوظاتك فارغة حاليًا</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                        افتح إحدى المواد واحفظ درسًا أو قسم الأسئلة أو الملخصات.
+                    </p>
+                    <a href={subjectsUrl} className="mt-4 inline-block rounded-xl bg-[#2459db] px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">
+                        تصفّح المواد
+                    </a>
+                </div>
+            )}
+        </section>
+    );
+}
+
+function SavedHelp() {
+    const [showForumMessage, setShowForumMessage] = useState(false);
+    const forum = readObject("m-forum-v1");
+    const forumCount = Array.isArray(forum.saved) ? forum.saved.length : 0;
+
+    return (
+        <aside aria-label="مساعدة المحفوظات" className="grid gap-4">
+            <section className={cardClass + " p-4 sm:p-5"}>
+                <h2 className="font-bold">كيف أحفظ محتوى؟</h2>
+                <p className="my-3 text-sm leading-relaxed text-muted">
+                    من داخل «موادي» افتح صفحة المادة واضغط «حفظ المادة» أو أحد أزرار حفظ المصادر.
+                </p>
+                <a href={subjectsUrl} className={buttonClass}>اذهب إلى موادي</a>
+            </section>
+
+            <section className={cardClass + " p-4 sm:p-5"}>
+                <h2 className="font-bold"><span aria-hidden="true">💬 </span>محفوظات المنتدى الدراسي</h2>
+                <p className="my-3 text-sm leading-relaxed text-muted">
+                    لديك {forumCount} منشور أو تعليق محفوظ من منتدى الطلاب. افتحها للمتابعة والمراجعة.
+                </p>
+                <button type="button" className={buttonClass} onClick={() => setShowForumMessage(true)}>
+                    عرض محفوظات المنتدى <span aria-hidden="true" dir="ltr">‹</span>
+                </button>
+                {showForumMessage && (
+                    <p role="status" className="mt-3 rounded-xl bg-soft px-4 py-2 text-sm">ما في نتائج</p>
+                )}
+            </section>
+
+            <div className="rounded-2xl border border-line bg-accent-soft p-4 sm:p-5">
+                <p className="font-bold">كل محفوظاتك على جهازك</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                    هذه النسخة تجريبية، ولا يوجد حساب سحابي أو مزامنة بين الأجهزة.
+                </p>
+            </div>
+        </aside>
+    );
+}
+
+function SavedItems({ initialBookmarks, attempts }) {
+    const [bookmarks, setBookmarks] = useState(initialBookmarks);
+    const [removeMessage, setRemoveMessage] = useState("");
+
+    function removeBookmark(item) {
+        const data = readObject(featureKey);
+        if (!Array.isArray(data.bookmarks)) {
+            setRemoveMessage("تعذّرت إزالة العنصر من المحفوظات.");
+            return;
+        }
+
+        // السجلات القديمة قد لا تحتوي على معرّف، فنقارن بيانات العنصر نفسها.
+        const index = data.bookmarks.findIndex((saved) => {
+            if (item.id != null) {
+                return saved?.id === item.id;
+            }
+            return JSON.stringify(saved) === JSON.stringify(item);
+        });
+        if (index !== -1) {
+            data.bookmarks.splice(index, 1);
+            if (!saveText(featureKey, JSON.stringify(data))) {
+                setRemoveMessage("تعذّرت إزالة العنصر من المحفوظات.");
+                return;
+            }
+        }
+
+        setBookmarks(getBookmarks(data));
+        setRemoveMessage("");
+    }
+
     return (
         <>
             <header className="mb-[22px] flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
@@ -216,24 +370,13 @@ function SavedItems({ bookmarks, attempts }) {
             <ReviewOverview bookmarks={bookmarks} attempts={attempts} />
             <ReviewTools bookmarks={bookmarks} />
 
-            <section aria-labelledby="saved-list-title" className="rounded-2xl border border-line bg-panel p-4 shadow-sm sm:p-6">
-                <h2 id="saved-list-title" className="mb-4 text-lg font-bold">المحتوى المحفوظ</h2>
-                {bookmarks.length ? (
-                    <ul>
-                        {bookmarks.map((item, index) => <SavedItem key={item.id ?? index} item={item} />)}
-                    </ul>
-                ) : (
-                    <div className="rounded-2xl border border-dashed border-line bg-soft px-4 py-8 text-center">
-                        <p className="font-bold">محفوظاتك فارغة حاليًا</p>
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                            افتح إحدى المواد واحفظ درسًا أو قسم الأسئلة أو الملخصات.
-                        </p>
-                        <a href={subjectsUrl} className="mt-4 inline-block rounded-xl bg-[#2459db] px-4 py-2 text-sm font-bold text-white hover:bg-blue-800">
-                            تصفّح المواد
-                        </a>
-                    </div>
-                )}
-            </section>
+            {removeMessage && (
+                <p role="status" className="mb-4 rounded-xl border border-line bg-panel p-3 text-sm">{removeMessage}</p>
+            )}
+            <div className="grid items-start gap-[18px] min-[950px]:grid-cols-[2fr_1fr]">
+                <SavedLibrary bookmarks={bookmarks} onRemove={removeBookmark} />
+                <SavedHelp />
+            </div>
         </>
     );
 }
@@ -277,10 +420,8 @@ function setupTopBar() {
 }
 
 setupTopBar();
-const data = readObject("m-features-v1");
-const bookmarks = Array.isArray(data.bookmarks)
-    ? data.bookmarks.filter((item) => item && typeof item.title === "string")
-    : [];
+const data = readObject(featureKey);
+const bookmarks = getBookmarks(data);
 const attempts = Array.isArray(data.attempts) ? data.attempts : [];
 const container = document.getElementById("saved-items-root");
-createRoot(container).render(<SavedItems bookmarks={bookmarks} attempts={attempts} />);
+createRoot(container).render(<SavedItems initialBookmarks={bookmarks} attempts={attempts} />);
