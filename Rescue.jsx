@@ -62,9 +62,9 @@ function RescueHero() {
                 <h2 className="mt-2 text-xl font-extrabold leading-relaxed sm:text-2xl">مش لازم تعيد المنهاج كله حتى تفهم درس واحد.</h2>
                 <p className="mt-2 text-sm leading-relaxed text-blue-50">تشخيص قصير، ترتيب فجوات التأسيس، وخطوات مراجعة صغيرة قابلة للتنفيذ.</p>
                 <div className="mt-4 flex flex-wrap items-start gap-3">
-                    <MissingStepButton className="bg-white text-[#142847] hover:bg-blue-50">
+                    <a href="./my-study-plan.html" className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#142847] hover:bg-blue-50">
                         <span aria-hidden="true">🚨 </span>الامتحان قرب وأنا متراكم
-                    </MissingStepButton>
+                    </a>
                     <p className="py-2 text-sm text-blue-50">ابدأ من اختبار المهارات أدناه</p>
                 </div>
             </div>
