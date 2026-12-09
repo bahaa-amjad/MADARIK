@@ -16,18 +16,21 @@ const card = "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6";
 const blueButton = "bg-[#2459db] text-white hover:bg-[#1d46ad]";
 const lightButton = "bg-[#eaf1ff] text-[#1d46ad] hover:bg-blue-100";
 
-function readStartingChoices() {
-    const defaults = { subject: subjects[0], issue: issues[0], minutes: 30 };
+function readStartingData() {
+    const defaults = { subject: subjects[0], issue: issues[0], minutes: 30, history: [] };
 
-    // نقرأ اختيارات المستخدم المخزّنة من النموذج إن وُجدت.
+    // نقرأ اختيارات المستخدم وتشخيصاته السابقة من التخزين المحلي.
     try {
         const saved = JSON.parse(localStorage.getItem("m-rescue-v1") || "{}");
         const session = saved?.session;
         const subject = session?.subject || localStorage.getItem("m-selected-subject");
+        const history = Array.isArray(saved?.history) ? saved.history : [];
+
         return {
             subject: subjects.includes(subject) ? subject : defaults.subject,
             issue: issues.includes(session?.issue) ? session.issue : defaults.issue,
             minutes: minuteOptions.includes(session?.minutes) ? session.minutes : defaults.minutes,
+            history: history.filter((entry) => entry && typeof entry.subject === "string" && entry.subject.trim()).slice(0, 4),
         };
     } catch {
         return defaults;
@@ -158,9 +161,67 @@ function RescueGuide() {
     );
 }
 
+function HistoryEntry({ entry }) {
+    const date = new Date(entry.date);
+    const hasDate = entry.date && !Number.isNaN(date.getTime());
+    const hasScore = Number.isFinite(entry.score) && Number.isFinite(entry.total);
+    const weakSkills = Array.isArray(entry.weak)
+        ? entry.weak.filter((skill) => typeof skill === "string" && skill.trim())
+        : [];
+
+    return (
+        <li className="flex items-start gap-3 py-3">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl bg-blue-50">🛟</span>
+            <div className="min-w-0 wrap-break-word">
+                <p className="font-bold">
+                    {entry.subject}{hasScore && <> · <bdi>{entry.score}/{entry.total}</bdi></>}
+                </p>
+                {hasDate && (
+                    <time className="mt-1 block text-sm text-slate-600" dateTime={date.toISOString()}>{date.toLocaleDateString("ar-PS")}</time>
+                )}
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    {weakSkills.length ? "تحتاج مراجعة: " + weakSkills.join("، ") : "توصية بتثبيت المهارات"}
+                </p>
+            </div>
+        </li>
+    );
+}
+
+function RescueHistory({ history }) {
+    if (history.length === 0) {
+        return null;
+    }
+
+    return (
+        <section aria-labelledby="rescue-history-title" className={card}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="rescue-history-title" className="font-extrabold">التشخيصات السابقة</h2>
+                <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">محفوظة على هذا الجهاز</span>
+            </div>
+            <ul className="mt-2 divide-y divide-slate-200">
+                {history.map((entry, index) => (
+                    <HistoryEntry key={index} entry={entry} />
+                ))}
+            </ul>
+        </section>
+    );
+}
+
+function RescueFollowUp() {
+    return (
+        <section aria-labelledby="rescue-follow-up-title" className={card}>
+            <h2 id="rescue-follow-up-title" className="font-extrabold">متابعة المراجعة</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+                <a href="./my-study-plan.html" className={"inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold " + blueButton}>افتح خطتي الدراسية</a>
+                <a href="./level-analysis.html" className={"inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold " + lightButton}>تحليل المستوى</a>
+            </div>
+        </section>
+    );
+}
+
 function RescuePage() {
-    const [initialChoices] = useState(readStartingChoices);
-    const [subject, setSubject] = useState(initialChoices.subject);
+    const [startingData] = useState(readStartingData);
+    const [subject, setSubject] = useState(startingData.subject);
 
     return (
         <>
@@ -174,9 +235,16 @@ function RescuePage() {
             <RescueHero />
             <RescueStages />
             <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
-                <RescueSetup subject={subject} onSubjectChange={setSubject} initialChoices={initialChoices} />
+                <RescueSetup subject={subject} onSubjectChange={setSubject} initialChoices={startingData} />
                 <RescueGuide />
             </div>
+            <div className="mt-4 grid gap-4">
+                <RescueHistory history={startingData.history} />
+                <RescueFollowUp />
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-slate-600">
+                مَدارك إنقاذ في هذه النسخة نموذج تعليمي تفاعلي بأسئلة عامة، وليس تشخيصًا معتمدًا رسميًا أو نظام ذكاء اصطناعي متصلًا.
+            </p>
         </>
     );
 }
