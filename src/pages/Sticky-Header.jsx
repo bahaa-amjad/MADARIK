@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from "react";
+
 const pages = [
-  ["/Home.html", "الرئيسية"],
-  ["/react/subjects", "موادي"],
-  ["/madarik-aniqadh.html", "مَدارك إنقاذ"],
-  ["/my-study-plan.html", "خطتي الدراسية"],
-  ["/saved-items.html", "المحفوظات"],
-  ["/level-analysis.html", "تحليل المستوى"],
-  ["/focus-mode.html", "وضع التركيز"],
-  ["/curriculum-search.html", "البحث في المنهاج"],
-  ["/react/challenges", "التحديات"],
-  ["/madarik-lab.html", "مختبر مَدارِك"],
-  ["/notifications.html", "الإشعارات"],
-  ["/react/smart-assistant", "المساعد الذكي"],
-  ["/sponsorships.html", "الرعايات"],
-  ["/react/development-roadmap", "خارطة التطوير"],
-  ["/react/admin-dashboard", "لوحة الإدارة"],
-  ["/personal-profile.html", "الملف الشخصي"],
-  ["/react/scholarships", "المنح الدراسية"],
+  { path: "/Home.html", label: "الرئيسية" },
+  { path: "/react/subjects", label: "موادي" },
+  { path: "/madarik-aniqadh.html", label: "مَدارك إنقاذ" },
+  { path: "/my-study-plan.html", label: "خطتي الدراسية" },
+  { path: "/saved-items.html", label: "المحفوظات" },
+  { path: "/level-analysis.html", label: "تحليل المستوى" },
+  { path: "/focus-mode.html", label: "وضع التركيز" },
+  { path: "/curriculum-search.html", label: "البحث في المنهاج" },
+  { path: "/react/challenges", label: "التحديات" },
+  { path: "/madarik-lab.html", label: "مختبر مَدارِك" },
+  { path: "/notifications.html", label: "الإشعارات" },
+  { path: "/react/smart-assistant", label: "المساعد الذكي" },
+  { path: "/sponsorships.html", label: "الرعايات" },
+  { path: "/react/development-roadmap", label: "خارطة التطوير" },
+  { path: "/react/admin-dashboard", label: "لوحة الإدارة" },
+  { path: "/personal-profile.html", label: "الملف الشخصي" },
+  { path: "/react/scholarships", label: "المنح الدراسية" },
 ];
 
-function documentLink(path, label, classes, current) {
+function renderDocumentLink(path, label, classes, current) {
   return (
     <a
       key={path}
@@ -34,13 +35,17 @@ function documentLink(path, label, classes, current) {
 
 export default function Header({
   pathname = window.location.pathname,
-  renderLink = documentLink,
+  renderLink = renderDocumentLink,
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const pageTitle = pages.find(([path]) => path === pathname)?.[1] ?? "لوحتي الدراسية";
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  const currentPage = pages.find((page) => page.path === pathname);
+  const pageTitle = currentPage ? currentPage.label : "لوحتي الدراسية";
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
   useEffect(() => {
     window.lucide?.createIcons({ root: header.current });
   }, []);
@@ -111,7 +116,7 @@ export default function Header({
         }}
         className={`${menuOpen ? "grid" : "hidden"} md:grid grid-cols-2 md:grid-cols-6 lg:grid-cols-9 gap-1 mt-2 text-sm md:text-xs`}
       >
-        {pages.map(([path, label]) => {
+        {pages.map(({ path, label }) => {
           const current = path === pathname;
           const classes = "flex min-h-11 items-center justify-center rounded p-1 text-center md:block md:min-h-0";
           return renderLink(path, label, classes, current);

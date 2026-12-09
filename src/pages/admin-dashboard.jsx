@@ -1,16 +1,22 @@
-import React from "react";
-export default function AdminDashboard() {
-  const [subject, setSubject] = React.useState("الرياضيات");
-  const [question, setQuestion] = React.useState("");
-  const [topic, setTopic] = React.useState("");
+import { useState } from "react";
 
-  const [items, setItems] = React.useState([
-    { name: "الرياضيات", type: "مادة", status: "منشور" },
-    { name: "الفيزياء", type: "مادة", status: "منشور" },
-    { name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
-    { name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
-    { name: "دولة مصر", type: "منهاج", status: "مفعل" },
-  ]);
+const initialQuestionCount = 248;
+const initialItems = [
+  { name: "الرياضيات", type: "مادة", status: "منشور" },
+  { name: "الفيزياء", type: "مادة", status: "منشور" },
+  { name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
+  { name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
+  { name: "دولة مصر", type: "منهاج", status: "مفعل" },
+];
+
+export default function AdminDashboard() {
+  const [subject, setSubject] = useState("الرياضيات");
+  const [question, setQuestion] = useState("");
+  const [topic, setTopic] = useState("");
+
+  const [items, setItems] = useState(initialItems);
+  const addedQuestions = items.length - initialItems.length;
+  const questionCount = initialQuestionCount + addedQuestions;
 
   function addQuestion(e) {
     e.preventDefault();
@@ -23,7 +29,7 @@ export default function AdminDashboard() {
       name: question,
       type: "سؤال - " + subject,
       status: "بانتظار المراجعة",
-      topic: topic,
+      topic,
     };
 
     setItems([...items, newQuestion]);
@@ -38,13 +44,11 @@ export default function AdminDashboard() {
 
       <p className="madarik-muted mb-6">راجع المحتوى المنشور وأضف أسئلة للمراجعة.</p>
 
-      {/* Statistics */}
-
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div className="madarik-panel border p-4">المواد: 3</div>
 
         <div className="madarik-panel border p-4">
-          الأسئلة: <span id="question-count">{items.length + 243}</span>
+          الأسئلة: <span id="question-count">{questionCount}</span>
         </div>
 
         <div className="madarik-panel border p-4">ملخصات للمراجعة: 6</div>
@@ -53,7 +57,6 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">
-        {/* Content Table */}
 
         <div className="madarik-panel border p-4">
           <h2 className="font-bold mb-4">إدارة المحتوى</h2>
@@ -77,14 +80,16 @@ export default function AdminDashboard() {
 
                   <td className="border p-2">{item.type}</td>
 
-                  <td className="border p-2"><span className={item.status === "بانتظار المراجعة" ? "madarik-warning" : "madarik-success"}>{item.status}</span></td>
+                  <td className="border p-2">
+                    <span className={item.status === "بانتظار المراجعة" ? "madarik-warning" : "madarik-success"}>
+                      {item.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-
-        {/* Add Question Form */}
 
         <form onSubmit={addQuestion} className="madarik-panel border p-4">
           <h2 className="font-bold mb-4">إضافة سؤال جديد</h2>

@@ -1,7 +1,8 @@
-import React from "react";
-export default function Features() {
-  const [name, setName] = React.useState("");
-  const [features, setFeatures] = React.useState([
+import { useState } from "react";
+
+export default function DevelopmentRoadmap() {
+  const [featureName, setFeatureName] = useState("");
+  const [features, setFeatures] = useState([
     { name: "غرف دراسة جماعية", votes: 86 },
     { name: "مؤقت بومودورو", votes: 72 },
     { name: "الدراسة دون اتصال", votes: 61 },
@@ -9,21 +10,19 @@ export default function Features() {
   ]);
 
   function vote(index) {
-    let arr = [...features];
-    arr[index] = {
-      name: arr[index].name,
-      votes: arr[index].votes + 1,
-    };
-    setFeatures(arr);
+    const updatedFeatures = [...features];
+    const feature = features[index];
+    updatedFeatures[index] = { ...feature, votes: feature.votes + 1 };
+    setFeatures(updatedFeatures);
   }
 
   function addFeature(e) {
     e.preventDefault();
-    if (name.trim() === "") {
+    if (featureName.trim() === "") {
       return;
     }
-    setFeatures([...features, { name: name, votes: 0 }]);
-    setName("");
+    setFeatures([...features, { name: featureName, votes: 0 }]);
+    setFeatureName("");
   }
 
   return (
@@ -46,14 +45,14 @@ export default function Features() {
           <h2 className="font-bold mb-4">الميزات المقترحة</h2>
 
           <div id="features">
-            {features.map((f, i) => (
-              <div key={i} className="border p-3 mb-3">
-                <h3 className="font-bold">{f.name}</h3>
+            {features.map((feature, index) => (
+              <div key={index} className="border p-3 mb-3">
+                <h3 className="font-bold">{feature.name}</h3>
                 <p>
-                  عدد الأصوات: <span>{f.votes}</span>
+                  عدد الأصوات: <span>{feature.votes}</span>
                 </p>
                 <button
-                  onClick={() => vote(i)}
+                  onClick={() => vote(index)}
                   className="madarik-action p-2 mt-2"
                 >
                   صوّت لهذه الميزة
@@ -78,8 +77,8 @@ export default function Features() {
               className="border p-2 w-full mb-3"
               id="feature-name"
               placeholder="اسم الميزة"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={featureName}
+              onChange={(e) => setFeatureName(e.target.value)}
               required
             />
 

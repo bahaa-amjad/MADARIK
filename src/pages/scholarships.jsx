@@ -1,7 +1,81 @@
 import React from "react";
 import { Link } from "react-router";
+
+const exampleScholarships = [
+  {
+    university: "جامعة الأفق للعلوم",
+    country: "الأردن",
+    grade: "90%",
+    discount: "50%",
+    description: "منحة للطلاب المتفوقين",
+  },
+  {
+    university: "جامعة المستقبل الدولية",
+    country: "تركيا",
+    grade: "85%",
+    discount: "75%",
+    description: "منحة لدراسة الهندسة والتكنولوجيا",
+  },
+  {
+    university: "جامعة النور للمعرفة",
+    country: "مصر",
+    grade: "80%",
+    discount: "40%",
+    description: "منحة لطلاب البكالوريوس",
+  },
+  {
+    university: "جامعة الريادة الرقمية",
+    country: "ألمانيا",
+    grade: "95%",
+    discount: "100%",
+    description: "منحة لدراسة علوم الحاسوب",
+  },
+  {
+    university: "جامعة المعرفة الحديثة",
+    country: "ماليزيا",
+    grade: "85%",
+    discount: "60%",
+    description: "منحة للطلاب الدوليين",
+  },
+  {
+    university: "جامعة الابتكار العالمية",
+    country: "كندا",
+    grade: "92%",
+    discount: "80%",
+    description: "منحة للتخصصات العلمية",
+  },
+  {
+    university: "جامعة القمة الأكاديمية",
+    country: "قطر",
+    grade: "90%",
+    discount: "100%",
+    description: "منحة للطلاب المتفوقين",
+  },
+  {
+    university: "جامعة التميز للعلوم",
+    country: "السعودية",
+    grade: "88%",
+    discount: "50%",
+    description: "منحة لدراسة الهندسة",
+  },
+  {
+    university: "جامعة الجيل الجديد",
+    country: "بريطانيا",
+    grade: "93%",
+    discount: "70%",
+    description: "منحة لدراسة الذكاء الاصطناعي",
+  },
+  {
+    university: "جامعة الطموح التقنية",
+    country: "الإمارات",
+    grade: "85%",
+    discount: "45%",
+    description: "منحة لدراسة تكنولوجيا المعلومات",
+  },
+];
+
 export default function Scholarships() {
-  const [show, setShow] = React.useState(false);
+  const [showTerms, setShowTerms] = React.useState(false);
 
   return (
     <main className="madarik-page mt-20 md:mt-40 p-4 md:p-6">
@@ -25,14 +99,14 @@ export default function Scholarships() {
 
         <button
           id="toggle-terms"
-          aria-expanded={show}
-          onClick={() => setShow(!show)}
+          aria-expanded={showTerms}
+          onClick={() => setShowTerms(!showTerms)}
           className="madarik-action p-2"
         >
-          {show ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
+          {showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
         </button>
 
-        {show && (
+        {showTerms && (
           <div id="terms" className="border p-3 mt-3">
             <p className="font-bold mb-2">شروط الحصول على المنحة:</p>
             <p>معدل 3.65 فأعلى: خصم 50%</p>
@@ -75,104 +149,25 @@ export default function Scholarships() {
 
         <div className="madarik-panel border p-5">
           <h2 className="font-bold mb-3">المنح المتوفرة</h2>
-          <p>عدد المنح: 11</p>
+          <p>عدد المنح: {1 + exampleScholarships.length}</p>
           <p>منحة حقيقية: 1</p>
-          <p>منح تجريبية: 10</p>
+          <p>منح تجريبية: {exampleScholarships.length}</p>
         </div>
       </div>
 
       <h2 className="text-xl font-bold mb-4">المنح التجريبية</h2>
 
       <div className="grid md:grid-cols-3 gap-4">
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة الأفق للعلوم</h2>
-          <p>الدولة: الأردن</p>
-          <p>المعدل المطلوب: 90%</p>
-          <p>نسبة المنحة: 50%</p>
-          <p className="mt-3">منحة للطلاب المتفوقين</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة المستقبل الدولية</h2>
-          <p>الدولة: تركيا</p>
-          <p>المعدل المطلوب: 85%</p>
-          <p>نسبة المنحة: 75%</p>
-          <p className="mt-3">منحة لدراسة الهندسة والتكنولوجيا</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة النور للمعرفة</h2>
-          <p>الدولة: مصر</p>
-          <p>المعدل المطلوب: 80%</p>
-          <p>نسبة المنحة: 40%</p>
-          <p className="mt-3">منحة لطلاب البكالوريوس</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة الريادة الرقمية</h2>
-          <p>الدولة: ألمانيا</p>
-          <p>المعدل المطلوب: 95%</p>
-          <p>نسبة المنحة: 100%</p>
-          <p className="mt-3">منحة لدراسة علوم الحاسوب</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة المعرفة الحديثة</h2>
-          <p>الدولة: ماليزيا</p>
-          <p>المعدل المطلوب: 85%</p>
-          <p>نسبة المنحة: 60%</p>
-          <p className="mt-3">منحة للطلاب الدوليين</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة الابتكار العالمية</h2>
-          <p>الدولة: كندا</p>
-          <p>المعدل المطلوب: 92%</p>
-          <p>نسبة المنحة: 80%</p>
-          <p className="mt-3">منحة للتخصصات العلمية</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة القمة الأكاديمية</h2>
-          <p>الدولة: قطر</p>
-          <p>المعدل المطلوب: 90%</p>
-          <p>نسبة المنحة: 100%</p>
-          <p className="mt-3">منحة للطلاب المتفوقين</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة التميز للعلوم</h2>
-          <p>الدولة: السعودية</p>
-          <p>المعدل المطلوب: 88%</p>
-          <p>نسبة المنحة: 50%</p>
-          <p className="mt-3">منحة لدراسة الهندسة</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة الجيل الجديد</h2>
-          <p>الدولة: بريطانيا</p>
-          <p>المعدل المطلوب: 93%</p>
-          <p>نسبة المنحة: 70%</p>
-          <p className="mt-3">منحة لدراسة الذكاء الاصطناعي</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">منحة تجريبية</p>
-          <h2 className="font-bold mb-3">جامعة الطموح التقنية</h2>
-          <p>الدولة: الإمارات</p>
-          <p>المعدل المطلوب: 85%</p>
-          <p>نسبة المنحة: 45%</p>
-          <p className="mt-3">منحة لدراسة تكنولوجيا المعلومات</p>
-        </div>
+        {exampleScholarships.map((scholarship) => (
+          <div key={scholarship.university} className="madarik-panel border p-5">
+            <p className="madarik-muted mb-3">منحة تجريبية</p>
+            <h2 className="font-bold mb-3">{scholarship.university}</h2>
+            <p>الدولة: {scholarship.country}</p>
+            <p>المعدل المطلوب: {scholarship.grade}</p>
+            <p>نسبة المنحة: {scholarship.discount}</p>
+            <p className="mt-3">{scholarship.description}</p>
+          </div>
+        ))}
       </div>
     </main>
   );
