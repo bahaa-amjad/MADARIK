@@ -6,7 +6,13 @@ const initialItems = [
   { id: 2, name: "الفيزياء", type: "مادة", status: "منشور" },
   { id: 3, name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
   { id: 4, name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
-  { id: 5, name: "دولة مصر", type: "منهاج", status: "مفعل" },
+  { id: 5, name: "منهاج مصر", type: "منهاج", status: "مفعل" },
+  { id: 6, name: "قوانين نيوتن", type: "ملخص - الفيزياء", topic: "الحركة والقوى", status: "بانتظار المراجعة" },
+  { id: 7, name: "تطبيقات على التكامل", type: "سؤال - الرياضيات", topic: "التكامل المحدد", status: "منشور" },
+  { id: 8, name: "توصيل المقاومات", type: "سؤال - الفيزياء", topic: "الدوائر الكهربائية", status: "بانتظار المراجعة" },
+  { id: 9, name: "مراجعة الدوال", type: "ملخص - الرياضيات", topic: "الاقترانات", status: "منشور" },
+  { id: 10, name: "مراجعة قوانين الحركة", type: "سؤال - الفيزياء", topic: "الحركة في خط مستقيم", status: "بانتظار المراجعة" },
+  { id: 11, name: "منهاج فلسطين", type: "منهاج", status: "مفعل" },
 ];
 
 const pendingStatus = "بانتظار المراجعة";
@@ -81,7 +87,8 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
         <section className="min-w-0 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm lg:col-span-2">
-          <h2 className="mb-3 text-lg font-bold text-[#142847]">إدارة المحتوى</h2>
+          <h2 className="mb-1 text-lg font-bold text-[#142847]">إدارة المحتوى</h2>
+          <p className="mb-3 text-sm text-[#52647A]">عيّنة تجريبية من المواد والأسئلة والملخصات والمناهج.</p>
           <div className="mb-3 grid gap-3 sm:grid-cols-2">
             <label className="text-sm">
               البحث في المحتوى
@@ -141,22 +148,32 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        <form onSubmit={addQuestion} className="grid gap-3 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
-          <h2 className="text-lg font-bold text-[#142847]">إضافة سؤال جديد</h2>
-          <label htmlFor="subject" className="text-sm">المادة</label>
-          <select id="subject" className={fieldClasses} value={subject} onChange={(e) => setSubject(e.target.value)}>
-            <option>الرياضيات</option>
-            <option>الفيزياء</option>
-          </select>
+        <div className="grid gap-4">
+          <form onSubmit={addQuestion} className="grid gap-3 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#142847]">إضافة سؤال جديد</h2>
+            <label htmlFor="subject" className="text-sm">المادة</label>
+            <select id="subject" className={fieldClasses} value={subject} onChange={(e) => setSubject(e.target.value)}>
+              <option>الرياضيات</option>
+              <option>الفيزياء</option>
+            </select>
 
-          <label htmlFor="question" className="text-sm">عنوان السؤال</label>
-          <input id="question" className={fieldClasses} value={question} onChange={(e) => setQuestion(e.target.value)} required />
+            <label htmlFor="question" className="text-sm">عنوان السؤال</label>
+            <input id="question" className={fieldClasses} value={question} onChange={(e) => setQuestion(e.target.value)} required />
 
-          <label htmlFor="topic" className="text-sm">الموضوع / الوحدة</label>
-          <input id="topic" className={fieldClasses} value={topic} onChange={(e) => setTopic(e.target.value)} required />
+            <label htmlFor="topic" className="text-sm">الموضوع / الوحدة</label>
+            <input id="topic" className={fieldClasses} value={topic} onChange={(e) => setTopic(e.target.value)} required />
 
-          <button type="submit" className={buttonClasses}>أضف السؤال للمراجعة</button>
-        </form>
+            <button type="submit" className={buttonClasses}>أضف السؤال للمراجعة</button>
+          </form>
+          <section className="rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+            <h2 className="font-bold text-[#142847]">خطوات مراجعة المحتوى</h2>
+            <ol className="mt-2 list-decimal space-y-2 ps-5 text-sm text-[#52647A]">
+              <li>اختَر «بانتظار المراجعة» من فلتر الحالة.</li>
+              <li>راجع عنوان العنصر والموضوع الظاهر تحته.</li>
+              <li>اضغط «نشر» حتى تتغيّر حالة العنصر وتتحدّث العدادات.</li>
+            </ol>
+          </section>
+        </div>
       </div>
       <p className="mt-4 text-sm text-[#52647A]">بيانات تجريبية تعود لقيمها الأولى عند تحديث الصفحة.</p>
     </main>
