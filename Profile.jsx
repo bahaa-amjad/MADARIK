@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import ProfileTools from "./ProfileTools.jsx";
+import ProfileSettings from "./ProfileSettings.jsx";
+import ProfileProgress, { ProfileDemoStats } from "./ProfileProgress.jsx";
 
 const profileKey = "m-profile";
 const workKey = "m-depth-work";
 const subjectsUrl = "/react/subjects";
 const levelUrl = "/react/level-analysis";
-const card = "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6";
+const card = "rounded-2xl border border-profile-border bg-profile-panel p-5 sm:p-6";
 const primary = "inline-flex min-h-11 items-center rounded-xl bg-[#2459db] px-4 py-2 text-sm font-bold text-white hover:bg-[#1d46ad]";
-const secondary = "inline-flex min-h-11 items-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-[#2459db] hover:bg-blue-50";
+const secondary = "inline-flex min-h-11 items-center rounded-xl border border-profile-border bg-profile-panel px-4 py-2 text-sm font-bold text-profile-accent hover:bg-profile-soft";
 
 function readText(key, fallback) {
     try {
@@ -30,14 +32,18 @@ function readRecord(key) {
     return {};
 }
 
-function saveRecord(key, data) {
-    // نخزن البيانات على هذا الجهاز ونحتفظ بنفس المفاتيح الموجودة في النموذج.
+function saveText(key, value) {
     try {
-        localStorage.setItem(key, JSON.stringify(data));
+        localStorage.setItem(key, value);
         return true;
     } catch {
         return false;
     }
+}
+
+function saveRecord(key, data) {
+    // نخزن البيانات على هذا الجهاز بنفس المفاتيح الموجودة في النموذج.
+    return saveText(key, JSON.stringify(data));
 }
 
 function loadProfile() {
@@ -109,13 +115,47 @@ function loadWallet() {
     };
 }
 
+function readSubjectProgress(country, track) {
+    let names = ["اللغة العربية", "التاريخ", "الجغرافيا"];
+    if (track === "علمي") {
+        names = ["رياضيات", "فيزياء", "كيمياء"];
+        if (country === "فلسطين") {
+            const religion = readText("m-religion-subject", "التربية الإسلامية");
+            names.push("العلوم الحياتية", "اللغة العربية", "اللغة الإنجليزية", religion, "تكنولوجيا المعلومات");
+        }
+    }
+
+    const board = readRecord("m-subject-board-v1");
+    const savedSubjects = board.per || {};
+    const subjects = [];
+    // في النموذج لكل مادة ثلاث وحدات، وفي كل وحدة ثلاثة دروس.
+    const lessonsPerSubject = 9;
+    for (const name of names) {
+        const subject = savedSubjects[name];
+        const completed = [];
+        if (subject && Array.isArray(subject.completed)) {
+            for (const lesson of subject.completed) {
+                if (typeof lesson === "string" && lesson.includes("::") && !completed.includes(lesson)) {
+                    completed.push(lesson);
+                }
+            }
+        }
+        let percent = 100;
+        if (completed.length < lessonsPerSubject) {
+            percent = Math.round(completed.length * 100 / lessonsPerSubject);
+        }
+        subjects.push({ name, percent });
+    }
+    return subjects;
+}
+
 function UnavailableAction({ children, buttonClass }) {
     const [showMessage, setShowMessage] = useState(false);
     return (
         <div>
             <button className={buttonClass + " cursor-pointer"} type="button" onClick={() => setShowMessage(true)}>{children}</button>
             {showMessage && (
-                <p role="status" className="mt-2 w-fit rounded-lg bg-white px-3 py-2 text-sm font-bold text-[#142847]">ما في نتائج</p>
+                <p role="status" className="mt-2 w-fit rounded-lg bg-profile-panel px-3 py-2 text-sm font-bold text-profile-ink">ما في نتائج</p>
             )}
         </div>
     );
@@ -175,12 +215,12 @@ function ProfileCover({ profile, country, track }) {
 function ProfileSummary({ activity, wallet }) {
     return (
         <div className="mb-4 grid gap-3">
-            <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
+            <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-profile-border bg-profile-warm p-4 sm:p-5">
                 <div className="flex items-center gap-3">
                     <span aria-hidden="true" className="text-2xl">🏆</span>
                     <div>
                         <h2 className="font-extrabold">محفظة إنجازاتي</h2>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-600">{wallet.cups} كأس · {wallet.dinars} دينار افتراضي · {wallet.gold} ذهب · {wallet.points} نقطة لهذا الموسم</p>
+                        <p className="mt-1 text-sm leading-relaxed text-profile-muted">{wallet.cups} كأس · {wallet.dinars} دينار افتراضي · {wallet.gold} ذهب · {wallet.points} نقطة لهذا الموسم</p>
                     </div>
                 </div>
                 <UnavailableAction buttonClass={secondary}>افتح المحفظة</UnavailableAction>
@@ -188,7 +228,7 @@ function ProfileSummary({ activity, wallet }) {
             <section className={card + " flex flex-wrap items-center justify-between gap-3"}>
                 <div>
                     <h2 className="font-extrabold">نشاطك المسجل فعليًا</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{activity.tasks} مهمة منجزة · {activity.answers} إجابة · {activity.minutes} دقيقة تركيز</p>
+                    <p className="mt-1 text-sm leading-relaxed text-profile-muted">{activity.tasks} مهمة منجزة · {activity.answers} إجابة · {activity.minutes} دقيقة تركيز</p>
                 </div>
                 <a href={levelUrl} className={secondary}>افتح تحليل المستوى</a>
             </section>
@@ -196,7 +236,7 @@ function ProfileSummary({ activity, wallet }) {
     );
 }
 
-const fieldClass = "mt-1 block min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none";
+const fieldClass = "mt-1 block min-h-11 w-full rounded-xl border border-profile-border bg-profile-soft px-3 py-2 text-sm focus:border-blue-500 focus:outline-none";
 
 function ProfileField({ id, name, label, type = "text", value, maxLength, placeholder, required, direction }) {
     return (
@@ -240,7 +280,7 @@ function ProfileForm({ profile, country, track, onSave }) {
         <section className={card} aria-labelledby="profile-details-title">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 id="profile-details-title" className="text-lg font-extrabold">بياناتي الشخصية</h2>
-                <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">قابلة للتعديل</span>
+                <span className="rounded-full bg-profile-soft px-3 py-1 text-xs font-bold text-profile-accent">قابلة للتعديل</span>
             </div>
             <form onSubmit={saveProfile} className="grid gap-4 sm:grid-cols-2">
                 <ProfileField id="profileName" name="name" label="الاسم المعروض *" value={profile.name} maxLength={60} placeholder="اكتب اسمك" required />
@@ -256,7 +296,7 @@ function ProfileForm({ profile, country, track, onSave }) {
                 <label className="block text-sm font-bold" htmlFor="profileGoal">الهدف الدراسي (%)
                     <input id="profileGoal" name="goal" className={fieldClass} type="number" min="1" max="100" step="any" defaultValue={profile.goal} required />
                 </label>
-                <div className="rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm">
+                <div className="rounded-xl border border-profile-border bg-profile-soft px-3 py-2 text-sm">
                     <p className="font-bold">الدولة والمسار</p>
                     <p className="mt-1">{country} • {track}</p>
                 </div>
@@ -264,10 +304,10 @@ function ProfileForm({ profile, country, track, onSave }) {
                     <textarea id="profileAbout" name="about" className={fieldClass} rows={3} maxLength={350} defaultValue={profile.about} placeholder="حدثنا عن طموحاتك الدراسية..." />
                 </label>
                 <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
-                    <p className="text-sm text-slate-600">* الحقول المطلوبة. الحفظ محلي في المتصفح فقط.</p>
+                    <p className="text-sm text-profile-muted">* الحقول المطلوبة. الحفظ محلي في المتصفح فقط.</p>
                     <button type="submit" className={primary + " cursor-pointer"}>حفظ التغييرات</button>
                 </div>
-                <p role="status" className="text-sm font-bold text-[#2459db] empty:hidden sm:col-span-2">{message}</p>
+                <p role="status" className="text-sm font-bold text-profile-accent empty:hidden sm:col-span-2">{message}</p>
             </form>
         </section>
     );
@@ -277,8 +317,34 @@ function ProfilePage() {
     const [profile, setProfile] = useState(loadProfile);
     const [activity] = useState(loadActivity);
     const [wallet] = useState(loadWallet);
+    const [darkMode, setDarkMode] = useState(initialDarkMode);
     const country = readText("m-country", "فلسطين");
     const track = readText("m-track", "علمي");
+    const subjects = readSubjectProgress(country, track);
+
+    function saveProfileSetting(name, value) {
+        const details = loadProfile();
+        details[name] = value;
+        if (!saveRecord(profileKey, details)) {
+            return false;
+        }
+        setProfile(details);
+        return true;
+    }
+
+    function changeTheme(enabled) {
+        let theme = "light";
+        if (enabled) {
+            theme = "dark";
+        }
+        if (!saveText("m-theme", theme)) {
+            return false;
+        }
+
+        document.documentElement.classList.toggle("profile-dark", enabled);
+        setDarkMode(enabled);
+        return true;
+    }
 
     function readWork() {
         return readRecord(workKey).profile || {};
@@ -294,18 +360,35 @@ function ProfilePage() {
         <>
             <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <p className="text-sm font-bold text-[#2459db]">حسابي / الإعدادات</p>
+                    <p className="text-sm font-bold text-profile-accent">حسابي / الإعدادات</p>
                     <h1 className="mt-2 text-3xl font-extrabold">الملف الشخصي</h1>
-                    <p className="mt-2 text-sm text-slate-600">مساحتك الخاصة: بياناتك، مسارك الدراسي، أهدافك وإنجازاتك.</p>
+                    <p className="mt-2 text-sm text-profile-muted">مساحتك الخاصة: بياناتك، مسارك الدراسي، أهدافك وإنجازاتك.</p>
                 </div>
                 <a href={subjectsUrl} className={secondary}>الذهاب إلى موادي</a>
             </header>
-            <ProfileTools activity={activity} subjectsUrl={subjectsUrl} levelUrl={levelUrl} readWork={readWork} saveWork={saveWork} />
+            <ProfileTools activity={activity} subjectCount={subjects.length} subjectsUrl={subjectsUrl} levelUrl={levelUrl} readWork={readWork} saveWork={saveWork} />
             <ProfileCover profile={profile} country={country} track={track} />
             <ProfileSummary activity={activity} wallet={wallet} />
-            <ProfileForm profile={profile} country={country} track={track} onSave={setProfile} />
+            <ProfileDemoStats />
+            <div className="grid items-start gap-4 lg:grid-cols-[1.7fr_1fr]">
+                <div className="grid gap-4">
+                    <ProfileForm profile={profile} country={country} track={track} onSave={setProfile} />
+                    <ProfileSettings profile={profile} darkMode={darkMode} onThemeChange={changeTheme} onSave={saveProfileSetting} />
+                </div>
+                <ProfileProgress
+                    subjects={subjects}
+                    subjectsUrl={subjectsUrl}
+                    country={country}
+                    track={track}
+                    goal={profile.goal}
+                    changeTrack={<UnavailableAction buttonClass={secondary}>تغيير الدولة والمسار</UnavailableAction>}
+                />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-profile-muted">البيانات والصورة محفوظة في هذا المتصفح فقط.</p>
         </>
     );
 }
 
+const initialDarkMode = readText("m-theme", "light") === "dark";
+document.documentElement.classList.toggle("profile-dark", initialDarkMode);
 createRoot(document.getElementById("profile-root")).render(<ProfilePage />);
