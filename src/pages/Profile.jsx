@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { showNoResults } from "./show-no-results.js";
-import { getStudentInitials } from "./student-name.js";
+import { showNoResults } from "../../show-no-results.js";
+import { getStudentInitials } from "../../student-name.js";
 
 const profileKey = "m-profile";
 const workKey = "m-depth-work";
