@@ -2,9 +2,6 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { showNoResults } from "./show-no-results.js";
 import { getStudentInitials } from "./student-name.js";
-import ProfileTools from "./ProfileTools.jsx";
-import ProfileSettings, { isSavedProfilePhoto } from "./ProfileSettings.jsx";
-import ProfileProgress, { ProfileDemoStats } from "./ProfileProgress.jsx";
 
 const profileKey = "m-profile";
 const workKey = "m-depth-work";
@@ -302,6 +299,392 @@ function ProfileForm({ profile, country, track, onSave }) {
                 <p role="status" className="text-sm font-bold text-profile-accent empty:hidden sm:col-span-2">{message}</p>
             </form>
         </section>
+    );
+}
+
+// خطة الطالب والهدف الأسبوعي
+
+const panel = "rounded-2xl border border-profile-border bg-profile-panel p-5";
+const link = "inline-flex min-h-11 items-center rounded-xl bg-profile-soft px-3 py-2 text-sm font-bold text-profile-accent hover:bg-profile-soft";
+const field = "mt-1 w-full rounded-xl border border-profile-border bg-profile-soft px-3 py-2.5 text-sm text-profile-ink focus:border-blue-500 focus:outline-none";
+const steps = [
+    "راجع معلومات الملف الشخصي",
+    "حدد هدفًا أسبوعيًا للدراسة",
+    "عدّل تفضيلات الواجهة",
+];
+
+function Overview({ activity, subjectCount }) {
+    return (
+        <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr]">
+            <section className="flex items-start gap-4 rounded-2xl border border-profile-border bg-linear-to-bl from-profile-soft to-profile-panel p-5">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-profile-border bg-profile-panel text-xl" aria-hidden="true">👤</span>
+                <div>
+                    <h2 className="text-lg font-extrabold">ملفك وخطتك الشخصية</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-profile-muted">أكمل بيانات الملف وعدّل أهدافك الشخصية وتفضيلات الدراسة دون مشاركة تفاصيل شخصية مع طلاب آخرين.</p>
+                    <p className="mt-2 text-sm font-bold text-profile-accent">احفظ اسمًا تجريبيًا ولا تضف معلومات حساسة.</p>
+                </div>
+            </section>
+            <div className="grid grid-cols-3 gap-2">
+                <ActivityNumber value={subjectCount} label="مادة دراسية" />
+                <ActivityNumber value={activity.tasks} label="مهام أنجزتها" />
+                <ActivityNumber value={activity.bookmarks} label="مصادر حفظتها" />
+            </div>
+        </div>
+    );
+}
+
+function ActivityNumber({ value, label }) {
+    return (
+        <div className="grid min-h-24 content-center gap-1 rounded-2xl border border-profile-border bg-profile-panel p-2 text-center sm:p-3">
+            <strong className="text-2xl">{value}</strong>
+            <span className="text-xs leading-relaxed text-profile-muted sm:text-sm">{label}</span>
+        </div>
+    );
+}
+
+function ProfileChecklist({ checks, onCheck, subjectsUrl, levelUrl }) {
+    const rows = [];
+    let completed = 0;
+    for (let index = 0; index < steps.length; index++) {
+        const checked = Boolean(checks[index]);
+        if (checked) {
+            completed++;
+        }
+        rows.push(
+            <label key={steps[index]} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-profile-border bg-profile-soft px-3 py-2 text-sm">
+                <input type="checkbox" checked={checked} onChange={() => onCheck(index)} className="size-4 shrink-0 accent-blue-600" />
+                <span>{steps[index]}</span>
+            </label>
+        );
+    }
+
+    return (
+        <section className={panel}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-extrabold">خطوات استخدام الصفحة</h2>
+                <span className="rounded-lg bg-profile-soft px-2 py-1 text-xs text-profile-muted">{completed} / {steps.length} خطوة</span>
+            </div>
+            <div className="mt-3 grid gap-2">{rows}</div>
+            <div className="mt-3 flex flex-wrap gap-2">
+                <a href={subjectsUrl} className={link}>موادي</a>
+                <a href={levelUrl} className={link}>تحليل المستوى</a>
+            </div>
+            <div className="mt-4 border-t border-profile-border pt-3">
+                <h3 className="text-sm font-bold">خصوصية الطالب</h3>
+                <p className="mt-1 text-sm leading-relaxed text-profile-muted">البيانات محفوظة في هذا المتصفح، ولا يشاركها مَدارك مع الطلاب الآخرين.</p>
+            </div>
+        </section>
+    );
+}
+
+function WeeklyGoal({ goal, note, onChange, failed }) {
+    return (
+        <section className={panel}>
+            <h2 className="font-extrabold">هدفي في هذا القسم</h2>
+            <p className="mb-3 mt-1 text-sm leading-relaxed text-profile-muted">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
+            <label className="block text-sm text-profile-muted" htmlFor="profile-weekly-goal">هدفي لهذا الأسبوع
+                <input id="profile-weekly-goal" value={goal} onChange={(event) => onChange("goal", event.target.value)} className={field} maxLength={130} placeholder="مثال: أراجع 3 عناصر" />
+            </label>
+            <label className="mt-3 block text-sm text-profile-muted" htmlFor="profile-private-note">ملاحظاتي
+                <textarea id="profile-private-note" value={note} onChange={(event) => onChange("note", event.target.value)} className={field} rows={3} maxLength={600} placeholder="اكتب ملاحظة قصيرة..." />
+            </label>
+            {failed && <p role="status" className="mt-2 text-sm font-bold text-red-700">تعذّر الحفظ على هذا المتصفح.</p>}
+        </section>
+    );
+}
+
+function ProfileTools({ activity, subjectCount, subjectsUrl, levelUrl, readWork, saveWork }) {
+    function loadWork() {
+        const saved = readWork();
+        let checks = [];
+        if (Array.isArray(saved.checks)) {
+            checks = saved.checks;
+        }
+        return { checks, goal: saved.goal || "", note: saved.note || "" };
+    }
+
+    const [work, setWork] = useState(loadWork);
+    const [failed, setFailed] = useState(false);
+
+    function updateWork(name, value) {
+        const updated = { checks: work.checks, goal: work.goal, note: work.note };
+        updated[name] = value;
+        setWork(updated);
+        setFailed(!saveWork(updated));
+    }
+
+    function toggleStep(index) {
+        const checks = [];
+        for (const checked of work.checks) {
+            checks.push(checked);
+        }
+        checks[index] = !checks[index];
+        updateWork("checks", checks);
+    }
+
+    return (
+        <div className="mb-4 grid gap-3">
+            <Overview activity={activity} subjectCount={subjectCount} />
+            <div className="grid gap-3 lg:grid-cols-[1.25fr_1fr]">
+                <ProfileChecklist checks={work.checks} onCheck={toggleStep} subjectsUrl={subjectsUrl} levelUrl={levelUrl} />
+                <WeeklyGoal goal={work.goal} note={work.note} onChange={updateWork} failed={failed} />
+            </div>
+        </div>
+    );
+}
+
+// الصورة الشخصية والتفضيلات
+
+const photoButton = secondary + " cursor-pointer disabled:cursor-default disabled:opacity-50";
+const allowedImages = ["image/png", "image/jpeg", "image/webp"];
+
+function isSavedProfilePhoto(photo) {
+    if (typeof photo !== "string") {
+        return false;
+    }
+
+    // رابط الصورة يبدأ بنوعها ثم تأتي بياناتها بعد الفاصلة.
+    const parts = photo.split(",", 2);
+    if (parts.length !== 2) {
+        return false;
+    }
+
+    const header = parts[0].toLowerCase();
+    if (header === "data:image/jpg;base64") {
+        return true;
+    }
+    for (const type of allowedImages) {
+        if (header === "data:" + type + ";base64") {
+            return true;
+        }
+    }
+    return false;
+}
+
+function Preference({ label, description, checked, onChange }) {
+    return (
+        <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-profile-border py-3">
+            <span>
+                <strong className="block text-sm">{label}</strong>
+                <span className="mt-1 block text-sm leading-relaxed text-profile-muted">{description}</span>
+            </span>
+            <input type="checkbox" aria-label={label} checked={checked} onChange={(event) => onChange(event.target.checked)} className="size-5 shrink-0 accent-blue-600" />
+        </label>
+    );
+}
+
+function PhotoSettings({ onSave }) {
+    const [message, setMessage] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    function changePhoto(event) {
+        const file = event.target.files[0];
+        event.target.value = "";
+
+        if (!file) {
+            return;
+        }
+        if (!allowedImages.includes(file.type)) {
+            setMessage("يرجى اختيار صورة JPG أو PNG أو WebP.");
+            return;
+        }
+        if (file.size > 900 * 1024) {
+            setMessage("الصورة كبيرة؛ الحد الأقصى 900 كيلوبايت.");
+            return;
+        }
+
+        // يقرأ المتصفح الصورة كرابط يمكن حفظه محليًا مع بيانات الطالب.
+        const reader = new FileReader();
+        setLoading(true);
+        reader.onload = () => {
+            if (onSave("photo", reader.result)) {
+                setMessage("تم تحديث الصورة الشخصية.");
+            } else {
+                setMessage("تعذّر حفظ الصورة الشخصية.");
+            }
+            setLoading(false);
+        };
+        reader.onerror = () => {
+            setMessage("تعذّرت قراءة الصورة.");
+            setLoading(false);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+        if (onSave("photo", "")) {
+            setMessage("تمت إزالة الصورة الشخصية.");
+        } else {
+            setMessage("تعذّرت إزالة الصورة الشخصية.");
+        }
+    }
+
+    return (
+        <div className="my-3">
+            <h3 className="text-sm font-bold">الصورة الشخصية</h3>
+            <div className="mt-2 flex flex-wrap gap-2">
+                <label className={photoButton + " focus-within:outline-2 focus-within:outline-blue-500"}>
+                    تغيير الصورة
+                    <input type="file" aria-label="تغيير الصورة" accept="image/png,image/jpeg,image/webp" onChange={changePhoto} disabled={loading} className="sr-only" />
+                </label>
+                <button type="button" className={photoButton} onClick={removePhoto} disabled={loading}>إزالة الصورة</button>
+            </div>
+            <p className="mt-2 text-sm text-profile-muted">الصورة محلية فقط، بحد أقصى 900 كيلوبايت.</p>
+            <p role="status" className="mt-2 text-sm font-bold text-profile-accent empty:hidden">{message}</p>
+        </div>
+    );
+}
+
+function ProfileSettings({ profile, darkMode, onThemeChange, onSave }) {
+    const [message, setMessage] = useState("");
+
+    function savePreference(name, checked) {
+        if (onSave(name, checked)) {
+            setMessage("تم حفظ التفضيل على هذا المتصفح.");
+        } else {
+            setMessage("تعذّر حفظ التفضيل على هذا المتصفح.");
+        }
+    }
+
+    function changeTheme(checked) {
+        if (onThemeChange(checked)) {
+            setMessage("تم حفظ المظهر على هذا المتصفح.");
+        } else {
+            setMessage("تعذّر حفظ المظهر على هذا المتصفح.");
+        }
+    }
+
+    return (
+        <section aria-labelledby="profile-settings-title" className="rounded-2xl border border-profile-border bg-profile-panel p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="profile-settings-title" className="text-lg font-extrabold">مظهر الحساب وتفضيلاتي</h2>
+                <span className="rounded-full bg-profile-soft px-3 py-1 text-xs font-bold text-profile-muted">إعدادات تجريبية</span>
+            </div>
+            <PhotoSettings onSave={onSave} />
+            <Preference label="تفعيل الوضع الليلي" description="عرض مريح في الإضاءة المنخفضة." checked={darkMode} onChange={changeTheme} />
+            <Preference label="تنبيهات الدراسة" description="تفضيل لتنبيهات الدراسة داخل الموقع." checked={profile.notifications !== false} onChange={(checked) => savePreference("notifications", checked)} />
+            <Preference label="تقرير الإنجاز الأسبوعي" description="تفضيل محفوظ؛ التقارير الفعلية ستضاف لاحقًا." checked={profile.weeklyReport !== false} onChange={(checked) => savePreference("weeklyReport", checked)} />
+            <p role="status" className="text-sm font-bold text-profile-accent empty:hidden">{message}</p>
+        </section>
+    );
+}
+
+// التقدّم والإنجازات والحساب الدراسي
+
+const badge = "w-fit rounded-full bg-profile-soft px-3 py-1 text-xs font-bold text-profile-muted";
+
+function ProfileDemoStats() {
+    return (
+        <section aria-label="مثال على ملخّص الإنجاز" className="mb-4">
+            <p className="mb-2 text-sm font-bold text-profile-muted">أرقام توضيحية من النموذج</p>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                <DemoStat icon="◔" value="63%" label="التقدم العام" />
+                <DemoStat icon="⭐" value="850" label="نقطة إنجاز" />
+                <DemoStat icon="🏅" value="4" label="شارات مكتسبة" />
+                <DemoStat icon="🔥" value="7" label="أيام متواصلة" />
+            </div>
+        </section>
+    );
+}
+
+function DemoStat({ icon, value, label }) {
+    return (
+        <div className="flex items-center gap-3 rounded-2xl border border-profile-border bg-profile-panel p-3 sm:p-4">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl bg-profile-soft text-profile-accent">{icon}</span>
+            <div>
+                <p className="text-lg font-extrabold">{value}</p>
+                <p className="text-xs leading-relaxed text-profile-muted">{label}</p>
+            </div>
+        </div>
+    );
+}
+
+function SubjectProgress({ subjects, subjectsUrl }) {
+    const rows = [];
+    for (const subject of subjects) {
+        rows.push(
+            <li key={subject.name}>
+                <div className="mb-1 flex items-center justify-between gap-2 text-sm">
+                    <span>{subject.name}</span>
+                    <strong>{subject.percent}%</strong>
+                </div>
+                <progress aria-label={subject.name} className="block h-2.5 w-full overflow-hidden rounded-full bg-profile-soft [&::-webkit-progress-bar]:bg-profile-soft [&::-webkit-progress-value]:bg-blue-600 [&::-moz-progress-bar]:bg-blue-600" max="100" value={subject.percent} />
+            </li>
+        );
+    }
+
+    return (
+        <section aria-labelledby="profile-progress-title" className={card}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="profile-progress-title" className="font-extrabold">تقدمي في موادي</h2>
+                <a href={subjectsUrl} className="inline-flex min-h-11 items-center text-sm font-bold text-profile-accent hover:underline">جميع المواد <span aria-hidden="true">←</span></a>
+            </div>
+            <ul className="mt-2 grid gap-3">{rows}</ul>
+            <p className="mt-4 rounded-xl bg-profile-soft p-3 text-sm leading-relaxed text-profile-muted">النسب مبنية على الدروس المحفوظة في النموذج التجريبي على هذا الجهاز.</p>
+        </section>
+    );
+}
+
+function ProfileAchievements() {
+    return (
+        <section aria-labelledby="profile-badges-title" className={card}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="profile-badges-title" className="font-extrabold">شاراتي وإنجازاتي</h2>
+                <span className={badge}>أمثلة</span>
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+                <li className={badge}>🔥 7 أيام متتالية</li>
+                <li className={badge}>📚 قارئ مجتهد</li>
+                <li className={badge}>🎯 بداية قوية</li>
+                <li className={badge}>⭐ طالب نشيط</li>
+            </ul>
+            <div className="mt-4 border-t border-profile-border pt-4">
+                <h3 className="font-bold">نشاطي الأخير</h3>
+                <ul className="mt-3 grid gap-3 text-sm">
+                    <li><strong>أنهيت تدريبًا قصيرًا</strong><p className="text-profile-muted">مثال توضيحي • رياضيات</p></li>
+                    <li><strong>راجعت إحدى الوحدات</strong><p className="text-profile-muted">مثال توضيحي • التفاضل</p></li>
+                    <li><strong>حصلت على شارة النشاط</strong><p className="text-profile-muted">بيانات تجريبية للواجهة</p></li>
+                </ul>
+            </div>
+        </section>
+    );
+}
+
+function AcademicAccount({ country, track, goal, changeTrack }) {
+    let term = "التوجيهي";
+    if (country === "مصر") {
+        term = "الثانوية العامة";
+    }
+
+    return (
+        <section aria-labelledby="profile-account-title" className={card}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="profile-account-title" className="font-extrabold">حسابي الدراسي</h2>
+                <span className={badge}>{term}</span>
+            </div>
+            <div className="my-3 rounded-xl bg-profile-soft p-3 text-sm">
+                <p className="font-bold">{country} • المسار {track}</p>
+                <p className="mt-1 text-profile-muted">العام الدراسي 2026 / 2027 (تجريبي)</p>
+            </div>
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-2 text-sm">
+                <div>
+                    <p className="font-bold">هدفي هذا العام</p>
+                    <p className="mt-1 text-profile-muted">الوصول إلى معدل {goal}%</p>
+                </div>
+                <span className={badge}>🎯 هدف شخصي</span>
+            </div>
+            {changeTrack}
+        </section>
+    );
+}
+
+function ProfileProgress({ subjects, subjectsUrl, country, track, goal, changeTrack }) {
+    return (
+        <aside aria-label="التقدم والحساب الدراسي" className="grid gap-4">
+            <SubjectProgress subjects={subjects} subjectsUrl={subjectsUrl} />
+            <ProfileAchievements />
+            <AcademicAccount country={country} track={track} goal={goal} changeTrack={changeTrack} />
+        </aside>
     );
 }
 
