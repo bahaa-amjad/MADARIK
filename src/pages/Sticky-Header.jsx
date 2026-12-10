@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import useToggle from "../hooks/useToggle.js";
 
 const pages = [
   { path: "/Home.html", label: "الرئيسية" },
   { path: "/react/subjects", label: "موادي" },
-  { path: "/madarik-aniqadh.html", label: "مَدارك إنقاذ" },
+  { path: "/react/madarik-aniqadh", label: "مَدارك إنقاذ" },
   { path: "/my-study-plan.html", label: "خطتي الدراسية" },
   { path: "/react/saved-items", label: "المحفوظات" },
   { path: "/react/level-analysis", label: "تحليل المستوى" },
@@ -16,7 +17,7 @@ const pages = [
   { path: "/react/sponsorships", label: "الرعايات" },
   { path: "/react/development-roadmap", label: "خارطة التطوير" },
   { path: "/react/admin-dashboard", label: "لوحة الإدارة" },
-  { path: "/personal-profile.html", label: "الملف الشخصي" },
+  { path: "/react/personal-profile", label: "الملف الشخصي" },
   { path: "/react/scholarships", label: "المنح الدراسية" },
 ];
 
@@ -40,7 +41,7 @@ export default function Header({
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { isOpen: menuOpen, toggle: toggleMenu, setIsOpen: setMenuOpen } = useToggle();
   const currentPath = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   const activePath = currentPath === "/" || currentPath === "/index.html" ? "/home.html" : currentPath;
   const currentPage = pages.find((page) => page.path.toLowerCase() === activePath);
@@ -48,14 +49,14 @@ export default function Header({
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+  }, [pathname, setMenuOpen]);
   useEffect(() => {
     window.lucide?.createIcons({ root: header.current });
   }, []);
   return (
     <header
       ref={header}
-      className="fixed top-0 left-0 right-0 z-10 max-h-[85dvh] md:max-h-40 w-full overflow-y-auto bg-[#142847] px-4 py-3 text-white md:px-6 md:py-2 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white"
+      className="fixed inset-x-0 top-0 z-10 max-h-[85dvh] overflow-x-hidden overflow-y-auto lg:max-h-40 bg-[#142847] px-4 py-3 text-white md:px-6 md:py-2 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
@@ -64,24 +65,24 @@ export default function Header({
       }}
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0 text-sm sm:text-base">
+        <div className="min-w-0 break-words text-sm sm:text-base">
           <span className="font-bold">مَدارِك / </span>
-          <span className="md:hidden">{pageTitle}</span>
-          <span className="hidden md:inline">لوحتي الدراسية</span>
+          <span className="lg:hidden">{pageTitle}</span>
+          <span className="hidden lg:inline">لوحتي الدراسية</span>
         </div>
 
         <button type="button" ref={menuButton} aria-controls="madarik-navigation"
-          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}
-          className="min-h-11 shrink-0 rounded-lg border border-[#D2DCEA] px-3 text-sm md:hidden">
+          aria-expanded={menuOpen} onClick={toggleMenu}
+          className="min-h-11 shrink-0 rounded-lg border border-[#D2DCEA] px-3 text-sm lg:hidden">
           {menuOpen ? "إغلاق القائمة" : "القائمة"}
         </button>
-        <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-4">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-4">
           <div>
             <input
               type="text"
               placeholder="ابحث عن مادة أو درس"
               aria-label="ابحث عن مادة أو درس"
-              className="bg-white text-[#1E293B] placeholder:text-[#52647A] w-40 rounded-lg border border-[#D2DCEA] p-2 text-sm lg:w-56"
+              className="bg-white text-[#1E293B] placeholder:text-[#52647A] w-40 rounded-lg border border-[#D2DCEA] p-2 text-sm xl:w-56"
             />
           </div>
 
@@ -97,7 +98,7 @@ export default function Header({
 
           <div>
             <a
-              href={basePath + "/personal-profile.html"}
+              href={basePath + "/react/personal-profile"}
               aria-label="الملف الشخصي"
               className="block p-2 hover:bg-[#1D46AD]"
             >
@@ -116,11 +117,11 @@ export default function Header({
         onClick={(event) => {
           if (event.target.closest("a")) setMenuOpen(false);
         }}
-        className={`${menuOpen ? "grid" : "hidden"} mt-2 grid-cols-2 gap-1 text-sm sm:grid-cols-3 md:grid md:grid-cols-6 md:text-xs lg:grid-cols-9`}
+        className={`${menuOpen ? "grid" : "hidden"} mt-2 max-h-[65dvh] grid-cols-2 gap-1 overflow-y-auto p-1 text-sm sm:grid-cols-3 md:grid-cols-4 lg:grid lg:max-h-none lg:grid-cols-9 lg:overflow-visible lg:text-xs`}
       >
         {pages.map(({ path, label }) => {
           const current = path === currentPage?.path;
-          const classes = "flex min-h-11 items-center justify-center rounded-lg px-2 py-1 text-center hover:bg-[#1D46AD] aria-[current=page]:bg-[#EAF1FF] aria-[current=page]:text-[#2459DB] md:min-h-7";
+          const classes = "flex min-h-11 items-center justify-center rounded-lg px-2 py-1 text-center break-words hover:bg-[#1D46AD] aria-[current=page]:bg-[#EAF1FF] aria-[current=page]:text-[#2459DB] lg:min-h-7";
           return renderLink(path, label, classes, current);
         })}
       </nav>

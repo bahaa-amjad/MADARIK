@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
 const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
@@ -6,16 +6,36 @@ const infoButtonClasses = "rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium
 
 export default function DevelopmentRoadmap() {
   const [featureName, setFeatureName] = useState("");
-  const [features, setFeatures] = useState([
-    { name: "غرف دراسة جماعية", votes: 86, description: "غرف للطلاب لمراجعة الدروس وحلّ التمارين مع بعض." },
-    { name: "مؤقت بومودورو", votes: 72, description: "تقسيم وقت الدراسة إلى جلسات تركيز وبينها استراحات قصيرة." },
-    { name: "الدراسة دون اتصال", votes: 61, description: "حفظ المواد المختارة لقراءتها عند انقطاع الإنترنت." },
-    { name: "مسابقات بين الطلاب", votes: 45, description: "تحديات قصيرة لمراجعة المادة بأسئلة متنوعة." },
-    { name: "تذكير بمواعيد الامتحانات", votes: 0, description: "تنبيه قبل موعد الامتحان لمساعدة الطالب على ترتيب مراجعته." },
-    { name: "بطاقات مراجعة سريعة", votes: 0, description: "بطاقات سؤال وجواب لمراجعة التعاريف والقوانين." },
-    { name: "تتبّع تقدّم الدراسة", votes: 0, description: "ملخص يبيّن الدروس اللي خلصت واللي لسه عليك." },
-    { name: "قائمة للأسئلة الصعبة", votes: 0, description: "مكان تحفظ فيه الأسئلة اللي بدك ترجع تحلّها." },
-  ]);
+  const [features, setFeatures] = useState([]);
+  const [initialData, setInitialData] = useState(null);
+  const [error, setError] = useState("");
+  const canEdit = initialData !== null;
+
+  useEffect(() => {
+    let active = true;
+
+    fetch(import.meta.env.BASE_URL + "mock/roadmap.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("تعذّر تحميل المقترحات.");
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data?.features) || !Number.isFinite(data.released) || !Number.isFinite(data.inDevelopment)) {
+          throw new Error("تعذّر تحميل المقترحات.");
+        }
+        if (active) {
+          setFeatures(data.features);
+          setInitialData(data);
+        }
+      })
+      .catch(() => {
+        if (active) setError("تعذّر تحميل المقترحات.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
 
@@ -29,7 +49,7 @@ export default function DevelopmentRoadmap() {
   function addFeature(e) {
     e.preventDefault();
     const name = featureName.trim();
-    if (name === "") {
+    if (!canEdit || name === "") {
       return;
     }
     setFeatures([...features, { name, votes: 0 }]);
@@ -46,14 +66,14 @@ export default function DevelopmentRoadmap() {
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          { label: "ميزات أُطلقت", count: 12, id: "released-count" },
-          { label: "قيد التطوير", count: 4, id: "development-count" },
+          { label: "ميزات أُطلقت", count: initialData?.released, id: "released-count" },
+          { label: "قيد التطوير", count: initialData?.inDevelopment, id: "development-count" },
           { label: "المقترحات", count: features.length, id: "proposal-count" },
           { label: "إجمالي الأصوات", count: totalVotes, id: "vote-count" },
         ].map(({ label, count, id }) => (
           <div key={id} className={panelClasses}>
             <p className="text-sm text-[#52647A]">{label}</p>
-            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{count}</p>
+            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{canEdit ? count : "—"}</p>
           </div>
         ))}
       </div>
@@ -62,6 +82,11 @@ export default function DevelopmentRoadmap() {
         <section className={panelClasses + " min-w-0 lg:col-span-2"}>
           <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
           <p className="mb-3 text-sm text-[#52647A]">أمثلة على أفكار ممكن تتطوّر مستقبلاً. اختَر الفكرة اللي بتفيدك وصوّت إلها.</p>
+          {!canEdit && (
+            <p role={error ? "alert" : "status"} className="mb-3 text-sm text-[#52647A]">
+              {error || "جاري تحميل المقترحات..."}
+            </p>
+          )}
           <div id="features" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {features.map((feature, index) => (
               <article key={index} className="flex flex-col gap-3 rounded-lg border border-[#D2DCEA] p-3">
@@ -95,7 +120,7 @@ export default function DevelopmentRoadmap() {
               onChange={(e) => setFeatureName(e.target.value)}
               required
             />
-            <button type="submit" className={buttonClasses + " w-full"}>إضافة الميزة</button>
+            <button type="submit" disabled={!canEdit} className={buttonClasses + " w-full disabled:opacity-50"}>إضافة الميزة</button>
           </form>
 
           <section className={panelClasses}>

@@ -1,19 +1,4 @@
-import { useState } from "react";
-
-const initialQuestionCount = 248;
-const initialItems = [
-  { id: 1, name: "الرياضيات", type: "مادة", status: "منشور" },
-  { id: 2, name: "الفيزياء", type: "مادة", status: "منشور" },
-  { id: 3, name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
-  { id: 4, name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
-  { id: 5, name: "منهاج مصر", type: "منهاج", status: "مفعل" },
-  { id: 6, name: "قوانين نيوتن", type: "ملخص - الفيزياء", topic: "الحركة والقوى", status: "بانتظار المراجعة" },
-  { id: 7, name: "تطبيقات على التكامل", type: "سؤال - الرياضيات", topic: "التكامل المحدد", status: "منشور" },
-  { id: 8, name: "توصيل المقاومات", type: "سؤال - الفيزياء", topic: "الدوائر الكهربائية", status: "بانتظار المراجعة" },
-  { id: 9, name: "مراجعة الدوال", type: "ملخص - الرياضيات", topic: "الاقترانات", status: "منشور" },
-  { id: 10, name: "مراجعة قوانين الحركة", type: "سؤال - الفيزياء", topic: "الحركة في خط مستقيم", status: "بانتظار المراجعة" },
-  { id: 11, name: "منهاج فلسطين", type: "منهاج", status: "مفعل" },
-];
+import { useEffect, useState } from "react";
 
 const pendingStatus = "بانتظار المراجعة";
 const fieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 text-[#1E293B] placeholder:text-[#52647A]";
@@ -26,9 +11,38 @@ export default function AdminDashboard() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [feedback, setFeedback] = useState("");
-  const [items, setItems] = useState(initialItems);
+  const [items, setItems] = useState([]);
+  const [initialData, setInitialData] = useState(null);
+  const [error, setError] = useState("");
+  const canEdit = initialData !== null;
 
-  const questionCount = initialQuestionCount + items.length - initialItems.length;
+  useEffect(() => {
+    let active = true;
+
+    fetch(import.meta.env.BASE_URL + "mock/admin-content.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("تعذّر تحميل محتوى لوحة الإدارة.");
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data?.items) || !Number.isFinite(data.questionCount)) {
+          throw new Error("تعذّر تحميل محتوى لوحة الإدارة.");
+        }
+        if (active) {
+          setItems(data.items);
+          setInitialData(data);
+        }
+      })
+      .catch(() => {
+        if (active) setError("تعذّر تحميل محتوى لوحة الإدارة.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const questionCount = canEdit ? initialData.questionCount + items.length - initialData.items.length : 0;
   const pendingCount = items.filter((item) => item.status === pendingStatus).length;
   const visibleItems = items.filter((item) => {
     const matchesStatus = statusFilter === "" || item.status === statusFilter;
@@ -39,13 +53,15 @@ export default function AdminDashboard() {
   function addQuestion(e) {
     e.preventDefault();
 
+    if (!canEdit) return;
+
     if (question.trim() === "" || topic.trim() === "") {
       setFeedback("اكتب عنوان السؤال والموضوع قبل الإضافة.");
       return;
     }
 
     const newQuestion = {
-      id: items.length + 1,
+      id: Math.max(0, ...items.map((item) => item.id)) + 1,
       name: question.trim(),
       type: "سؤال - " + subject,
       status: pendingStatus,
@@ -78,7 +94,7 @@ export default function AdminDashboard() {
         ].map(({ label, count, id }) => (
           <div key={id} className="rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
             <p className="text-sm text-[#52647A]">{label}</p>
-            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{count}</p>
+            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{canEdit ? count : "—"}</p>
           </div>
         ))}
       </div>
@@ -104,7 +120,13 @@ export default function AdminDashboard() {
               </select>
             </label>
           </div>
-          <p className="mb-2 text-sm text-[#52647A]">النتائج: {visibleItems.length} من {items.length}</p>
+          {canEdit ? (
+            <p className="mb-2 text-sm text-[#52647A]">النتائج: {visibleItems.length} من {items.length}</p>
+          ) : (
+            <p role={error ? "alert" : "status"} className="mb-2 text-sm text-[#52647A]">
+              {error || "جاري تحميل المحتوى..."}
+            </p>
+          )}
 
           <div className="overflow-x-auto rounded-lg border border-[#D2DCEA]">
             <table className="w-full min-w-[460px] text-right text-sm">
@@ -138,7 +160,7 @@ export default function AdminDashboard() {
                     </td>
                   </tr>
                 ))}
-                {visibleItems.length === 0 && (
+                {canEdit && visibleItems.length === 0 && (
                   <tr className="border-t border-[#D2DCEA]">
                     <td colSpan="4" className="p-5 text-center text-[#52647A]">ما في عناصر مطابقة للبحث أو الفلتر.</td>
                   </tr>
@@ -163,7 +185,7 @@ export default function AdminDashboard() {
             <label htmlFor="topic" className="text-sm">الموضوع / الوحدة</label>
             <input id="topic" className={fieldClasses} value={topic} onChange={(e) => setTopic(e.target.value)} required />
 
-            <button type="submit" className={buttonClasses}>أضف السؤال للمراجعة</button>
+            <button type="submit" disabled={!canEdit} className={buttonClasses + " disabled:opacity-50"}>أضف السؤال للمراجعة</button>
           </form>
           <section className="rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
             <h2 className="font-bold text-[#142847]">خطوات مراجعة المحتوى</h2>

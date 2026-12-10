@@ -249,10 +249,10 @@ function LevelAnalysis() {
         <section className="m-4 flex flex-col gap-3 rounded-[10px] border border-gray-200 bg-white p-4">
           <div className="flex items-center justify-between">
             <h3 className="text-[16px] font-bold">🛟 مَدارك إنقاذ — الفجوات الأساسية</h3>
-            <a href="/madarik-aniqadh.html"><span className="text-[14px] font-bold text-[#2459DB]">افتح إنقاذ ←</span></a>
+            <a href={import.meta.env.BASE_URL + "react/madarik-aniqadh"}><span className="text-[14px] font-bold text-[#2459DB]">افتح إنقاذ ←</span></a>
           </div>
           <p className="text-[12px] text-gray-500">ابدأ تشخيصًا قصيرًا لتحصل على تصور أولي للفجوات التي قد تعيقك عن فهم الدروس الحالية.</p>
-          <a href="/madarik-aniqadh.html" className="hvr-grow-shadow hvr-icon-wobble-horizontal inline-flex self-start items-center rounded-[10px] bg-[#EAF1FF] p-2 px-3 text-[12px] font-bold text-[#2459DB]">ابدأ التشخيص <span className="hvr-icon inline-block">&gt;</span></a>
+          <a href={import.meta.env.BASE_URL + "react/madarik-aniqadh"} className="hvr-grow-shadow hvr-icon-wobble-horizontal inline-flex self-start items-center rounded-[10px] bg-[#EAF1FF] p-2 px-3 text-[12px] font-bold text-[#2459DB]">ابدأ التشخيص <span className="hvr-icon inline-block">&gt;</span></a>
         </section>
 
         <p className="m-5 text-center text-[12px] text-gray-500">الصفحة الخاصة بنتائج تحليل المستوى في موقع مَدارِك</p>

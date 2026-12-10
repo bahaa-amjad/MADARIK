@@ -1,4 +1,5 @@
 import { useState } from "react";
+import useToggle from "../hooks/useToggle.js";
 
 const weenUrl = "https://ween.ps/search?universityId=338a3b90-6827-42e7-9073-7c2b8036012b";
 const scholarshipsUrl = "https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/";
@@ -269,9 +270,9 @@ const buttonClasses = "inline-block rounded-lg bg-[#2459DB] px-4 py-2 text-sm fo
 const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1D46AD]";
 
 export default function Scholarships() {
-  const [showTerms, setShowTerms] = useState(false);
-  const [showPrograms, setShowPrograms] = useState(false);
-  const [showFilters, setShowFilters] = useState(true);
+  const { isOpen: showTerms, toggle: toggleTerms } = useToggle();
+  const { isOpen: showPrograms, toggle: togglePrograms } = useToggle();
+  const { isOpen: showFilters, toggle: toggleFilters } = useToggle(true);
   const [search, setSearch] = useState("");
   const [favoriteIds, setFavoriteIds] = useState(() => {
     try {
@@ -317,7 +318,7 @@ export default function Scholarships() {
             <h1 id="najah-title" className="mt-1 text-2xl font-bold sm:text-3xl">جامعة النجاح الوطنية</h1>
             <p className="mt-2 text-[#EAF1FF]">تعرّف على منح الجامعة واستكشف التخصصات اللي بتناسبك.</p>
           </div>
-          <button id="toggle-terms" type="button" aria-expanded={showTerms} aria-controls="terms" onClick={() => setShowTerms(!showTerms)} className={buttonClasses}>
+          <button id="toggle-terms" type="button" aria-expanded={showTerms} aria-controls="terms" onClick={toggleTerms} className={buttonClasses}>
             {showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
           </button>
         </div>
@@ -367,7 +368,7 @@ export default function Scholarships() {
               <h2 id="programs-title" className="text-xl font-bold text-[#142847]">التخصصات الجامعية</h2>
               <p className="mt-1 text-sm text-[#52647A]">{programs.length} برنامجًا في دليل وين</p>
             </div>
-            <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={() => setShowPrograms(!showPrograms)} className={buttonClasses}>
+            <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={togglePrograms} className={buttonClasses}>
               {showPrograms ? "إخفاء التخصصات" : "عرض التخصصات"}
             </button>
           </div>
@@ -425,7 +426,7 @@ export default function Scholarships() {
               type="button"
               aria-expanded={showFilters}
               aria-controls="filter-options"
-              onClick={() => setShowFilters(!showFilters)}
+              onClick={toggleFilters}
               className={buttonClasses}
             >
               {showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}
