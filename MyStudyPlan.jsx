@@ -362,7 +362,7 @@ function App() {
     if (name && name.trim()) {
       setCourses([...courses, {
         id: Date.now(),
-        name: name,
+        name: name.trim(),
         code: "NEW",
         hours: 3,
         progress: 0,
