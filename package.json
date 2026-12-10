@@ -8,6 +8,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:saved-items": "esbuild SavedItems.jsx --bundle --jsx=automatic --minify --outfile=saved-items.js",
     "build:rescue": "esbuild Rescue.jsx --bundle --jsx=automatic --minify --outfile=madarik-rescue.js",
+    "build:profile": "esbuild Profile.jsx --bundle --jsx=automatic --minify --outfile=personal-profile.js",
     "check:types": "tsc --noEmit",
     "build": "vite build",
     "build:header": "esbuild src/header-entry.jsx --bundle --jsx=automatic --minify --outfile=Sticky-Header.js",
