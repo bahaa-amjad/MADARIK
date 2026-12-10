@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { createRoot } from "react-dom/client";
 import { showNoResults } from "../../show-no-results.js";
 
 const subjects = ["رياضيات", "فيزياء", "كيمياء", "اللغة العربية", "التاريخ", "الجغرافيا"];
@@ -64,7 +63,7 @@ function RescueHero() {
                 <h2 className="mt-2 text-xl font-extrabold leading-relaxed sm:text-2xl">مش لازم تعيد المنهاج كله حتى تفهم درس واحد.</h2>
                 <p className="mt-2 text-sm leading-relaxed text-blue-50">تشخيص قصير، ترتيب فجوات التأسيس، وخطوات مراجعة صغيرة قابلة للتنفيذ.</p>
                 <div className="mt-4 flex flex-wrap items-start gap-3">
-                    <a href="./my-study-plan.html" className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#142847] hover:bg-blue-50">
+                    <a href={import.meta.env.BASE_URL + "my-study-plan.html"} className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#142847] hover:bg-blue-50">
                         <span aria-hidden="true">🚨 </span>الامتحان قرب وأنا متراكم
                     </a>
                     <p className="py-2 text-sm text-blue-50">ابدأ من اختبار المهارات أدناه</p>
@@ -249,17 +248,18 @@ function RescueFollowUp() {
         <section aria-labelledby="rescue-follow-up-title" className={card}>
             <h2 id="rescue-follow-up-title" className="font-extrabold">متابعة المراجعة</h2>
             <div className="mt-3 flex flex-wrap gap-2">
-                <a href="./my-study-plan.html" className={"inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold " + blueButton}>افتح خطتي الدراسية</a>
-                <a href="./level-analysis.html" className={"inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold " + lightButton}>تحليل المستوى</a>
+                <a href={import.meta.env.BASE_URL + "my-study-plan.html"} className={"inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold " + blueButton}>افتح خطتي الدراسية</a>
+                <a href={import.meta.env.BASE_URL + "react/level-analysis"} className={"inline-flex min-h-11 items-center rounded-xl px-4 py-2 text-sm font-bold " + lightButton}>تحليل المستوى</a>
             </div>
         </section>
     );
 }
 
-function RescuePage({ startingData }) {
+export default function RescuePage() {
+    const [startingData] = useState(readStartingData);
 
     return (
-        <>
+        <main className="mx-auto max-w-7xl px-4 pb-8 pt-24 text-[#142847] sm:px-6 md:pt-44">
             <h1 className="sr-only">مَدارك إنقاذ</h1>
             <RescueHero />
             <RescueStages />
@@ -274,9 +274,6 @@ function RescuePage({ startingData }) {
             <p className="mt-4 text-xs leading-relaxed text-slate-600">
                 مَدارك إنقاذ في هذه النسخة نموذج تعليمي تفاعلي بأسئلة عامة، وليس تشخيصًا معتمدًا رسميًا أو نظام ذكاء اصطناعي متصلًا.
             </p>
-        </>
+        </main>
     );
 }
-
-const startingData = readStartingData();
-createRoot(document.getElementById("rescue-root")).render(<RescuePage startingData={startingData} />);

@@ -7,7 +7,7 @@ let siteBase = "/";
 
 const legacyPaths = new Map(
   [
-    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships", "saved-items"].map((name) => [
+    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships", "saved-items", "madarik-aniqadh", "personal-profile"].map((name) => [
       "/" + name + ".html",
       "/react/" + name,
     ]),
@@ -42,12 +42,7 @@ export default defineConfig({
       },
       generateBundle() {
         const files = getHtmlFiles();
-        files.push(
-          "Sticky-Header.js",
-          "madarik-rescue.js",
-          "personal-profile.js",
-          ...readdirSync("image").map((file) => "image/" + file),
-        );
+        files.push(...readdirSync("image").map((file) => "image/" + file));
         for (const fileName of files) {
           const route = legacyPaths.get("/" + fileName);
           const source = route

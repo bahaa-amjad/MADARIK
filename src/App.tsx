@@ -16,6 +16,8 @@ import Scholarships from "./pages/scholarships.jsx";
 import AdminDashboard from "./pages/admin-dashboard.jsx";
 import DevelopmentRoadmap from "./pages/development-roadmap.jsx";
 import Home from "./pages/Home.jsx";
+import ProfilePage from "./pages/Profile.jsx";
+import RescuePage from "./pages/madarik-aniqadh.jsx";
 import SavedItemsPage from "./pages/SavedItems.jsx";
 import LevelAnalysis from "./pages/LevelAnalysis.jsx";
 import Notifications from "./pages/Notifications.jsx";
@@ -24,10 +26,8 @@ import Sponsorships from "./pages/Sponsorships.jsx";
 const documents = [
   "curriculum-search.html",
   "focus-mode.html",
-  "madarik-aniqadh.html",
   "madarik-lab.html",
   "my-study-plan.html",
-  "personal-profile.html",
 ];
 
 function OpenDocument({ file }: { file: string }) {
@@ -79,6 +79,8 @@ function PageRoutes() {
       <Routes>
         <Route path="/react/scholarships" element={<Scholarships />} />
         <Route path="/react/saved-items" element={<SavedItemsPage />} />
+        <Route path="/react/madarik-aniqadh" element={<RescuePage />} />
+        <Route path="/react/personal-profile" element={<ProfilePage />} />
         <Route path="/react/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/react/level-analysis" element={<LevelAnalysis />} />
         <Route path="/react/notifications" element={<Notifications />} />
@@ -87,7 +89,7 @@ function PageRoutes() {
           path="/react/development-roadmap"
           element={<DevelopmentRoadmap />}
         />
-        {["scholarships", "admin-dashboard", "development-roadmap", "saved-items"].map(
+        {["scholarships", "admin-dashboard", "development-roadmap", "saved-items", "madarik-aniqadh", "personal-profile"].map(
           (name) => (
             <Route
               key={name}
