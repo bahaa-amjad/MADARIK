@@ -7,7 +7,7 @@ let siteBase = "/";
 
 const legacyPaths = new Map(
   [
-    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships", "saved-items", "madarik-aniqadh", "personal-profile", "curriculum-search", "madarik-lab", "my-study-plan"].map((name) => [
+    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships", "saved-items", "madarik-aniqadh", "personal-profile", "my-study-plan", "madarik-lab", "curriculum-search"].map((name) => [
       "/" + name + ".html",
       "/react/" + name,
     ]),

@@ -92,6 +92,90 @@ const kindNames = {
   studio: "مختبر مَدارك",
 };
 
+const eyebrowClass = "mb-2 text-[11px] font-extrabold text-[#2459DB]";
+
+function SearchFilters({ filter, onFilter }) {
+  return (
+    <div className="mb-[17px] flex flex-wrap gap-1.5 sm:gap-[7px]">
+      {["all", ...subjects].map((subject) => (
+        <button
+          key={subject}
+          type="button"
+          className="cursor-pointer rounded-full border border-[#dce4ef] bg-white px-[11px] py-2 text-[11px] font-bold text-slate-500 transition hover:border-[#9ab7ee] hover:text-[#2459DB] aria-pressed:border-[#9ab7ee] aria-pressed:bg-[#EAF1FF] aria-pressed:text-[#2459DB] sm:px-3.5 sm:py-[9px]"
+          aria-pressed={filter === subject}
+          onClick={() => onFilter(subject)}
+        >
+          {subject === "all" ? "جميع المواد" : subject}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SearchResults({ results, onSelect }) {
+  return (
+    <>
+      <div className="flex items-center justify-between border-t border-[#e7edf5] pt-3.5 pb-2.5">
+        <strong className="text-xs">نتائج البحث</strong>
+        <span className="text-[10px] text-slate-500" aria-live="polite">{results.length} نتيجة</span>
+      </div>
+      {results.length === 0 ? (
+        <div className="rounded-[15px] border border-dashed border-[#b9cae6] bg-[#EAF1FF] px-[17px] py-[30px] text-center leading-loose">
+          <strong className="block text-sm">لا توجد نتائج مطابقة</strong>
+          <p className="mt-[5px] text-[11px] text-slate-500">
+            جرّب اسم مادة أو وحدة أخرى. البحث هنا ضمن فهرس المحتوى التجريبي فقط.
+          </p>
+        </div>
+      ) : (
+        results.map((item, index) => (
+          <button
+            type="button"
+            className="mb-[9px] flex w-full cursor-pointer items-center gap-[9px] rounded-[13px] border border-[#dce4ef] bg-white p-[11px] text-right transition hover:-translate-y-px hover:border-[#7fa8ee] hover:bg-[#EAF1FF] sm:gap-3 sm:p-3.5"
+            key={item.subject + "-" + item.title + "-" + index}
+            onClick={() => onSelect(item)}
+          >
+            <span className="grid size-[42px] shrink-0 place-items-center rounded-[11px] bg-[#EAF1FF] text-[19px] text-[#2459DB]" aria-hidden="true">
+              {item.kind === "unit" ? "▤" : "⌕"}
+            </span>
+            <span className="min-w-0 flex-1">
+              <strong className="block [overflow-wrap:anywhere] text-xs sm:text-[13px]">{item.title}</strong>
+              <span className="mt-[5px] block text-[11px] leading-relaxed text-slate-500">{item.subject} · {item.detail}</span>
+            </span>
+            <span className="hidden shrink-0 rounded-[7px] bg-[#f1f4f8] px-[9px] py-1.5 text-[10px] text-slate-500 sm:inline">
+              {kindNames[item.kind]}
+            </span>
+            <span className="shrink-0 text-[11px] font-extrabold text-[#2459DB]">عرض ←</span>
+          </button>
+        ))
+      )}
+    </>
+  );
+}
+
+function ResultDialog({ result, onClose }) {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#142847]/60 p-[18px]"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <div role="dialog" aria-labelledby="curriculum-result-title" className="w-full max-w-[420px] rounded-[17px] bg-white p-[23px] shadow-xl">
+        <div className={eyebrowClass}>{kindNames[result.kind]}</div>
+        <h2 id="curriculum-result-title" className="mb-[9px] text-[19px] font-bold">{result.title}</h2>
+        <p className="text-xs leading-[1.9] text-slate-500">المادة: {result.subject}</p>
+        <p className="text-xs leading-[1.9] text-slate-500">{result.detail}</p>
+        <button type="button" autoFocus onClick={onClose} className="mt-3 cursor-pointer rounded-[9px] bg-[#EAF1FF] px-4 py-2.5 text-[11px] font-extrabold text-[#2459DB] hover:bg-blue-100">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function CurriculumSearch() {
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
@@ -123,444 +207,41 @@ export default function CurriculumSearch() {
   }
 
   return (
-    <main
-      dir="rtl"
-      className="curriculum-search min-h-screen bg-[#E8EDF6] px-4 pb-8 pt-24 text-[#142847] sm:px-7 md:pt-44"
-    >
-      <style>{`
-        .curriculum-search * { box-sizing: border-box; }
-
-        .curriculum-search {
-          font-family: Arial, sans-serif;
-        }
-
-        .curriculum-search button, .curriculum-search input {
-          font-family: inherit;
-        }
-
-        .search-page {
-          width: 100%;
-          max-width: 1120px;
-          margin: auto;
-        }
-
-        .page-head {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 15px;
-          margin-bottom: 20px;
-        }
-
-        .eyebrow {
-          color: #2459DB;
-          font-size: 11px;
-          font-weight: 800;
-          margin-bottom: 8px;
-        }
-
-        .page-head h1 {
-          font-size: 25px;
-          font-weight: 900;
-          margin: 0 0 8px;
-          color: #142847;
-        }
-
-        .page-head p {
-          color: #64748b;
-          font-size: 12px;
-          line-height: 1.9;
-          margin: 0;
-        }
-
-        .search-card {
-          background: #FFFFFF;
-          border: 1px solid #dce4ef;
-          border-radius: 17px;
-          padding: 22px;
-          box-shadow: 0 3px 12px #14284708;
-        }
-
-        .search-input-wrap {
-          display: flex;
-          align-items: center;
-          gap: 11px;
-          border: 1px solid #dce4ef;
-          background: #FFFFFF;
-          border-radius: 12px;
-          padding: 0 14px;
-          min-height: 53px;
-          transition: border-color .2s, box-shadow .2s;
-        }
-
-        .search-input-wrap:focus-within {
-          border-color: #2459DB;
-          box-shadow: 0 0 0 3px #2459DB18;
-        }
-
-        .search-icon {
-          color: #2459DB;
-          flex-shrink: 0;
-          font-size: 20px;
-        }
-
-        .search-input-wrap input {
-          flex: 1;
-          min-width: 0;
-          border: 0;
-          outline: 0;
-          background: transparent;
-          color: #142847;
-          font-size: 13px;
-          padding: 14px 0;
-        }
-
-        .search-input-wrap input::placeholder {
-          color: #94a3b8;
-        }
-
-        .clear-btn {
-          border: 0;
-          background: #EAF1FF;
-          color: #2459DB;
-          border-radius: 8px;
-          padding: 8px 13px;
-          font-size: 11px;
-          font-weight: 800;
-          cursor: pointer;
-          white-space: nowrap;
-        }
-
-        .clear-btn:hover {
-          background: #dce8ff;
-        }
-
-        .search-subtitle {
-          margin: 12px 0 18px;
-          color: #64748b;
-          font-size: 11px;
-          line-height: 1.9;
-        }
-
-        .feature-tabs {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 7px;
-          margin-bottom: 17px;
-        }
-
-        .feature-chip {
-          border: 1px solid #dce4ef;
-          border-radius: 99px;
-          padding: 9px 14px;
-          background: #FFFFFF;
-          font-size: 11px;
-          font-weight: 750;
-          color: #64748b;
-          cursor: pointer;
-          transition: .18s;
-        }
-
-        .feature-chip:hover {
-          border-color: #9ab7ee;
-          color: #2459DB;
-        }
-
-        .feature-chip.active {
-          color: #2459DB;
-          background: #EAF1FF;
-          border-color: #9ab7ee;
-        }
-
-        .results-heading {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 14px 0 10px;
-          border-top: 1px solid #e7edf5;
-        }
-
-        .results-heading strong {
-          font-size: 12px;
-          color: #142847;
-        }
-
-        .results-heading span {
-          color: #64748b;
-          font-size: 10px;
-        }
-
-        .search-result {
-          width: 100%;
-          text-align: right;
-          border: 1px solid #dce4ef;
-          border-radius: 13px;
-          padding: 14px;
-          background: #FFFFFF;
-          display: flex;
-          gap: 12px;
-          align-items: center;
-          color: #142847;
-          cursor: pointer;
-          margin-bottom: 9px;
-          transition: .18s;
-        }
-
-        .search-result:hover {
-          border-color: #7fa8ee;
-          background: #EAF1FF;
-          transform: translateY(-1px);
-        }
-
-        .result-icon {
-          background: #EAF1FF;
-          width: 42px;
-          height: 42px;
-          flex-shrink: 0;
-          border-radius: 11px;
-          display: grid;
-          place-items: center;
-          color: #2459DB;
-          font-size: 19px;
-        }
-
-        .result-info {
-          flex: 1;
-          min-width: 0;
-        }
-
-        .result-info strong {
-          font-size: 13px;
-          display: block;
-          overflow-wrap: anywhere;
-        }
-
-        .result-info p {
-          font-size: 11px;
-          color: #64748b;
-          margin: 5px 0 0;
-          line-height: 1.6;
-        }
-
-        .result-type {
-          background: #f1f4f8;
-          color: #64748b;
-          border-radius: 7px;
-          padding: 6px 9px;
-          font-size: 10px;
-          white-space: nowrap;
-        }
-
-        .result-open {
-          color: #2459DB;
-          font-size: 11px;
-          font-weight: 800;
-          white-space: nowrap;
-        }
-
-        .empty-state {
-          border: 1px dashed #b9cae6;
-          border-radius: 15px;
-          background: #EAF1FF;
-          padding: 30px 17px;
-          text-align: center;
-          color: #64748b;
-          line-height: 2;
-        }
-
-        .empty-state strong {
-          display: block;
-          font-size: 14px;
-          color: #142847;
-        }
-
-        .empty-state p {
-          font-size: 11px;
-          margin: 5px 0 0;
-        }
-
-        .result-dialog-overlay {
-          position: fixed;
-          inset: 0;
-          background: #14284799;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 18px;
-          z-index: 50;
-        }
-
-        .result-dialog {
-          width: min(420px, 100%);
-          background: white;
-          border-radius: 17px;
-          padding: 23px;
-          box-shadow: 0 20px 70px #14284735;
-        }
-
-        .result-dialog h2 {
-          font-size: 19px;
-          margin: 0 0 9px;
-        }
-
-        .result-dialog p {
-          font-size: 12px;
-          color: #64748b;
-          line-height: 1.9;
-        }
-
-        .dialog-close {
-          border: 0;
-          border-radius: 9px;
-          background: #EAF1FF;
-          color: #2459DB;
-          padding: 10px 16px;
-          font-weight: 800;
-          font-size: 11px;
-          cursor: pointer;
-          margin-top: 12px;
-        }
-
-        @media(max-width:650px) {
-          .search-card { padding: 15px; }
-          .page-head h1 { font-size: 22px; }
-          .result-type { display: none; }
-          .search-result { padding: 11px; gap: 9px; }
-          .result-info strong { font-size: 12px; }
-          .feature-tabs { gap: 6px; }
-          .feature-chip { padding: 8px 11px; }
-        }
-      `}</style>
-
-      <div className="search-page">
-        <header className="page-head">
-          <div>
-            <div className="eyebrow">التعلّم / البحث</div>
-            <h1>البحث داخل المنهاج</h1>
-            <p>
-              ابحث في أسماء المواد والوحدات والأدوات المتوفرة في النموذج الأولي.
-            </p>
-          </div>
+    <main dir="rtl" className="min-h-screen bg-[#E8EDF6] px-4 pt-24 pb-8 font-[Arial,sans-serif] text-[#142847] sm:px-7 lg:pt-40">
+      <div className="mx-auto max-w-[1120px]">
+        <header className="mb-5">
+          <div className={eyebrowClass}>التعلّم / البحث</div>
+          <h1 className="mb-2 text-[22px] font-black sm:text-[25px]">البحث داخل المنهاج</h1>
+          <p className="text-xs leading-[1.9] text-slate-500">
+            ابحث في أسماء المواد والوحدات والأدوات المتوفرة في النموذج الأولي.
+          </p>
         </header>
 
-        <section className="search-card">
-          <div className="search-input-wrap">
-            <span className="search-icon">⌕</span>
-
+        <section className="rounded-[17px] border border-[#dce4ef] bg-white p-[15px] shadow-sm sm:p-[22px]">
+          <div className="flex min-h-[53px] items-center gap-[11px] rounded-xl border border-[#dce4ef] bg-white px-3.5 transition focus-within:border-[#2459DB] focus-within:ring-3 focus-within:ring-[#2459DB]/10">
+            <span className="shrink-0 text-xl text-[#2459DB]" aria-hidden="true">⌕</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
+              className="min-w-0 flex-1 bg-transparent py-3.5 text-[13px] outline-none placeholder:text-slate-400"
               placeholder="ابحث عن التكامل، المشتقة، فيزياء، الملخصات..."
               aria-label="بحث داخل المنهاج"
             />
-
-            <button
-              className="clear-btn"
-              type="button"
-              onClick={clearSearch}
-            >
+            <button type="button" onClick={clearSearch} className="shrink-0 cursor-pointer rounded-lg bg-[#EAF1FF] px-[13px] py-2 text-[11px] font-extrabold text-[#2459DB] hover:bg-blue-100">
               مسح
             </button>
           </div>
 
-          <p className="search-subtitle">
+          <p className="mt-3 mb-[18px] text-[11px] leading-[1.9] text-slate-500">
             نتائج من العناوين المفهرسة فقط؛ لا يوجد بحث بالذكاء الاصطناعي أو في محتويات الملفات بعد.
           </p>
-
-          <div className="feature-tabs">
-            <button
-              className={`feature-chip ${filter === "all" ? "active" : ""}`}
-              onClick={() => setFilter("all")}
-            >
-              جميع المواد
-            </button>
-
-            {subjects.map((subject) => (
-              <button
-                key={subject}
-                className={`feature-chip ${filter === subject ? "active" : ""}`}
-                onClick={() => setFilter(subject)}
-              >
-                {subject}
-              </button>
-            ))}
-          </div>
-
-          <div className="results-heading">
-            <strong>نتائج البحث</strong>
-            <span>{results.length} نتيجة</span>
-          </div>
-
-          <div>
-            {results.length > 0 ? (
-              results.map((item, index) => (
-                <button
-                  className="search-result"
-                  key={`${item.subject}-${item.title}-${index}`}
-                  onClick={() => setSelectedResult(item)}
-                >
-                  <span className="result-icon">
-                    {item.kind === "unit" ? "▤" : "⌕"}
-                  </span>
-
-                  <span className="result-info">
-                    <strong>{item.title}</strong>
-                    <p>
-                      {item.subject} · {item.detail}
-                    </p>
-                  </span>
-
-                  <span className="result-type">
-                    {kindNames[item.kind]}
-                  </span>
-
-                  <span className="result-open">
-                    عرض ←
-                  </span>
-                </button>
-              ))
-            ) : (
-              <div className="empty-state">
-                <strong>لا توجد نتائج مطابقة</strong>
-                <p>
-                  جرّب اسم مادة أو وحدة أخرى. البحث هنا ضمن فهرس المحتوى التجريبي فقط.
-                </p>
-              </div>
-            )}
-          </div>
+          <SearchFilters filter={filter} onFilter={setFilter} />
+          <SearchResults results={results} onSelect={setSelectedResult} />
         </section>
       </div>
 
-      {selectedResult && (
-        <div
-          className="result-dialog-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setSelectedResult(null);
-            }
-          }}
-        >
-          <div className="result-dialog">
-            <div className="eyebrow">{kindNames[selectedResult.kind]}</div>
-
-            <h2>{selectedResult.title}</h2>
-
-            <p>
-              المادة: {selectedResult.subject}
-            </p>
-
-            <p>{selectedResult.detail}</p>
-
-            <button
-              className="dialog-close"
-              onClick={() => setSelectedResult(null)}
-            >
-              إغلاق
-            </button>
-          </div>
-        </div>
-      )}
+      {selectedResult && <ResultDialog result={selectedResult} onClose={() => setSelectedResult(null)} />}
     </main>
   );
 }
