@@ -8,7 +8,6 @@ const pages = [
   { path: "/my-study-plan.html", label: "خطتي الدراسية" },
   { path: "/react/saved-items", label: "المحفوظات" },
   { path: "/react/level-analysis", label: "تحليل المستوى" },
-  { path: "/focus-mode.html", label: "وضع التركيز" },
   { path: "/curriculum-search.html", label: "البحث في المنهاج" },
   { path: "/react/challenges", label: "التحديات" },
   { path: "/madarik-lab.html", label: "مختبر مَدارِك" },
