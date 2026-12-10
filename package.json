@@ -12,7 +12,9 @@
     "build:header": "esbuild src/header-entry.jsx --bundle --jsx=automatic --minify --outfile=Sticky-Header.js",
     "watch:header": "esbuild src/header-entry.jsx --bundle --jsx=automatic --minify --outfile=Sticky-Header.js --watch",
     "predev": "npm run build:header",
-    "prebuild": "npm run build:header"
+    "prebuild": "npm run build:header",
+    "build:pages": "npm run build -- --base=/MADARIK/",
+    "deploy:pages": "npm run build:pages && gh-pages -d dist --nojekyll"
   },
   "repository": {
     "type": "git",
@@ -36,6 +38,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "^0.28.2",
+    "gh-pages": "^6.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   }

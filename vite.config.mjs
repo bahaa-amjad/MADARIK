@@ -1,6 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { join } from "node:path";
+
+let siteBase = "/";
 
 const legacyPaths = new Map(
   ["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships"].map((name) => [
@@ -14,6 +17,9 @@ export default defineConfig({
     react(),
     {
       name: "madarik-html-pages",
+      configResolved(config) {
+        siteBase = config.base;
+      },
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           const url = new URL(req.url, "http://localhost");
@@ -36,12 +42,23 @@ export default defineConfig({
           const route = legacyPaths.get("/" + fileName);
           const source = route
             ? '<!doctype html><meta charset="utf-8"><script>location.replace(' +
-              JSON.stringify(route) +
+              JSON.stringify(siteBase + route.slice(1)) +
               '+location.search+location.hash)</script><a href="' +
-              route +
+              siteBase + route.slice(1) +
               '">فتح الصفحة</a>'
             : readFileSync(fileName);
           this.emitFile({ type: "asset", fileName, source });
+        }
+      },
+      writeBundle({ dir }) {
+        if (siteBase === "/") return;
+        // Pages serves files directly, so each React route needs an entry for refreshes.
+        const aliases = readdirSync(".").filter(file => file.endsWith(".html") && file !== "index.html")
+          .map(file => file.slice(0, -5).toLowerCase());
+        for (const route of [...legacyPaths.values(), ...aliases]) {
+          const folder = join(dir, route);
+          mkdirSync(folder, { recursive: true });
+          copyFileSync(join(dir, "index.html"), join(folder, "index.html"));
         }
       },
     },

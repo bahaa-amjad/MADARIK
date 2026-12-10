@@ -34,8 +34,9 @@ function renderDocumentLink(path, label, classes, current) {
 }
 
 export default function Header({
-  pathname = window.location.pathname,
-  renderLink = renderDocumentLink,
+  basePath = "",
+  pathname = window.location.pathname.slice(basePath.length),
+  renderLink = (path, label, classes, current) => renderDocumentLink(basePath + path, label, classes, current),
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);
@@ -60,7 +61,7 @@ export default function Header({
         }
       }}
     >
-      <link rel="stylesheet" href="/theme.css" precedence="madarik" />
+      <link rel="stylesheet" href={basePath + "/theme.css"} precedence="madarik" />
       <div className="flex flex-wrap justify-between items-center gap-2">
         <div>
           <span>مَدارِك / </span>
@@ -85,7 +86,7 @@ export default function Header({
 
           <div>
             <a
-              href="/notifications.html"
+              href={basePath + "/notifications.html"}
               aria-label="الإشعارات"
               className="block p-2"
             >
@@ -95,7 +96,7 @@ export default function Header({
 
           <div>
             <a
-              href="/personal-profile.html"
+              href={basePath + "/personal-profile.html"}
               aria-label="الملف الشخصي"
               className="block p-2"
             >

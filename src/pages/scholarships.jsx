@@ -85,7 +85,7 @@ export default function Scholarships() {
           <h1 className="text-2xl font-bold">المنح الدراسية</h1>
           <p className="madarik-muted">استكشف المنح وشروط التقديم لكل جامعة.</p>
         </div>
-        <a href="/Home.html" className="madarik-action p-3">
+        <a href={import.meta.env.BASE_URL + "Home.html"} className="madarik-action p-3">
           العودة إلى الصفحة الرئيسية
         </a>
       </div>
