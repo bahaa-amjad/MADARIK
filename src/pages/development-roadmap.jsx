@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
+const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
+const infoButtonClasses = "rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]";
+
 export default function DevelopmentRoadmap() {
   const [featureName, setFeatureName] = useState("");
   const [features, setFeatures] = useState([
@@ -8,6 +12,8 @@ export default function DevelopmentRoadmap() {
     { name: "الدراسة دون اتصال", votes: 61 },
     { name: "مسابقات بين الطلاب", votes: 45 },
   ]);
+
+  const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
 
   function vote(index) {
     const updatedFeatures = [...features];
@@ -18,74 +24,91 @@ export default function DevelopmentRoadmap() {
 
   function addFeature(e) {
     e.preventDefault();
-    if (featureName.trim() === "") {
+    const name = featureName.trim();
+    if (name === "") {
       return;
     }
-    setFeatures([...features, { name: featureName, votes: 0 }]);
+    setFeatures([...features, { name, votes: 0 }]);
     setFeatureName("");
   }
 
-  return (
-    <main className="madarik-page mt-40 p-6">
-      <h1 className="text-2xl font-bold">تطوير مدارك</h1>
-      <p className="madarik-muted mb-6">
-        اقترح ميزة لمدارك أو صوّت للميزة التي تود استخدامها.
-      </p>
+  function showComingSoon() {
+    window.alert("للأسف الشديد لسا ما ضفت اشي حاول مجدداً 😂");
+  }
 
-      <div className="grid grid-cols-3 gap-4 mb-5">
-        <div className="madarik-panel border p-4">ميزات أُطلقت: 12</div>
-        <div className="madarik-panel border p-4">قيد التطوير: 4</div>
-        <div className="madarik-panel border p-4">
-          المقترحات: <span id="proposal-count">{features.length}</span>
-        </div>
+  return (
+    <main className="mx-auto mt-20 max-w-7xl bg-[#E8EDF6] px-4 pb-8 text-[#1E293B] md:mt-40 md:px-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-[#142847]">خارطة تطوير مدارك</h1>
+        <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
+          كيف أصوّت؟
+        </button>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
-        <div className="madarik-panel border p-4">
-          <h2 className="font-bold mb-4">الميزات المقترحة</h2>
+      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[
+          { label: "ميزات أُطلقت", count: 12, id: "released-count" },
+          { label: "قيد التطوير", count: 4, id: "development-count" },
+          { label: "المقترحات", count: features.length, id: "proposal-count" },
+          { label: "إجمالي الأصوات", count: totalVotes, id: "vote-count" },
+        ].map(({ label, count, id }) => (
+          <div key={id} className={panelClasses}>
+            <p className="text-sm text-[#52647A]">{label}</p>
+            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{count}</p>
+          </div>
+        ))}
+      </div>
 
-          <div id="features">
+      <div className="grid items-start gap-4 lg:grid-cols-[2fr_1fr]">
+        <section className={panelClasses}>
+          <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
+          <div id="features" className="grid gap-3 sm:grid-cols-2">
             {features.map((feature, index) => (
-              <div key={index} className="border p-3 mb-3">
-                <h3 className="font-bold">{feature.name}</h3>
-                <p>
-                  عدد الأصوات: <span>{feature.votes}</span>
-                </p>
-                <button
-                  onClick={() => vote(index)}
-                  className="madarik-action p-2 mt-2"
-                >
-                  صوّت لهذه الميزة
-                </button>
-              </div>
+              <article key={index} className="flex flex-col gap-3 rounded-lg border border-[#D2DCEA] p-3">
+                <div>
+                  <h3 className="break-words font-bold text-[#142847]">{feature.name}</h3>
+                  <p className="mt-1 text-sm text-[#52647A]">عدد الأصوات: {feature.votes}</p>
+                </div>
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <button type="button" onClick={() => vote(index)} className={buttonClasses}>
+                    صوّت لهذه الميزة
+                  </button>
+                  <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
+                    عرض التفاصيل
+                  </button>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div>
-          <div className="madarik-panel border p-4 mb-4">
-            <h2 className="font-bold mb-3">حالات التطوير</h2>
-            <p className="mb-2">مقترحة</p>
-            <p className="madarik-accent mb-2">قيد التصويت</p>
-            <p className="madarik-warning mb-2">قيد التطوير</p>
-            <p className="madarik-success">تم الإطلاق</p>
-          </div>
-
-          <form onSubmit={addFeature} className="madarik-panel border p-4">
-            <h2 className="font-bold mb-3">اقترح ميزة جديدة</h2>
+        <div className="grid gap-4">
+          <form onSubmit={addFeature} className={panelClasses}>
+            <h2 className="mb-3 text-lg font-bold text-[#142847]">اقترح ميزة جديدة</h2>
+            <label htmlFor="feature-name" className="mb-1 block text-sm">اسم الميزة</label>
             <input
-              className="border p-2 w-full mb-3"
+              className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]"
               id="feature-name"
-              placeholder="اسم الميزة"
+              placeholder="مثال: تذكير قبل الامتحان"
               value={featureName}
               onChange={(e) => setFeatureName(e.target.value)}
               required
             />
-
-            <button type="submit" className="madarik-action p-2 w-full">
-              إضافة الميزة
-            </button>
+            <button type="submit" className={buttonClasses + " w-full"}>إضافة الميزة</button>
           </form>
+
+          <section className={panelClasses}>
+            <h2 className="mb-3 text-lg font-bold text-[#142847]">حالات التطوير</h2>
+            <ul className="mb-3 grid grid-cols-2 gap-2 text-sm">
+              <li>مقترحة</li>
+              <li className="text-[#2459DB]">قيد التصويت</li>
+              <li className="text-[#92400E]">قيد التطوير</li>
+              <li className="text-[#166534]">تم الإطلاق</li>
+            </ul>
+            <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
+              شرح مراحل التطوير
+            </button>
+          </section>
         </div>
       </div>
     </main>

@@ -32,7 +32,7 @@ const documents = [
 
 function OpenDocument({ file }: { file: string }) {
   const { search, hash } = useLocation();
-  const url = "/" + file + search + hash;
+  const url = import.meta.env.BASE_URL + file + search + hash;
   useEffect(() => {
     window.location.replace(url);
   }, [url]);
@@ -46,7 +46,8 @@ function PageRoutes() {
     <>
       <div id="header">
         <Header
-          pathname={pathname}
+          pathname={pathname.replace(/\/$/, "") || "/"}
+          basePath={import.meta.env.BASE_URL.slice(0, -1)}
           renderLink={(
             path: string,
             label: string,
@@ -63,7 +64,7 @@ function PageRoutes() {
                 {label}
               </Link>
             ) : (
-              <a key={path} href={path} className={classes}>
+              <a key={path} href={import.meta.env.BASE_URL + path.slice(1)} className={classes}>
                 {label}
               </a>
             )
@@ -113,7 +114,7 @@ function PageRoutes() {
           element={
             <main className="mt-40 p-6">
               <h1>الصفحة غير موجودة</h1>
-              <a href="/Home.html">العودة إلى الرئيسية</a>
+              <a href={import.meta.env.BASE_URL + "Home.html"}>العودة إلى الرئيسية</a>
             </main>
           }
         />
@@ -124,7 +125,7 @@ function PageRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <PageRoutes />
     </BrowserRouter>
   );

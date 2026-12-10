@@ -1,174 +1,352 @@
-import React from "react";
-import { Link } from "react-router";
+import { useState } from "react";
 
-const exampleScholarships = [
-  {
-    university: "جامعة الأفق للعلوم",
-    country: "الأردن",
-    grade: "90%",
-    discount: "50%",
-    description: "منحة للطلاب المتفوقين",
-  },
-  {
-    university: "جامعة المستقبل الدولية",
-    country: "تركيا",
-    grade: "85%",
-    discount: "75%",
-    description: "منحة لدراسة الهندسة والتكنولوجيا",
-  },
-  {
-    university: "جامعة النور للمعرفة",
-    country: "مصر",
-    grade: "80%",
-    discount: "40%",
-    description: "منحة لطلاب البكالوريوس",
-  },
-  {
-    university: "جامعة الريادة الرقمية",
-    country: "ألمانيا",
-    grade: "95%",
-    discount: "100%",
-    description: "منحة لدراسة علوم الحاسوب",
-  },
-  {
-    university: "جامعة المعرفة الحديثة",
-    country: "ماليزيا",
-    grade: "85%",
-    discount: "60%",
-    description: "منحة للطلاب الدوليين",
-  },
-  {
-    university: "جامعة الابتكار العالمية",
-    country: "كندا",
-    grade: "92%",
-    discount: "80%",
-    description: "منحة للتخصصات العلمية",
-  },
-  {
-    university: "جامعة القمة الأكاديمية",
-    country: "قطر",
-    grade: "90%",
-    discount: "100%",
-    description: "منحة للطلاب المتفوقين",
-  },
-  {
-    university: "جامعة التميز للعلوم",
-    country: "السعودية",
-    grade: "88%",
-    discount: "50%",
-    description: "منحة لدراسة الهندسة",
-  },
-  {
-    university: "جامعة الجيل الجديد",
-    country: "بريطانيا",
-    grade: "93%",
-    discount: "70%",
-    description: "منحة لدراسة الذكاء الاصطناعي",
-  },
-  {
-    university: "جامعة الطموح التقنية",
-    country: "الإمارات",
-    grade: "85%",
-    discount: "45%",
-    description: "منحة لدراسة تكنولوجيا المعلومات",
-  },
+const weenUrl = "https://ween.ps/search?universityId=338a3b90-6827-42e7-9073-7c2b8036012b";
+const scholarshipsUrl = "https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/";
+
+const scholarships = [
+  { name: "منحة أبناء العاملين في الجامعة", description: "تغطي جزءًا من رسوم الساعات أو كاملها حسب المعدل والتخصص وشروط الجامعة." },
+  { name: "منحة أبناء العاملين في وزارة التعليم العالي", description: "منحة لعدد محدود من طلبة البكالوريوس، وفق ترشيح الوزارة وشروطها." },
+  { name: "منحة أوائل الثانوية العامة", description: "تغطية رسوم الساعات لأصحاب أعلى معدلات الثانوية بحسب الكلية، وفق شروط الجامعة والوزارة." },
+  { name: "منحة أساليب تدريس اللغة الإنجليزية", description: "دعم للطلبة المتفوقين الملتحقين بالتخصص، بحسب معدل الثانوية والمعدل الجامعي." },
+  { name: "منحة التخصصات المختلفة", description: "خصومات لتخصصات تختارها الجامعة سنويًا. التخصصات والنسب بتتغيّر حسب إعلان كل سنة." },
+  { name: "منح الدراسات العليا", description: "خصومات لطلبة الماجستير المؤهلين ضمن اتفاقيات الجامعة مع جهات عملهم." },
 ];
 
+// أسماء البرامج ودرجاتها من دليل وين لجامعة النجاح الوطنية.
+const programs = [
+  {"id":"ec95d524-22ec-4856-914d-66b0ccde36e3","name":"تكنولوجيا مختبرات الأسنان","degree":"بكالوريوس"},
+  {"id":"c7b845ad-08f4-4204-9de1-36cd4840db39","name":"هندسة الحاسوب","degree":"بكالوريوس"},
+  {"id":"47b52202-b18a-4204-8c85-c5902e058376","name":"تكنولوجيا الخزف وتصميم الجداريات","degree":"بكالوريوس"},
+  {"id":"ff4dad67-1be6-46a5-9b91-ad0d3443c167","name":"الطب البيطري","degree":"بكالوريوس"},
+  {"id":"3d707a5c-97ec-4e41-9878-7b65e40e022a","name":"التربية الرياضية","degree":"بكالوريوس"},
+  {"id":"1420a988-9b05-4041-bebe-9731c6685c30","name":"القانون","degree":"بكالوريوس"},
+  {"id":"278c43a0-5c17-482c-be66-049d422e680d","name":"العلوم السياسية","degree":"بكالوريوس"},
+  {"id":"8d0e5a7b-d11d-41fb-bc10-6560e4033156","name":"التكنولوجيا المالية","degree":"بكالوريوس"},
+  {"id":"7771c98f-1b3f-4c90-896f-cdf53bee59b2","name":"الهندسة المعمارية","degree":"بكالوريوس"},
+  {"id":"6bf2a745-714d-4a94-92f2-afbdb34e83c1","name":"رئيسي اللغة الإنجليزية وآدابها / فرعي إعداد معلمي اللغة العربية للناطقين بغيرها","degree":"بكالوريوس"},
+  {"id":"1f0f5111-8eb4-4e1e-9e3a-61df9758760c","name":"هندسة الميكاترونكس","degree":"بكالوريوس"},
+  {"id":"18f15298-3325-4a47-8442-57c3f824feae","name":"رئيسي اللغه  الانجليزيه فرعي الترجمه","degree":"بكالوريوس"},
+  {"id":"b0282fef-fab0-433e-8419-4f66e61d233c","name":"الإنتاج النباتي والوقاية","degree":"بكالوريوس"},
+  {"id":"2c8f57a3-7509-44fb-9b66-ad67bcd98903","name":"اللغة الفرنسية","degree":"بكالوريوس"},
+  {"id":"aac73490-2c0e-45e7-a472-b8c23e7c00cd","name":"اللغة العربية وآدابها / فرعي تربية","degree":"بكالوريوس"},
+  {"id":"bc54c7f6-cbe6-4166-8a90-84913d028c9a","name":"العلاج الطبيعي","degree":"بكالوريوس"},
+  {"id":"8cd8694f-96a5-4ef1-8c3a-daefa2a500e3","name":"مستحضرات تجميل والعناية بالبشرة","degree":"بكالوريوس"},
+  {"id":"2b5e87fc-ca69-4931-a226-c2ad2b10c3df","name":"التعليم الجامع والتربيه الخاصه","degree":"بكالوريوس"},
+  {"id":"1474067f-7fea-4127-a440-3e1de9d65bac","name":"هندسة الطاقة والبيئة","degree":"بكالوريوس"},
+  {"id":"8c2dea0d-4cc8-4c19-b5a5-3471e83ec43f","name":"معلم المرحلة الأساسية العليا - تعليم التكنولوجيا","degree":"بكالوريوس"},
+  {"id":"660fe909-60b3-411b-a544-7ae7d9ff1796","name":"رئيسي جغرافيا فرعي جيوماتكس","degree":"بكالوريوس"},
+  {"id":"167f9b1a-8263-4ef7-bb6c-2507c9819505","name":"رئيسي كيمياء / فرعي تربية","degree":"بكالوريوس"},
+  {"id":"6f6ac938-2945-4e1e-a3f5-88610ecdae13","name":"اللغة الانجليزية وآدابها","degree":"بكالوريوس"},
+  {"id":"ab537b02-5db0-425f-8373-460ff1c330c9","name":"علوم السمع والنطق","degree":"بكالوريوس"},
+  {"id":"a426cac3-e234-476b-bade-e1d73cc7671e","name":"هندسة المساحة والجيوماتكس","degree":"بكالوريوس"},
+  {"id":"b0a462eb-a4f3-43da-8acc-00118600b68d","name":"العلوم السياسية وإدارة الدولة","degree":"بكالوريوس"},
+  {"id":"79cdb998-1ae4-496b-8c72-283796283d00","name":"معلم المرحلة الأساسية العليا -تعليم اللغة الإنجليزية","degree":"بكالوريوس"},
+  {"id":"308bab6b-5a74-4157-b154-a5b49c8567f5","name":"علم النفس - فرعي ارشاد النفسي","degree":"بكالوريوس"},
+  {"id":"cf2e9a56-e8f3-4477-a2d9-1e36aa00bf75","name":"العلاقات العامة والاتصالات الإستراتيجية","degree":"بكالوريوس"},
+  {"id":"dce92aa4-5088-436a-84e6-6c62d56d1647","name":"الإعلام الاقتصادي","degree":"بكالوريوس"},
+  {"id":"b9d9b482-4d19-487c-aaf5-aa352c7821ef","name":"العلوم الطبية المخبرية","degree":"بكالوريوس"},
+  {"id":"10d0e04a-3e92-4b26-b54d-e62c876f4190","name":"معلم المرحلة الأساسية العليا - تعليم الرياضيات","degree":"بكالوريوس"},
+  {"id":"c35cea73-6f88-416d-93f9-7607e4a97f53","name":"الإذاعة والتلفزيون","degree":"بكالوريوس"},
+  {"id":"6e1239a4-eb7b-4705-b8cc-8ef7c1a784f2","name":"الهندسة الصناعية","degree":"بكالوريوس"},
+  {"id":"4c7ed0f4-0132-4ed7-bee1-f196858b57e5","name":"\"الطب البشري \"دكتور في الطب","degree":"بكالوريوس"},
+  {"id":"b1c79bce-1a3b-42ee-ae91-3a0d9e7e6bbe","name":"الموسيقى","degree":"بكالوريوس"},
+  {"id":"13bfdb37-1279-4e88-bdaf-b8f2f612a219","name":"التصميم الداخلي الرقمي","degree":"بكالوريوس"},
+  {"id":"faca4add-fd35-48e2-b9ea-1a8c07bfad7b","name":"الإنتاج الحيواني وصحة الحيوان","degree":"بكالوريوس"},
+  {"id":"df4055dc-96a5-41cd-a7e7-784b896969a1","name":"رئيسي الفيزياء/فرعي الكترونيات","degree":"بكالوريوس"},
+  {"id":"d471c045-e6de-40c5-9ce8-bbfa4cbd1bb4","name":"التاريخ","degree":"بكالوريوس"},
+  {"id":"aa93ff9e-1694-4b1f-83f0-84b9e8d360a7","name":"دكتور صيدلي","degree":"بكالوريوس"},
+  {"id":"a2199035-4b40-47de-8cfa-123eccbe3978","name":"الصيدلة","degree":"بكالوريوس"},
+  {"id":"5e50e9b3-d912-477f-b294-36285831ca21","name":"الهندسة الزراعية","degree":"بكالوريوس"},
+  {"id":"950a3b0e-2e13-49ee-9976-a03373dcd3e8","name":"العلوم الطبية الحيوية","degree":"بكالوريوس"},
+  {"id":"af409d55-f68c-4804-bba8-63e47e591c45","name":"التمريض","degree":"بكالوريوس"},
+  {"id":"99b8fd06-899a-439f-b2fc-612940ccd69d","name":"رئيسي الرياضيات / فرعي إحصاء","degree":"بكالوريوس"},
+  {"id":"568ab9b8-2f6b-4bf5-822a-8eec37f58b5f","name":"التصميم الجرافيكي الرقمي","degree":"بكالوريوس"},
+  {"id":"92ebb357-9d17-4b71-94b5-07abdf5a3148","name":"رئيسي اللغه الفرنسية - فرعي علاقات عامه","degree":"بكالوريوس"},
+  {"id":"f1a24288-e730-4c0a-a736-13b1b08485eb","name":"مصارف اسلامية","degree":"بكالوريوس"},
+  {"id":"02685654-ffca-4a2f-8300-172dc0171281","name":"تكنولوجيا التروية القلبية","degree":"بكالوريوس"},
+  {"id":"169fc21a-231d-4434-ab58-79b5d3c23db0","name":"بكالوريوس في الرياضة العلاجية واعادة التأهيل","degree":"بكالوريوس"},
+  {"id":"b2bcdedd-9fc1-4d77-b171-5a296732e542","name":"رئيسي السياحة / فرعي إدارة وتنقيب المواقع الاثرية","degree":"بكالوريوس"},
+  {"id":"dde718c1-6daf-450d-ad14-1fd5eb70775a","name":"رئيسي اللغة العربية وآدابها / فرعي إعداد معلمي اللغة العربية للناطقين بغيرها","degree":"بكالوريوس"},
+  {"id":"36ee5419-8b5d-4a7b-95e3-4afd88dc5106","name":"رئيسي رياضيات / فرعي التأمين","degree":"بكالوريوس"},
+  {"id":"8cfcb400-1138-4ce8-aa8e-d33724831ec9","name":"الهندسة الكهربائية","degree":"بكالوريوس"},
+  {"id":"f6935a33-a1a7-46a6-8a48-dc3cfef4fc06","name":"صحة الأسنان","degree":"بكالوريوس"},
+  {"id":"35d32f0b-4b72-4f90-8b4b-393e601d693c","name":"الخدمه الاجتماعيه","degree":"بكالوريوس"},
+  {"id":"c311274a-a2fd-4d89-8e53-b082122128a7","name":"رئيسي الهندسة الميكانيكية/فرعي هندسة المركبات","degree":"بكالوريوس"},
+  {"id":"fab075a3-64de-48a8-bd27-0fe37c26891f","name":"رئيسي فيزياء / فرعي تربية","degree":"بكالوريوس"},
+  {"id":"c3ec7808-f8e6-4a37-9e77-b897523985bd","name":"الهندسة الميكانيكية","degree":"بكالوريوس"},
+  {"id":"f9c7ac21-1a54-4c3e-ae75-f3ae39b2213d","name":"اللغة الإنجليزية وآدابها / فرعي اللغة العبرية","degree":"بكالوريوس"},
+  {"id":"11023286-7d6a-4495-92e9-db6ed0ca2e13","name":"هندسة البناء","degree":"بكالوريوس"},
+  {"id":"28dc2fa4-cef4-4493-9f4b-7afbec8eedc2","name":"هندسة علوم المواد","degree":"بكالوريوس"},
+  {"id":"89eb08cf-d0d3-4f9c-9e3b-434e9ead43e4","name":"الاتصال والاعلام الرقمي","degree":"بكالوريوس"},
+  {"id":"2aaced5c-eb29-4b28-b6b5-49965ba4732a","name":"الرياضيات","degree":"بكالوريوس"},
+  {"id":"67ec67a4-62b2-4bac-bb41-b16d79567e0c","name":"معلم المرحلة الأساسية العليا – تعليم اللغة العربية","degree":"بكالوريوس"},
+  {"id":"d6277f03-bb91-4a98-bbfe-52409253fcfb","name":"الخدمة الإجتماعية","degree":"بكالوريوس"},
+  {"id":"9f7ee62c-26a6-40e7-aece-01a12d3631f9","name":"تقنيات التشخيص الجزيئي","degree":"بكالوريوس"},
+  {"id":"ad75851d-222c-496f-b08e-be6588412ea7","name":"الاقتصاد الرقمي والتجارة الإلكترونية","degree":"بكالوريوس"},
+  {"id":"4cd67447-b6ad-4a6c-95fa-67d16213cc8e","name":"رئيسي اللغة الفرنسية / فرعي إعداد معلمي اللغة العربية للناطقين بغيرها","degree":"بكالوريوس"},
+  {"id":"733b1f36-3bbe-42a9-b80c-1baba2cc3b65","name":"الذكاء الاصطناعي وعلم البيانات","degree":"بكالوريوس"},
+  {"id":"67e1bbc0-9981-4c88-bed2-14764334320e","name":"رئيسي الاقتصاد/ فرعي الريادة والابتكار","degree":"بكالوريوس"},
+  {"id":"e7cfaa29-8e1a-467d-8778-3257c8688cf8","name":"رئيسي الاقتصاد/ فرعي نقود وبنوك","degree":"بكالوريوس"},
+  {"id":"fbac94f1-7fbe-4393-8c77-96dc0ca13790","name":"رئيسي المحاسبة/ فرعي الريادة والابتكار","degree":"بكالوريوس"},
+  {"id":"d3924b16-0b2b-498e-9c54-1a56bedaabfc","name":"الإدارة والتسويق الصيدلاني","degree":"ماجستير"},
+  {"id":"c1bc4f6f-7fb1-45bb-95a8-4322e693f940","name":"صحافة الوسائط المتعددة","degree":"بكالوريوس"},
+  {"id":"7ad75999-215b-441c-99e3-f23d3a0db073","name":"برنامج القانون -فرعي دراسات قانونية باللغة العبرية","degree":"بكالوريوس"},
+  {"id":"79830f35-7405-4b11-a9cc-2e4e34957e36","name":"تكنولوجيا الفنون البصرية","degree":"بكالوريوس"},
+  {"id":"5e785cfc-e820-4a52-b3a1-ba047e629131","name":"الارشاد النفسي والتربوي","degree":"ماجستير"},
+  {"id":"0b10a0c2-7c63-4d29-a8ab-db6d101ce4e9","name":"الانتاج النباتي","degree":"ماجستير"},
+  {"id":"6441e84a-36fc-42b5-8cf9-38bff080438d","name":"التأهيل الفيزيائي في الإصابات الرياضية","degree":"ماجستير"},
+  {"id":"ce04ce83-973b-492e-9d40-59c0cbb316aa","name":"التاريخ","degree":"ماجستير"},
+  {"id":"a8aee16c-cb27-4df8-946c-fff9e4c94397","name":"التخطيط والتنمية السياسية","degree":"ماجستير"},
+  {"id":"e7a125b6-3615-4fa4-b470-b185d421dd45","name":"التربية الرياضية","degree":"ماجستير"},
+  {"id":"e335bf08-a813-4e80-8050-8c0ee335b8d1","name":"الدكتوراة في أصول الدين","degree":"دكتوراه"},
+  {"id":"2618eede-0001-4b46-a633-ed271ee26515","name":"الدكتوراة في إدارة النظم الهندسية والاستدامة","degree":"دكتوراه"},
+  {"id":"ee4dd5a0-68f5-4a98-8d60-7da638960332","name":"الدكتوراة في التاريخ","degree":"دكتوراه"},
+  {"id":"d8866013-f29e-4c58-9825-6f1b50aa58eb","name":"الأمن السيبراني","degree":"بكالوريوس"},
+  {"id":"05026edb-446b-452f-abb5-5bf874016a73","name":"الاقتصاد","degree":"بكالوريوس"},
+  {"id":"5233fea5-1092-4cbb-aa9d-0aafa3b502ad","name":"الدكتوراة في التعلّم والتعليم","degree":"دكتوراه"},
+  {"id":"527e5a73-1f78-4b48-a8b3-e56070c7d26c","name":"الدكتوراة في التمريض","degree":"دكتوراه"},
+  {"id":"606fed0e-3918-4b08-bb3e-9e671af3fcfd","name":"الدكتوراة في العلوم السياسية","degree":"دكتوراه"},
+  {"id":"d45687b1-d7df-46dc-bfbd-2901644db636","name":"الدكتوراة في العلوم المخبرية السريرية","degree":"دكتوراه"},
+  {"id":"4bc0c186-27de-488d-abb8-29cc7bb588c8","name":"الدكتوراة في الفقه وأصوله","degree":"دكتوراه"},
+  {"id":"3348bec5-16c3-4e00-a9ca-9efefa98078f","name":"الدكتوراة في الفيزياء","degree":"دكتوراه"},
+  {"id":"b621b257-7e34-4c16-be09-e605d231e35f","name":"تصميم الألعاب","degree":"بكالوريوس"},
+  {"id":"a4231d5c-216f-4be6-8f19-43dee36d685e","name":"الدكتوراة في القانون الخاص","degree":"دكتوراه"},
+  {"id":"d4aba434-a72e-4087-8af2-be6294f35887","name":"الدكتوراة في الكيمياء","degree":"دكتوراه"},
+  {"id":"f63b0724-5bb7-46b0-a628-eeccabbba56f","name":"الدكتوراة في اللغة العربية وآدابها","degree":"دكتوراه"},
+  {"id":"c09e1a76-fc7c-45d4-a19d-2e086b094bdf","name":"الدكتوراة في المحاسبة","degree":"دكتوراه"},
+  {"id":"e9a68b85-fb41-4f3e-84a5-6391e415e3cb","name":"الدكتوراة في تكنولوجيا الطاقة المستدامة","degree":"دكتوراه"},
+  {"id":"f68d79c5-f52c-46bd-b51d-78e0e3fa3b34","name":"الدكتوراه في إدارة الأعمال","degree":"دكتوراه"},
+  {"id":"ea39773c-6480-4fa9-b11b-544b215780d3","name":"الدكتوراه في العلاقات العامة والاتصال","degree":"دكتوراه"},
+  {"id":"84e815ce-229e-4180-afe5-ce1a1135a427","name":"الدكتوراه في العلوم الصيدلانية","degree":"دكتوراه"},
+  {"id":"9b04733f-a861-49e7-873c-3b9ad8106c32","name":"الدكتوراه في القانون العام","degree":"دكتوراه"},
+  {"id":"e4201764-9859-40d9-a39c-8ee981a80302","name":"الدكتوراه في كيمياء الأغذية","degree":"دكتوراه"},
+  {"id":"a93dca4e-2841-4e70-ae35-b829b6be8ced","name":"دكتوراة الفلسفة في علوم الرياضة - مسار الإشراف التربوي وأساليب تدريس تربية رياضية","degree":"دكتوراه"},
+  {"id":"fdfb345e-f41d-468b-9023-897d85e73e87","name":"دكتوراة الفلسفة في علوم الرياضة - مسار تدريب رياضي","degree":"دكتوراه"},
+  {"id":"00d533c8-def6-48b2-962f-0abf6fdf1273","name":"دكتوراه الفلسفة في علوم الرياضة - مسار الإدارة والتسويق الرياضي","degree":"دكتوراه"},
+  {"id":"f3c53e8c-9a2b-43e8-8a5e-a76875341c7f","name":"دكتوراه في التكنولوجيا الحيوية وعلم الوراثة الجزيئي","degree":"دكتوراه"},
+  {"id":"aa3b0527-bbe0-4c83-afbb-1f4a75456e1d","name":"ماجستير أساليب تدريس الرياضيات","degree":"ماجستير"},
+  {"id":"95cb7a4a-f3b1-4fb1-9c43-8252880515b4","name":"ماجستير أساليب تدريس العلوم","degree":"ماجستير"},
+  {"id":"a948eb8d-ad79-4de7-953e-696dae809a03","name":"ماجستير أساليب تدريس اللغة الانجليزية","degree":"ماجستير"},
+  {"id":"733c05cd-9dff-48f1-8186-06e3899e23ec","name":"ماجستير أصول دين (عام)","degree":"ماجستير"},
+  {"id":"13c22cbf-56a6-4ca7-af39-38a31310bfb6","name":"ماجستير إدارة الأعمال","degree":"ماجستير"},
+  {"id":"b2ebc7b9-f569-401c-ba0a-232b0f2e0318","name":"ماجستير إدارة السياسة الاقتصادية","degree":"ماجستير"},
+  {"id":"7cf3865b-b8e2-4d62-b0bc-36d0251b8040","name":"ماجستير إدارة الصحة العامة","degree":"ماجستير"},
+  {"id":"2f288b23-5c94-46a2-a423-fa7247c18481","name":"ماجستير إدارة تكنولوجيا المعلومات","degree":"ماجستير"},
+  {"id":"c7abc176-bb5e-410f-a991-0d24ebf67bb7","name":"رئيسي الكيمياء التطبيقية _ فرعي الكيمياء الصناعية","degree":"بكالوريوس"},
+  {"id":"e1a1e812-3cad-4b49-9997-c2e390bad92d","name":"التغذية والتصنيع الغذائي","degree":"بكالوريوس"},
+  {"id":"45f4f8c2-8899-43da-b8bb-d4ca27e71b74","name":"التخدير والإنعاش التقني","degree":"بكالوريوس"},
+  {"id":"5a47dcb3-2090-4411-85b8-7373f3e0ce37","name":"التصوير الطبي","degree":"بكالوريوس"},
+  {"id":"1de6f827-26ef-499d-80f2-129e169e4652","name":"اللغة الانجليزية وآدابها / فرعي تربية","degree":"بكالوريوس"},
+  {"id":"258bbc53-e262-4de1-85c0-89f44e2940af","name":"العلوم المالية والمصرفية","degree":"بكالوريوس"},
+  {"id":"20c60a25-5ed2-43ee-a2a9-e32a5bb2f000","name":"ماجستير إدارة مخاطر الكوارث","degree":"ماجستير"},
+  {"id":"3a310466-90f8-40ed-9a34-a839b2779eb1","name":"ماجستير الآثار","degree":"ماجستير"},
+  {"id":"e78b4b5e-e832-4223-bd4c-6adaa57f0ac1","name":"ماجستير الأدب المقارن","degree":"ماجستير"},
+  {"id":"3ea4431f-0f33-4b87-aa98-20726e95df29","name":"الهندسة الكيميائية","degree":"بكالوريوس"},
+  {"id":"00a55a17-b539-4428-b0cd-741fb1612cb1","name":"ماجستير الأعمال الزراعية الربحية","degree":"ماجستير"},
+  {"id":"1562e76e-5bad-49e9-8194-1609339d0e61","name":"رئيسي اللغة الإنجليزية وآدابها / فرعي ترجمة","degree":"بكالوريوس"},
+  {"id":"d4d5dbce-0a02-413d-baf2-b2427e17f14e","name":"الجغرافيا","degree":"بكالوريوس"},
+  {"id":"be8c4f59-5753-43fc-9fd3-f307292f4762","name":"الاتصال والتسويق الرقمي","degree":"بكالوريوس"},
+  {"id":"3f4be87f-a206-442b-b1f2-bdbb4e21d3cd","name":"ماجستير الأمن السيبراني وإدارة المعلومات الرقمية","degree":"ماجستير"},
+  {"id":"e8cf439e-aed1-48b9-8ff4-e38c7481ad33","name":"الفقه والتشريع","degree":"بكالوريوس"},
+  {"id":"8515e76f-5f0c-4773-8890-212c8dc291eb","name":"أصول الدين","degree":"بكالوريوس"},
+  {"id":"d345a51f-ec0b-4ad7-bdad-20e7313ec957","name":"اللغة الانجليزية وآدابها / فرعي اللغة الفرنسية","degree":"بكالوريوس"},
+  {"id":"13be5131-783c-4dd4-bca6-c5a37c9ca8fc","name":"الرياضيات وعلم البيانات","degree":"بكالوريوس"},
+  {"id":"55678bf2-24ac-4c11-a383-2aa58a50122e","name":"ماجستير الإدارة التربوية","degree":"ماجستير"},
+  {"id":"e898571e-f655-4b23-8506-7be55443fa75","name":"السياحة والآثار","degree":"بكالوريوس"},
+  {"id":"ade29526-71fd-4a10-bdec-d00e71df20c6","name":"التربيه البدنيه والصحية","degree":"بكالوريوس"},
+  {"id":"faf3acc1-bd5b-4c76-ba6d-81c7609c5686","name":"الفيزياء","degree":"بكالوريوس"},
+  {"id":"fe233e81-d804-4775-9ff3-a4472e6d754e","name":"العناية التنفسية","degree":"بكالوريوس"},
+  {"id":"5e68ed32-0ba6-4a9b-b0e4-96181914eaef","name":"الكيمياء التطبيقية","degree":"بكالوريوس"},
+  {"id":"748ab39c-3975-4bdd-9fd2-b0acbc6ef478","name":"ماجستير الإدارة الرياضية","degree":"ماجستير"},
+  {"id":"ae83f441-962d-4f5d-8014-f4ecdd7f5ac9","name":"ماجستير الإدارة الهندسية","degree":"ماجستير"},
+  {"id":"5492389a-9f5f-4035-90be-ec8dd381b877","name":"التسويق","degree":"بكالوريوس"},
+  {"id":"d1af4139-20bf-431a-b87b-a33fdfc4ce95","name":"ماجستير الإنتاج الحيواني","degree":"ماجستير"},
+  {"id":"10c676dc-2ee7-4871-8679-c5ea4736516d","name":"ماجستير الاقتصاد المالي والمصرفي","degree":"ماجستير"},
+  {"id":"4597e500-edbe-4f96-ae2f-a791117ff6c6","name":"ماجستير البحث السريري","degree":"ماجستير"},
+  {"id":"81402460-fdfa-4a51-ae4e-88d724fa68e4","name":"ماجستير الترجمة ثلاثي اللغة","degree":"ماجستير"},
+  {"id":"0029b34a-a5ee-47d9-8ff8-920e7d2abcfb","name":"رئيسي الرياضيات / فرعي تربية","degree":"بكالوريوس"},
+  {"id":"3235d20f-959f-4fa3-9923-3d3aad6d67da","name":"الصحافة المكتوبة والالكترونية","degree":"بكالوريوس"},
+  {"id":"52b9d5b5-fd1a-42cc-9540-be523d55133c","name":"ماجستير التسويق الرقمي","degree":"ماجستير"},
+  {"id":"5341735e-ee48-4b2c-a239-0556e55b8ceb","name":"ماجستير التصميم الداخلي","degree":"ماجستير"},
+  {"id":"1b43c411-76d0-45c7-b009-0fc9b2288b6d","name":"هندسة التخطيط وتكنولوجيا المدن","degree":"بكالوريوس"},
+  {"id":"d9498135-b7d9-4c1f-a5a4-e99cb826460f","name":"ماجستير التغذية وتكنولوجيا الغذاء","degree":"ماجستير"},
+  {"id":"331ed541-badb-4d72-be36-86036d3ab24e","name":"ماجستير التقنيات الحيوية والعلوم الحياتية","degree":"ماجستير"},
+  {"id":"dc40faa1-aeed-455f-b84b-5cf041fcb46d","name":"ماجستير التمريض - تخصص تمريض العائلة","degree":"ماجستير"},
+  {"id":"8a4ccc53-ef3a-459e-be38-6bd71d09668e","name":"إدارة الأعمال","degree":"بكالوريوس"},
+  {"id":"3ad6c32a-2941-4c24-8915-b29900b94d71","name":"ماجستير التمريض- تخصص تمريض الأورام والعلاج التلطيفي","degree":"ماجستير"},
+  {"id":"0fd3b226-1853-4d93-bf40-af7830e788fb","name":"ماجستير التمويل","degree":"ماجستير"},
+  {"id":"7a4626a4-b6ca-4acb-8fa9-82965dc0c397","name":"دكتور في طب وجراحة الفم والأسنان","degree":"بكالوريوس"},
+  {"id":"6443e491-cfb5-4ec8-b13e-3368e4ab9fa9","name":"ماجستير التمويل الاسلامي","degree":"ماجستير"},
+  {"id":"54f8b15b-3ef9-4f53-a1cc-7a98b3954794","name":"ماجستير الجغرافيا","degree":"ماجستير"},
+  {"id":"97bdda4b-87e4-45ef-b64d-c597ba66b13a","name":"ماجستير الجيومتكس","degree":"ماجستير"},
+  {"id":"347e69c9-46b0-467a-aef6-3941a316893e","name":"ماجستير الحوسبة المتقدمة","degree":"ماجستير"},
+  {"id":"689dd88b-3a94-4dd4-884f-7f72a2277e6d","name":"ماجستير الذكاء الاصطناعي","degree":"ماجستير"},
+  {"id":"f09ed4d1-58e9-4cf0-b5a2-7c1812484c5b","name":"ماجستير الذكاء الاصطناعي في الأنظمة الصحية","degree":"ماجستير"},
+  {"id":"4d50b277-3317-4e2d-8634-36f2961b4955","name":"ماجستير الرياضيات","degree":"ماجستير"},
+  {"id":"b5bef839-9c93-4584-895e-a659a8ec939c","name":"ماجستير الرياضيات المحوسبة","degree":"ماجستير"},
+  {"id":"3f4a7171-1eaa-45b2-a3f5-ee7277a20900","name":"ماجستير الرياضيات وتطبيقاتها","degree":"ماجستير"},
+  {"id":"3342bacf-5363-43f4-a29e-8d6935fdb0dd","name":"الفن التعبيري العلاجي","degree":"بكالوريوس"},
+  {"id":"132a547d-a112-4bb6-997d-3b5111b742b6","name":"البصريات","degree":"بكالوريوس"},
+  {"id":"79f1bdcf-01fc-4cdd-9ae0-29fa6b4c48e5","name":"ماجستير السينما والتلفزيون","degree":"ماجستير"},
+  {"id":"fc05f1d1-3b9d-41b5-86ef-f7b007a770c9","name":"ماجستير الشريعة الإسلامية والقانون الدولي والإنساني","degree":"ماجستير"},
+  {"id":"c01bd9f4-c4d7-45e4-b62d-c92695db8869","name":"ماجستير الصحة العامة","degree":"ماجستير"},
+  {"id":"fc8bfa28-9f51-43c5-a713-f53241c713d7","name":"ماجستير الصيدلة السريرية","degree":"ماجستير"},
+  {"id":"e2add7b5-d123-47f1-95fc-0f42224f705d","name":"ماجستير الطب البيطري","degree":"ماجستير"},
+  {"id":"f3da0c0a-2f42-4ddf-88de-a02387a03a98","name":"علم الحاسوب","degree":"بكالوريوس"},
+  {"id":"5cd9fa5b-8316-4767-b578-8b5464c6124e","name":"المحاسبة","degree":"بكالوريوس"},
+  {"id":"d71104dc-518c-47f5-9053-9635edcd175d","name":"ماجستير العلاج بالفن","degree":"ماجستير"},
+  {"id":"46e6af2c-5636-4093-9d03-de2258a56d79","name":"التغذية السريرية","degree":"بكالوريوس"},
+  {"id":"ba24dd43-1867-47be-945e-3440512a2d5b","name":"ماجستير العلاقات العامة المعاصرة","degree":"ماجستير"},
+  {"id":"645a1fe0-f110-4c5d-aeca-ca93565d2016","name":"ماجستير العلوم البيئية والاستدامة","degree":"ماجستير"},
+  {"id":"69ba18f3-8d69-42a3-baad-a6a1288d1f45","name":"الإستثمار والتطوير العقاري","degree":"بكالوريوس"},
+  {"id":"c46a3608-5ac2-49e0-b419-944c64530839","name":"ماجستير العلوم الحياتية","degree":"ماجستير"},
+  {"id":"6146c80f-1958-44ed-96d1-cabe6ca597cc","name":"ماجستير العلوم الصيدلانية","degree":"ماجستير"},
+  {"id":"d3a0cc63-c054-4be8-8b0a-66437d94160f","name":"ماجستير الادارة الرياضية","degree":"ماجستير"},
+  {"id":"b54f922a-a3be-4801-9e7c-04c6a6c8b148","name":"معلم المرحلة الأساسية العليا - تعليم اجتماعيات","degree":"بكالوريوس"},
+  {"id":"cd0fd4f8-12fa-4bd6-bdb3-6a9dab47ad68","name":"ماجستير الفقه والتشريع","degree":"ماجستير"},
+  {"id":"95e0ca46-0a88-40b3-b964-01c100bd1747","name":"ماجستير الفكر الإسلامي ومقارنة الاديان","degree":"ماجستير"},
+  {"id":"eb02fe56-97fc-4f57-a5bb-f4712195a805","name":"ماجستير الفيزياء","degree":"ماجستير"},
+  {"id":"ad6cab04-8044-43b3-92a4-79f063a18872","name":"ماجستير القانون الجنائي","degree":"ماجستير"},
+  {"id":"a7323080-30da-4a61-8a1e-fd7cf87c049e","name":"ماجستير القانون الخاص","degree":"ماجستير"},
+  {"id":"4f0d4ec8-cdce-47b8-a4e1-2f55cdc6be38","name":"ماجستير القانون الدولي وحقوق الإنسان","degree":"ماجستير"},
+  {"id":"c02f7f79-3f03-4dab-9fae-243d4aac24a9","name":"ماجستير القانون العام","degree":"ماجستير"},
+  {"id":"bda25867-56bf-4518-af00-a6d736904309","name":"رئيسي الاقتصاد / فرعي العلاقات العامة","degree":"بكالوريوس"},
+  {"id":"c01dc414-0215-4bb1-9438-12a0e97f13ca","name":"رئيسي القانون / فرعي العلاقات الدولية","degree":"بكالوريوس"},
+  {"id":"acf0945d-a6fa-4bb9-9e86-94556f035298","name":"رئيسي السياحة / فرعي حجز وسفر","degree":"بكالوريوس"},
+  {"id":"04ac804b-c815-45d0-9103-d212053ebab1","name":"رئيسي تاريخ - فرع تربيه","degree":"بكالوريوس"},
+  {"id":"f6fa03ac-4cfd-4076-91c4-283229f1c93f","name":"ماجستير القياس والتقويم","degree":"ماجستير"},
+  {"id":"441c6c2b-1a00-4756-9623-459e5f19e56c","name":"ماجستير الكيمياء","degree":"ماجستير"},
+  {"id":"f25a5e0f-76d2-4f7f-a467-0244433dee6f","name":"ماجستير الكيمياء الحيوية السريرية","degree":"ماجستير"},
+  {"id":"ceb6be9d-ddef-4b27-99ec-b04ab15927f8","name":"ماجستير اللغة العربية للناطقين بغيرها","degree":"ماجستير"},
+  {"id":"cfe1caa3-13ce-4df2-ab45-d7e4b8ea1d43","name":"ماجستير اللغة العربية وآدابها","degree":"ماجستير"},
+  {"id":"a02e9d3b-e75e-4a8d-99d3-e6886882f8a1","name":"ماجستير اللغويات التطبيقية والترجمة","degree":"ماجستير"},
+  {"id":"90984de8-24fe-4a50-8642-174159492e28","name":"ماجستير المحاسبة","degree":"ماجستير"},
+  {"id":"0e47856a-2134-444b-a71e-c1b78745fcda","name":"ماجستير الملكية الفكرية وإدارة الإبداع","degree":"ماجستير"},
+  {"id":"0444fbd6-fbb1-4f46-b8fe-f914c261dec9","name":"ماجستير المنازعات الضريبية والمالية","degree":"ماجستير"},
+  {"id":"fe15d30d-776b-4772-846d-616e6b0c97a2","name":"ماجستير الهندسة المعمارية","degree":"ماجستير"},
+  {"id":"15b21cde-52ae-4aa1-9cde-2c553596a8eb","name":"ماجستير تربية الموهوبين","degree":"ماجستير"},
+  {"id":"ed95fc13-fb37-484d-a30d-56d5332152f3","name":"ماجستير تمريض الطوارئ","degree":"ماجستير"},
+  {"id":"ef507b0a-6c92-4fa0-858f-a2c744176d91","name":"ماجستير تمريض العناية المكثفة","degree":"ماجستير"},
+  {"id":"dc59c226-f5b9-49bf-bc63-3a3b0048aa71","name":"ماجستير دراسات الهجرة واللاجئين","degree":"ماجستير"},
+  {"id":"6f1bcf80-e7c4-4fe0-82fa-1b6fcdf2c4d9","name":"ماجستير دراسات في الحوكمة ومكافحة الفساد","degree":"ماجستير"},
+  {"id":"91389767-ec81-48d5-88b3-173b10087620","name":"ماجستير زراعة الأسنان","degree":"ماجستير"},
+  {"id":"ab91aa41-e541-4378-8557-9bf34140d14e","name":"ماجستير علم الأدوية","degree":"ماجستير"},
+  {"id":"4d343d5d-fc73-4c9d-b3b5-5cfbcc139bed","name":"ماجستير علم النفس الاكلينيكي","degree":"ماجستير"},
+  {"id":"8c8848db-1813-4cea-b257-9704a7210140","name":"ماجستير في العلاج النفسي والتأهيل","degree":"ماجستير"},
+  {"id":"41dc2937-a769-407b-9fa5-dfadb00a13c9","name":"ماجستير قوانين الاستثمار والتمويل","degree":"ماجستير"},
+  {"id":"640cbd0e-d44a-48da-9d8e-1cbe51cd01fb","name":"ماجستير مكافحة وضبط العدوى","degree":"ماجستير"},
+  {"id":"841585f8-b850-456a-bc66-f1e4c46a539d","name":"ماجستير مناهج وأساليب التدريس","degree":"ماجستير"},
+  {"id":"8183ad30-26f2-4873-a18c-3622fd14b4cb","name":"ماجستير هندسة الأنظمة الذكية","degree":"ماجستير"},
+  {"id":"96a09d56-41d8-407d-a798-5946bd68226e","name":"ماجستير هندسة الإنشاءات","degree":"ماجستير"},
+  {"id":"a6cae7ea-54a1-45d5-9a3b-6219bc2715d3","name":"ماجستير هندسة الاستدامة في الإنتاج","degree":"ماجستير"},
+  {"id":"de9734b9-23ab-43cc-910e-6afafad91d9a","name":"ماجستير هندسة التخطيط الحضري والإقليمي","degree":"ماجستير"},
+  {"id":"198a936a-5d9f-4d77-acc5-850ae2f3a6dc","name":"ماجستير هندسة شبكات القوى الذكية والتنقل الكهربائي","degree":"ماجستير"},
+  {"id":"720ddf27-1cc0-4b0f-a089-96d1e6ee713a","name":"أصول الدين فرعي لغة عربية","degree":"بكالوريوس"},
+  {"id":"e2492a5d-99bd-4f96-9eef-09382f080819","name":"الكيمياء","degree":"بكالوريوس"},
+  {"id":"b0cd4bdb-b571-4189-9663-b62f9569dc24","name":"تصميم الأزياء","degree":"بكالوريوس"},
+  {"id":"f81acdd3-dc4a-49b9-837c-2e62c201d471","name":"أنظمة المعلومات الحاسوبية","degree":"بكالوريوس"},
+  {"id":"6ab0fe16-33f2-42aa-a844-5a9a96000f25","name":"دبلوم التأهيل التربوي","degree":"دبلوم"},
+  {"id":"1bef97e4-a1ff-4806-9a55-e6614f06f883","name":"هندسة الشبكات والانظمة الذكية","degree":"بكالوريوس"},
+  {"id":"d0a4ed43-1698-470c-b451-0676c30e4a31","name":"اللغة العربية وآدابها","degree":"بكالوريوس"},
+  {"id":"dd252f0c-d451-486d-b75f-299e64a8b9ad","name":"إدارة المعلومات الصحية","degree":"بكالوريوس"},
+  {"id":"6f4b69be-3008-427c-9dff-76cc6f7cf083","name":"الهندسة المدنية","degree":"بكالوريوس"},
+  {"id":"259bff7b-a468-4f6b-b6a1-e6d8e83b0a45","name":"العلوم الحياتية","degree":"بكالوريوس"},
+  {"id":"9b427c66-85e2-432a-8daf-72faf0c9b120","name":"ذكاء الأعمال","degree":"بكالوريوس"},
+  {"id":"e3e08331-104a-4269-ba3a-1535b1f9e8fa","name":"علم الحاسوب في سوق العمل","degree":"بكالوريوس"},
+  {"id":"14d05ee1-962c-4a92-9b05-c0324725c68d","name":"القبالة","degree":"بكالوريوس"},
+  {"id":"b47686dd-e5c3-4367-a925-24fbf8947c36","name":"معلم المرحلة الأساسية الدنيا","degree":"بكالوريوس"},
+  {"id":"e755f28d-98d6-49c7-be33-b685ee545615","name":"أنظمة المعلومات الإدارية","degree":"بكالوريوس"},
+  {"id":"510d2dea-2422-445d-9db3-6372691917d5","name":"رئيسي السياحة / فرعي إدارة فنادق","degree":"بكالوريوس"},
+  {"id":"5d166809-eaff-4ed7-8216-3548b996acbf","name":"رياض أطفال","degree":"بكالوريوس"},
+  {"id":"fd6926bb-cd44-4306-8d99-a8bd2027c25f","name":"الأحياء البيوتكنولوجيا","degree":"بكالوريوس"},
+  {"id":"4b358349-1477-49af-966b-3623521abc90","name":"تكنولوجيا الفيزياء التطبيقية","degree":"بكالوريوس"},
+  {"id":"5f19c0c1-6db0-4e2b-ae04-79c299b19ab0","name":"معلم المرحلة الأساسية العليا - تعليم العلوم","degree":"بكالوريوس"},
+];
+
+const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
+const buttonClasses = "inline-block rounded-lg bg-[#2459DB] px-4 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
+const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1D46AD]";
+
 export default function Scholarships() {
-  const [showTerms, setShowTerms] = React.useState(false);
+  const [showTerms, setShowTerms] = useState(false);
+  const [showPrograms, setShowPrograms] = useState(false);
+  const [search, setSearch] = useState("");
+  const visiblePrograms = programs.filter((program) => program.name.includes(search.trim()));
 
   return (
-    <main className="madarik-page mt-20 md:mt-40 p-4 md:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h1 className="text-2xl font-bold">المنح الدراسية</h1>
-          <p className="madarik-muted">استكشف المنح وشروط التقديم لكل جامعة.</p>
-        </div>
-        <a href="/Home.html" className="madarik-action p-3">
-          العودة إلى الصفحة الرئيسية
-        </a>
-      </div>
-
-      <section aria-labelledby="najah-title" className="madarik-panel border rounded-lg p-5 mb-6">
-        <p className="madarik-success mb-3">منحة تفوق</p>
-        <h2 id="najah-title" className="text-xl font-bold mb-3">جامعة النجاح الوطنية</h2>
-        <p>الدولة: فلسطين - نابلس</p>
-        <p className="mb-4">
-          منحة دراسية للطلاب المتفوقين تصل إلى 50% من رسوم الساعات الدراسية.
-        </p>
-
-        <button
-          id="toggle-terms"
-          aria-expanded={showTerms}
-          onClick={() => setShowTerms(!showTerms)}
-          className="madarik-action p-2"
-        >
-          {showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
-        </button>
-
-        {showTerms && (
-          <div id="terms" className="border p-3 mt-3">
-            <p className="font-bold mb-2">شروط الحصول على المنحة:</p>
-            <p>معدل 3.65 فأعلى: خصم 50%</p>
-            <p>معدل من 3.50 إلى 3.64: خصم 33%</p>
-            <p>إتمام 24 ساعة معتمدة بنجاح على الأقل</p>
-            <p>الدراسة لفصلين منتظمين على الأقل دون احتساب الصيفي</p>
-            <p>أن يكون الطالب منتظماً في الدبلوم أو البكالوريوس</p>
-
-            <a
-              href="https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="madarik-accent underline"
-            >
-              الموقع الرسمي للمنحة
-            </a>
+    <main className="mx-auto mt-20 max-w-7xl px-4 pb-8 text-[#1E293B] md:mt-40 md:px-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+      <section aria-labelledby="najah-title" className="mb-5 rounded-xl bg-[#142847] p-5 text-white shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="text-sm text-[#EAF1FF]">نابلس، فلسطين</p>
+            <h1 id="najah-title" className="mt-1 text-2xl font-bold sm:text-3xl">جامعة النجاح الوطنية</h1>
+            <p className="mt-2 text-[#EAF1FF]">تعرّف على منح الجامعة واستكشف التخصصات اللي بتناسبك.</p>
           </div>
-        )}
+          <button id="toggle-terms" type="button" aria-expanded={showTerms} aria-controls="terms" onClick={() => setShowTerms(!showTerms)} className={buttonClasses}>
+            {showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
+          </button>
+        </div>
+
+        <h2 className="mt-5 text-lg font-bold">منحة التفوق الدراسي</h2>
+        <p className="mt-1 text-sm text-[#EAF1FF]">خصم 33% أو 50% من رسوم الساعات المسجّلة، حسب المعدل التراكمي وشروط الجامعة.</p>
+
+        <div id="terms" hidden={!showTerms} className="mt-4 rounded-lg bg-[#EAF1FF] p-4 text-[#1E293B]">
+          <h3 className="mb-2 font-bold text-[#142847]">شروط منحة التفوق</h3>
+          <ul className="mb-3 list-disc space-y-1 ps-5 text-sm">
+            <li>خصم 50% لمعدل 90% أو 3.65 فأعلى.</li>
+            <li>خصم 33% لمعدل بين 85% و89.9% أو بين 3.50 و3.64.</li>
+            <li>الانتظام في برنامج دبلوم أو بكالوريوس، واستيفاء شرط المعدل لفصلين منتظمين على الأقل دون الصيفي، مع اجتياز 24 ساعة معتمدة على الأقل.</li>
+            <li>للطلاب المحوّلين شروط إضافية موضّحة على موقع الجامعة.</li>
+          </ul>
+          <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={linkClasses}>شروط المنحة على موقع الجامعة</a>
+        </div>
       </section>
 
-      <div className="grid md:grid-cols-3 gap-4 mb-5">
-        <div className="madarik-panel border p-5">
-          <p className="madarik-warning mb-3">قيد الإعداد</p>
-          <h2 className="font-bold mb-3">فرص حسب المعدل</h2>
-          <p className="mb-4">عرض المنح المناسبة لمعدل الطالب والدولة.</p>
-          <Link
-            to="/react/admin-dashboard"
-            className="madarik-action p-2 inline-block"
-          >
-            إدارة المحتوى
-          </Link>
+      <section aria-labelledby="scholarship-list-title" className="mb-6">
+        <h2 id="scholarship-list-title" className="mb-1 text-xl font-bold text-[#142847]">منح جامعة النجاح</h2>
+        <p className="mb-3 text-sm text-[#52647A]">راجع الإعلان الرسمي للتأكد من الشروط ومواعيد التقديم.</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {scholarships.map((scholarship) => (
+            <article key={scholarship.name} className={panelClasses}>
+              <h3 className="font-bold text-[#142847]">{scholarship.name}</h3>
+              <p className="mt-2 text-sm text-[#52647A]">{scholarship.description}</p>
+            </article>
+          ))}
         </div>
+        <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={linkClasses + " mt-3 inline-block"}>المصدر الرسمي لمنح جامعة النجاح</a>
+      </section>
 
-        <div className="madarik-panel border p-5">
-          <p className="madarik-muted mb-3">قريباً</p>
-          <h2 className="font-bold mb-3">تقويم مواعيد المنح</h2>
-          <p>عرض مواعيد بداية ونهاية التقديم للمنح الدراسية.</p>
-          <p className="mt-4 madarik-muted">لا توجد مواعيد حالياً</p>
-        </div>
-
-        <div className="madarik-panel border p-5">
-          <h2 className="font-bold mb-3">المنح المتوفرة</h2>
-          <p>عدد المنح: {1 + exampleScholarships.length}</p>
-          <p>منحة حقيقية: 1</p>
-          <p>منح تجريبية: {exampleScholarships.length}</p>
-        </div>
-      </div>
-
-      <h2 className="text-xl font-bold mb-4">المنح التجريبية</h2>
-
-      <div className="grid md:grid-cols-3 gap-4">
-        {exampleScholarships.map((scholarship) => (
-          <div key={scholarship.university} className="madarik-panel border p-5">
-            <p className="madarik-muted mb-3">منحة تجريبية</p>
-            <h2 className="font-bold mb-3">{scholarship.university}</h2>
-            <p>الدولة: {scholarship.country}</p>
-            <p>المعدل المطلوب: {scholarship.grade}</p>
-            <p>نسبة المنحة: {scholarship.discount}</p>
-            <p className="mt-3">{scholarship.description}</p>
+      <section aria-labelledby="programs-title" className={panelClasses}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="programs-title" className="text-xl font-bold text-[#142847]">التخصصات الجامعية</h2>
+            <p className="mt-1 text-sm text-[#52647A]">{programs.length} برنامجًا في دليل وين</p>
           </div>
-        ))}
-      </div>
+          <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={() => setShowPrograms(!showPrograms)} className={buttonClasses}>
+            {showPrograms ? "إخفاء التخصصات" : "عرض التخصصات"}
+          </button>
+        </div>
+
+        <div id="program-list" hidden={!showPrograms} className="mt-4 border-t border-[#D2DCEA] pt-4">
+          <label htmlFor="program-search" className="mb-1 block text-sm font-medium">ابحث باسم التخصص</label>
+          <input id="program-search" type="search" className="w-full rounded-lg border border-[#D2DCEA] px-3 py-2 sm:max-w-md" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <p className="my-3 text-sm text-[#52647A]" role="status">النتائج: {visiblePrograms.length} من {programs.length}</p>
+
+          {visiblePrograms.length === 0 && <p className="mb-3 text-sm text-[#52647A]">ما في تخصصات مطابقة للبحث.</p>}
+
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {visiblePrograms.map((program) => (
+              <li key={program.id} className="rounded-lg bg-[#EAF1FF] p-3">
+                <p className="font-medium text-[#142847]">{program.name}</p>
+                <p className="mt-1 text-sm text-[#52647A]">{program.degree}</p>
+              </li>
+            ))}
+          </ul>
+          <a href={weenUrl} target="_blank" rel="noopener noreferrer" className={linkClasses + " mt-4 inline-block"}>عرض التخصصات على دليل وين</a>
+        </div>
+      </section>
+
+      <a href={import.meta.env.BASE_URL + "Home.html"} className={linkClasses + " mt-5 inline-block"}>العودة إلى الصفحة الرئيسية</a>
     </main>
   );
 }
