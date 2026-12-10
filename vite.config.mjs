@@ -34,6 +34,7 @@ export default defineConfig({
           "Sticky-Header.js",
           "saved-items.js",
           "madarik-rescue.js",
+          "personal-profile.js",
           ...readdirSync("image").map((file) => "image/" + file),
         );
         for (const fileName of files) {
