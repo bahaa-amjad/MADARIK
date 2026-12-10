@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getStudentInitials } from "../../student-name.js";
+import { showNoResults } from "../../show-no-results.js";
 
 const kindLabels = {
     subject: "مادة",
@@ -262,7 +262,6 @@ function ReviewTools({ bookmarks }) {
 }
 
 function SavedItem({ item, onRemove }) {
-    const [showMessage, setShowMessage] = useState(false);
     const date = new Date(item.added);
     let details = kindLabels[item.kind] || "مصدر";
     if (item.subject) {
@@ -272,7 +271,7 @@ function SavedItem({ item, onRemove }) {
         details += " · " + date.toLocaleDateString("ar-PS");
     }
     const openClass = "w-fit rounded-xl bg-[var(--saved-accent-soft)] px-4 py-2 text-sm font-bold text-[color:var(--saved-accent)] hover:underline";
-    let openAction = <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>;
+    let openAction = <button className={openClass} type="button" onClick={showNoResults}>فتح</button>;
     if (item.kind === "subject") {
         openAction = <a className={openClass} href={subjectsUrl}>فتح</a>;
     }
@@ -292,15 +291,27 @@ function SavedItem({ item, onRemove }) {
                     </button>
                 </div>
             </div>
-            {showMessage && (
-                <p role="status" className="mt-3 rounded-xl bg-[var(--saved-soft)] px-4 py-2 text-sm text-[color:var(--saved-ink)]">ما في نتائج</p>
-            )}
         </li>
     );
 }
 
 function SavedLibrary({ bookmarks, onRemove }) {
     const [selectedSubject, setSelectedSubject] = useState("");
+
+    function selectSubject(subject) {
+        setSelectedSubject(subject);
+        if (!subject) {
+            return;
+        }
+
+        for (const item of bookmarks) {
+            if (item.subject === subject) {
+                return;
+            }
+        }
+        showNoResults();
+    }
+
     const filters = [""];
     for (const subject of subjectNames) {
         filters.push(subject);
@@ -324,7 +335,7 @@ function SavedLibrary({ bookmarks, onRemove }) {
                 type="button"
                 aria-pressed={selectedSubject === subject}
                 className="cursor-pointer rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-3 py-2 text-sm font-bold hover:text-[color:var(--saved-accent)] aria-pressed:border-[color:var(--saved-accent)] aria-pressed:bg-[var(--saved-accent-soft)] aria-pressed:text-[color:var(--saved-accent)]"
-                onClick={() => setSelectedSubject(subject)}
+                onClick={() => selectSubject(subject)}
             >
                 {subject || "كل المواد"}
             </button>
@@ -369,7 +380,6 @@ function SavedLibrary({ bookmarks, onRemove }) {
 }
 
 function SavedHelp() {
-    const [showForumMessage, setShowForumMessage] = useState(false);
     const forum = readObject("m-forum-v1");
     let forumCount = 0;
     if (Array.isArray(forum.saved)) {
@@ -391,12 +401,9 @@ function SavedHelp() {
                 <p className="my-3 text-sm leading-relaxed text-[color:var(--saved-muted)]">
                     لديك {forumCount} منشور أو تعليق محفوظ من منتدى الطلاب. افتحها للمتابعة والمراجعة.
                 </p>
-                <button type="button" className={buttonClass} onClick={() => setShowForumMessage(true)}>
+                <button type="button" className={buttonClass} onClick={showNoResults}>
                     عرض محفوظات المنتدى <span aria-hidden="true" dir="ltr">‹</span>
                 </button>
-                {showForumMessage && (
-                    <p role="status" className="mt-3 rounded-xl bg-[var(--saved-soft)] px-4 py-2 text-sm">ما في نتائج</p>
-                )}
             </section>
 
             <div className="rounded-2xl border border-[color:var(--saved-line)] bg-[var(--saved-accent-soft)] p-4 sm:p-5">
@@ -451,19 +458,7 @@ function SavedItems({ initialBookmarks, attempts }) {
 
     return (
         <>
-            <header className="mb-[22px] flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-                <div>
-                    <p className="text-sm font-bold text-[color:var(--saved-accent)]">مصادري / المحفوظات</p>
-                    <h1 className="mt-2 text-3xl font-bold">محفوظاتي</h1>
-                    <p className="mt-2 text-sm leading-relaxed text-[color:var(--saved-muted)]">
-                        مراجعات ومواد وأسئلة تحفظها من داخل صفحة المادة أو البحث، وتجد المنشورات المحفوظة داخل منتدى الطلاب.
-                    </p>
-                </div>
-                <span className="rounded-lg bg-[var(--saved-accent-soft)] px-3 py-1.5 text-sm font-bold text-[color:var(--saved-accent)]">
-                    {bookmarks.length} محفوظ
-                </span>
-            </header>
-
+            <h1 className="sr-only">المحفوظات</h1>
             <ReviewOverview bookmarks={bookmarks} attempts={attempts} />
             <ReviewTools bookmarks={bookmarks} />
 
@@ -502,53 +497,13 @@ const darkColors = {
 
 export default function SavedItemsPage() {
     const [data] = useState(() => readObject(featureKey));
-    const [dark, setDark] = useState(() => readText("m-theme", "light") === "dark");
-    const [showRewards, setShowRewards] = useState(false);
-
+    const dark = readText("m-theme", "light") === "dark";
     const bookmarks = getBookmarks(data);
     const attempts = Array.isArray(data.attempts) ? data.attempts : [];
-    const rewards = readObject("m-rewards-v1");
-    const profile = readObject("m-profile");
-    const name = typeof profile.name === "string" ? profile.name.trim() : "";
-    const initials = name ? getStudentInitials(name) : "طم";
-    const country = readText("m-country", "فلسطين");
-    const track = readText("m-track", "علمي");
-
-    function toggleTheme() {
-        const nextDark = !dark;
-        setDark(nextDark);
-        saveText("m-theme", nextDark ? "dark" : "light");
-    }
 
     return (
         <main className="min-h-screen bg-[var(--saved-page)] pb-8 pt-24 text-[color:var(--saved-ink)] md:pt-44" style={{ ...(dark ? darkColors : lightColors), colorScheme: dark ? "dark" : "light" }}>
             <div className="mx-auto max-w-[1600px] px-4 sm:px-8">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-                    <p className="text-sm text-[color:var(--saved-muted)]">مَدارك / <strong className="text-[color:var(--saved-ink)]">المحفوظات</strong></p>
-                    <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-                        <form action={searchUrl} className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-panel)] px-3 sm:w-auto">
-                            <input name="q" type="search" aria-label="البحث داخل المنهاج" placeholder="ابحث عن مادة أو درس" className="min-w-0 flex-1 text-sm" />
-                            <button type="submit" className="px-2 py-1 text-sm font-bold text-[color:var(--saved-accent)]">بحث</button>
-                        </form>
-                        <button type="button" aria-label="تبديل المظهر" aria-pressed={dark} onClick={toggleTheme} className={buttonClass}>
-                            {dark ? "المظهر الفاتح" : "المظهر الداكن"}
-                        </button>
-                        <div className="relative">
-                            <button type="button" aria-label="محفظة مكافآت مدارك" aria-controls="saved-rewards-message" aria-expanded={showRewards} onClick={() => setShowRewards(!showRewards)} className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800">
-                                🏆 {Number(rewards.cups) || 0} · 🪙 {Number(rewards.gold) || 0}
-                            </button>
-                            <p id="saved-rewards-message" role="status" hidden={!showRewards} className="absolute start-0 top-full z-10 mt-2 w-max rounded-lg border border-[color:var(--saved-line)] bg-[var(--saved-panel)] px-3 py-2 text-sm shadow-sm">ما في نتائج</p>
-                        </div>
-                        <a href={baseUrl + "react/notifications"} className={buttonClass}>الإشعارات</a>
-                        <a href={baseUrl + "personal-profile.html"} className="flex items-center gap-2">
-                            <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-blue-200 font-bold text-blue-950">{initials}</span>
-                            <span className="flex flex-col text-sm">
-                                <strong>{name || "طالب مَدارك"}</strong>
-                                <span className="text-xs text-[color:var(--saved-muted)]">{country} • {track}</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
                 <SavedItems initialBookmarks={bookmarks} attempts={attempts} />
             </div>
         </main>

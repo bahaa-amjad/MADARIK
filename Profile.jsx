@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { showNoResults } from "./show-no-results.js";
 import { getStudentInitials } from "./student-name.js";
 import ProfileTools from "./ProfileTools.jsx";
 import ProfileSettings, { isSavedProfilePhoto } from "./ProfileSettings.jsx";
@@ -151,14 +152,10 @@ function readSubjectProgress(country, track) {
 }
 
 function UnavailableAction({ children, buttonClass }) {
-    const [showMessage, setShowMessage] = useState(false);
     return (
-        <div>
-            <button className={buttonClass + " cursor-pointer"} type="button" onClick={() => setShowMessage(true)}>{children}</button>
-            {showMessage && (
-                <p role="status" className="mt-2 w-fit rounded-lg bg-profile-panel px-3 py-2 text-sm font-bold text-profile-ink">ما في نتائج</p>
-            )}
-        </div>
+        <button className={buttonClass + " cursor-pointer"} type="button" onClick={showNoResults}>
+            {children}
+        </button>
     );
 }
 
@@ -348,14 +345,7 @@ function ProfilePage({ activity, wallet, country, track, subjects }) {
 
     return (
         <>
-            <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                    <p className="text-sm font-bold text-profile-accent">حسابي / الإعدادات</p>
-                    <h1 className="mt-2 text-3xl font-extrabold">الملف الشخصي</h1>
-                    <p className="mt-2 text-sm text-profile-muted">مساحتك الخاصة: بياناتك، مسارك الدراسي، أهدافك وإنجازاتك.</p>
-                </div>
-                <a href={subjectsUrl} className={secondary}>الذهاب إلى موادي</a>
-            </header>
+            <h1 className="sr-only">الملف الشخصي</h1>
             <ProfileTools activity={activity} subjectCount={subjects.length} subjectsUrl={subjectsUrl} levelUrl={levelUrl} readWork={readWork} saveWork={saveWork} />
             <ProfileCover profile={profile} country={country} track={track} />
             <ProfileSummary activity={activity} wallet={wallet} />
