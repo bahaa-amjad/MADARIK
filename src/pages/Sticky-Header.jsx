@@ -53,7 +53,7 @@ export default function Header({
   return (
     <header
       ref={header}
-      className="fixed top-0 left-0 right-0 z-10 max-h-[85dvh] md:max-h-40 overflow-y-auto p-3 madarik-header"
+      className="fixed top-0 left-0 right-0 z-10 max-h-[85dvh] md:max-h-40 overflow-y-auto p-3 bg-[#142847] text-white [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
@@ -61,7 +61,6 @@ export default function Header({
         }
       }}
     >
-      <link rel="stylesheet" href={basePath + "/theme.css"} precedence="madarik" />
       <div className="flex flex-wrap justify-between items-center gap-2">
         <div>
           <span>مَدارِك / </span>
@@ -71,7 +70,7 @@ export default function Header({
 
         <button type="button" ref={menuButton} aria-controls="madarik-navigation"
           aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden min-h-11 rounded border px-3">
+          className="md:hidden min-h-11 rounded border border-[#D2DCEA] px-3">
           {menuOpen ? "إغلاق القائمة" : "القائمة"}
         </button>
         <div className="hidden md:flex items-center gap-4">
@@ -80,7 +79,7 @@ export default function Header({
               type="text"
               placeholder="ابحث عن مادة أو درس"
               aria-label="ابحث عن مادة أو درس"
-              className="w-40 border rounded p-2"
+              className="bg-white text-[#1E293B] placeholder:text-[#52647A] w-40 border border-[#D2DCEA] rounded p-2"
             />
           </div>
 
@@ -88,7 +87,7 @@ export default function Header({
             <a
               href={basePath + "/notifications.html"}
               aria-label="الإشعارات"
-              className="block p-2"
+              className="block p-2 hover:bg-[#1D46AD]"
             >
               <i data-lucide="bell" className="w-4 h-4" aria-hidden="true"></i>
             </a>
@@ -98,7 +97,7 @@ export default function Header({
             <a
               href={basePath + "/personal-profile.html"}
               aria-label="الملف الشخصي"
-              className="block p-2"
+              className="block p-2 hover:bg-[#1D46AD]"
             >
               <i
                 data-lucide="user-round"
@@ -119,7 +118,7 @@ export default function Header({
       >
         {pages.map(({ path, label }) => {
           const current = path === pathname;
-          const classes = "flex min-h-11 items-center justify-center rounded p-1 text-center md:block md:min-h-0";
+          const classes = "flex min-h-11 items-center justify-center rounded p-1 text-center hover:bg-[#1D46AD] aria-[current=page]:bg-[#EAF1FF] aria-[current=page]:text-[#2459DB] md:block md:min-h-0";
           return renderLink(path, label, classes, current);
         })}
       </nav>
