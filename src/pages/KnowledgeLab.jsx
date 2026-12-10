@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 
 const STORAGE_KEY = "m-studio-v1";
 
@@ -24,9 +25,10 @@ function readStudioData() {
   }
 }
 
-export default function App() {
+export default function KnowledgeLab() {
+  const [searchParams] = useSearchParams();
   const [studioData, setStudioData] = useState(readStudioData);
-  const [selectedTool, setSelectedTool] = useState(null);
+  const [selectedTool, setSelectedTool] = useState(() => studioCatalog.find((tool) => tool.id === searchParams.get("view")) || null);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(studioData));
@@ -37,10 +39,6 @@ export default function App() {
 
   function studioCount(id) {
     return studioData.logs.filter(item => item.kind === id).length;
-  }
-
-  function go(id) {
-    window.location.href = `?view=${id}`;
   }
 
   function logStudio(kind) {
@@ -62,11 +60,11 @@ export default function App() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#E8EDF6] text-[#142847]">
+    <div dir="rtl" className="knowledge-lab min-h-screen bg-[#E8EDF6] pt-16 text-[#142847] md:pt-36">
       <style>{`
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: Arial, sans-serif; }
-        button { font-family: inherit; cursor: pointer; }
+        .knowledge-lab * { box-sizing: border-box; }
+        .knowledge-lab { font-family: Arial, sans-serif; }
+        .knowledge-lab button { font-family: inherit; cursor: pointer; }
 
         .studio-page {
           width: min(1120px, calc(100% - 40px));
@@ -472,17 +470,14 @@ export default function App() {
             <div className="studio-banner-actions">
               <button
                 className="studio-primary"
-                onClick={() => go("hunter")}
+                onClick={() => setSelectedTool(studioCatalog[0])}
               >
                 ابدأ اصطد الخطأ ←
               </button>
 
-              <button
-                className="studio-secondary"
-                onClick={() => go("analytics")}
-              >
+              <Link className="studio-secondary" to="/react/level-analysis">
                 تحليل المستوى
-              </button>
+              </Link>
             </div>
           </div>
 

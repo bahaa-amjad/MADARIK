@@ -1,21 +1,22 @@
 import { useState } from "react";
+import { Link } from "react-router";
 
 const styles = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
-* {
+.study-plan * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
+.study-plan {
   font-family: 'Cairo', sans-serif;
   background: #E8EDF6;
   color: #1E293B;
 }
 
-button, input { font-family: inherit; }
+.study-plan button, .study-plan input { font-family: inherit; }
 
 .app {
   display: flex;
@@ -307,7 +308,7 @@ button, input { font-family: inherit; }
   background: #2459DB;
 }
 
-footer {
+.study-plan footer {
   text-align: center;
   padding: 30px;
   color: #52647A;
@@ -332,7 +333,7 @@ footer {
 }
 `;
 
-function App() {
+function MyStudyPlan() {
   const [courses, setCourses] = useState([
     { id: 1, name: "مقدمة في البرمجة", code: "CS101", hours: 3, progress: 80, icon: "💻" },
     { id: 2, name: "تطوير تطبيقات الويب", code: "CS202", hours: 3, progress: 65, icon: "🌐" },
@@ -383,13 +384,13 @@ function App() {
     <>
       <style>{styles}</style>
 
-      <div className="app">
+      <div className="app study-plan pt-20 md:pt-40">
         <aside className="sidebar">
           <h2 className="logo">Study<span>Plan</span></h2>
           <p className="menu-title">القائمة الرئيسية</p>
 
           <nav className="nav">
-            <a href="#">🏠 الرئيسية</a>
+            <Link to="/">🏠 الرئيسية</Link>
             <a href="#" className="active">📚 خطتي الدراسية</a>
             <a href="#">📅 الجدول الأسبوعي</a>
             <a href="#">📝 المهام والواجبات</a>
@@ -536,4 +537,4 @@ function App() {
   );
 }
 
-export default App;
+export default MyStudyPlan;

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   BrowserRouter,
   Route,
@@ -22,21 +21,10 @@ import SavedItemsPage from "./pages/SavedItems.jsx";
 import LevelAnalysis from "./pages/LevelAnalysis.jsx";
 import Notifications from "./pages/Notifications.jsx";
 import Sponsorships from "./pages/Sponsorships.jsx";
+import CurriculumSearch from "./pages/CurriculumSearch.jsx";
+import KnowledgeLab from "./pages/KnowledgeLab.jsx";
+import MyStudyPlan from "./pages/MyStudyPlan.jsx";
 
-const documents = [
-  "curriculum-search.html",
-  "madarik-lab.html",
-  "my-study-plan.html",
-];
-
-function OpenDocument({ file }: { file: string }) {
-  const { search, hash } = useLocation();
-  const url = import.meta.env.BASE_URL + file + search + hash;
-  useEffect(() => {
-    window.location.replace(url);
-  }, [url]);
-  return <a href={url}>فتح الصفحة</a>;
-}
 
 function PageRoutes() {
   const { pathname, search, hash } = useLocation();
@@ -78,6 +66,9 @@ function PageRoutes() {
       <Routes>
         <Route path="/react/scholarships" element={<Scholarships />} />
         <Route path="/react/saved-items" element={<SavedItemsPage />} />
+        <Route path="/react/curriculum-search" element={<CurriculumSearch />} />
+        <Route path="/react/madarik-lab" element={<KnowledgeLab />} />
+        <Route path="/react/my-study-plan" element={<MyStudyPlan />} />
         <Route path="/react/madarik-aniqadh" element={<RescuePage />} />
         <Route path="/react/personal-profile" element={<ProfilePage />} />
         <Route path="/react/admin-dashboard" element={<AdminDashboard />} />
@@ -88,7 +79,10 @@ function PageRoutes() {
           path="/react/development-roadmap"
           element={<DevelopmentRoadmap />}
         />
-        {["scholarships", "admin-dashboard", "development-roadmap", "saved-items", "madarik-aniqadh", "personal-profile"].map(
+        {[
+          "scholarships", "admin-dashboard", "development-roadmap", "saved-items",
+          "madarik-aniqadh", "personal-profile", "curriculum-search", "madarik-lab", "my-study-plan",
+        ].map(
           (name) => (
             <Route
               key={name}
@@ -109,13 +103,6 @@ function PageRoutes() {
         <Route path="/react/subjects" element={<Subjects />} />
         <Route path="/react/smart-assistant" element={<SmartAssistant />} />
         <Route path="/react/challenges" element={<Challenges />} />
-        {documents.map((file) => (
-          <Route
-            key={file}
-            path={"/" + file.slice(0, -5).toLowerCase()}
-            element={<OpenDocument file={file} />}
-          />
-        ))}
         <Route
           path="*"
           element={

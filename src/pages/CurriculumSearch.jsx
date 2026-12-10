@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 
 const subjects = [
   "رياضيات",
@@ -91,8 +92,9 @@ const kindNames = {
   studio: "مختبر مَدارك",
 };
 
-export default function App() {
-  const [query, setQuery] = useState("");
+export default function CurriculumSearch() {
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [filter, setFilter] = useState("all");
   const [selectedResult, setSelectedResult] = useState(null);
 
@@ -123,17 +125,16 @@ export default function App() {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#E8EDF6] px-4 py-8 text-[#142847] sm:px-7"
+      className="curriculum-search min-h-screen bg-[#E8EDF6] px-4 pb-8 pt-24 text-[#142847] sm:px-7 md:pt-44"
     >
       <style>{`
-        * { box-sizing: border-box; }
+        .curriculum-search * { box-sizing: border-box; }
 
-        body {
-          margin: 0;
+        .curriculum-search {
           font-family: Arial, sans-serif;
         }
 
-        button, input {
+        .curriculum-search button, .curriculum-search input {
           font-family: inherit;
         }
 
