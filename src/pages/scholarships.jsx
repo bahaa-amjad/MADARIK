@@ -12,7 +12,6 @@ const scholarships = [
   { name: "منح الدراسات العليا", description: "خصومات لطلبة الماجستير المؤهلين ضمن اتفاقيات الجامعة مع جهات عملهم.", section: 534146 },
 ];
 
-// أسماء البرامج ودرجاتها من دليل وين لجامعة النجاح الوطنية.
 const programs = [
   {"id":"ec95d524-22ec-4856-914d-66b0ccde36e3","name":"تكنولوجيا مختبرات الأسنان","degree":"بكالوريوس","slug":"tknwlwjy-mkhtbrt-lsnn-jm-lnjH-lwTny","duration":"4 سنوات"},
   {"id":"c7b845ad-08f4-4204-9de1-36cd4840db39","name":"هندسة الحاسوب","degree":"بكالوريوس","slug":"hndsh-alhaswb","duration":"5 سنوات"},
@@ -295,7 +294,7 @@ export default function Scholarships() {
     try {
       window.localStorage.setItem(favoriteStorageKey, JSON.stringify(nextFavorites));
     } catch {
-      // Keep favorites available until the page is refreshed.
+      
     }
   }
 
