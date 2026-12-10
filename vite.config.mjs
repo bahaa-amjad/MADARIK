@@ -15,6 +15,14 @@ const legacyPaths = new Map(
   ],
 );
 
+function getHtmlFiles() {
+  const staticFiles = readdirSync(".").filter(
+    (file) => file.endsWith(".html") && file !== "index.html",
+  );
+  const redirectFiles = [...legacyPaths.keys()].map((path) => path.slice(1));
+  return [...new Set([...staticFiles, ...redirectFiles])];
+}
+
 export default defineConfig({
   plugins: [
     react(),
@@ -33,9 +41,7 @@ export default defineConfig({
         });
       },
       generateBundle() {
-        const files = readdirSync(".").filter(
-          (file) => file.endsWith(".html") && file !== "index.html",
-        );
+        const files = getHtmlFiles();
         files.push(
           "Sticky-Header.js",
           "saved-items.js",
@@ -58,8 +64,7 @@ export default defineConfig({
       writeBundle({ dir }) {
         if (siteBase === "/") return;
         // Pages serves files directly, so each React route needs an entry for refreshes.
-        const aliases = readdirSync(".").filter(file => file.endsWith(".html") && file !== "index.html")
-          .map(file => file.slice(0, -5).toLowerCase());
+        const aliases = getHtmlFiles().map(file => file.slice(0, -5).toLowerCase());
         for (const route of [...legacyPaths.values(), ...aliases]) {
           const folder = join(dir, route);
           mkdirSync(folder, { recursive: true });

@@ -262,6 +262,7 @@ const programs = [
   {"id":"5f19c0c1-6db0-4e2b-ae04-79c299b19ab0","name":"معلم المرحلة الأساسية العليا - تعليم العلوم","degree":"بكالوريوس","slug":"malm-almrhlh-alasasyh-alalya-talym-alalwm","duration":"4 سنوات"},
 ];
 
+const filterFieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-[#F5F7FB] px-3 py-2 text-[#52647A]";
 const favoriteStorageKey = "madarik-najah-favorite-programs";
 const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
 const buttonClasses = "inline-block rounded-lg bg-[#2459DB] px-4 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
@@ -270,6 +271,7 @@ const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1
 export default function Scholarships() {
   const [showTerms, setShowTerms] = useState(false);
   const [showPrograms, setShowPrograms] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
   const [search, setSearch] = useState("");
   const [favoriteIds, setFavoriteIds] = useState(() => {
     try {
@@ -298,7 +300,11 @@ export default function Scholarships() {
     }
   }
 
-  function showApplicationAlert() {
+  function showFilterAlert() {
+    window.alert("للأسف الشديد لسا ما ضفت اشي حاول مجدداً");
+  }
+
+  function showComingSoon() {
     window.alert("للأسف الشديد لسا ما ضفت اشي حاول مجدداً 😂");
   }
 
@@ -348,68 +354,141 @@ export default function Scholarships() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={linkClasses}>المصدر الرسمي لمنح جامعة النجاح</a>
-          <button type="button" onClick={showApplicationAlert} className="rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]">
+          <button type="button" onClick={showComingSoon} className="rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]">
             التقديم عبر مدارك
           </button>
         </div>
       </section>
 
-      <section aria-labelledby="programs-title" className={panelClasses}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="programs-title" className="text-xl font-bold text-[#142847]">التخصصات الجامعية</h2>
-            <p className="mt-1 text-sm text-[#52647A]">{programs.length} برنامجًا في دليل وين</p>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <section aria-labelledby="programs-title" className={panelClasses}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="programs-title" className="text-xl font-bold text-[#142847]">التخصصات الجامعية</h2>
+              <p className="mt-1 text-sm text-[#52647A]">{programs.length} برنامجًا في دليل وين</p>
+            </div>
+            <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={() => setShowPrograms(!showPrograms)} className={buttonClasses}>
+              {showPrograms ? "إخفاء التخصصات" : "عرض التخصصات"}
+            </button>
           </div>
-          <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={() => setShowPrograms(!showPrograms)} className={buttonClasses}>
-            {showPrograms ? "إخفاء التخصصات" : "عرض التخصصات"}
-          </button>
-        </div>
 
-        <div id="program-list" hidden={!showPrograms} className="mt-4 border-t border-[#D2DCEA] pt-4">
-          <label htmlFor="program-search" className="mb-1 block text-sm font-medium">ابحث باسم التخصص</label>
-          <input id="program-search" type="search" className="w-full rounded-lg border border-[#D2DCEA] px-3 py-2 sm:max-w-md" value={search} onChange={(e) => setSearch(e.target.value)} />
-          <p className="my-3 text-sm text-[#52647A]" role="status">النتائج: {visiblePrograms.length} من {programs.length} · المفضلة: {favoriteIds.length}</p>
+          <div id="program-list" hidden={!showPrograms} className="mt-4 border-t border-[#D2DCEA] pt-4">
+            <label htmlFor="program-search" className="mb-1 block text-sm font-medium">ابحث باسم التخصص</label>
+            <input id="program-search" type="search" className="w-full rounded-lg border border-[#D2DCEA] px-3 py-2 sm:max-w-md" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <p className="my-3 text-sm text-[#52647A]" role="status">النتائج: {visiblePrograms.length} من {programs.length} · المفضلة: {favoriteIds.length}</p>
 
-          {visiblePrograms.length === 0 && <p className="mb-3 text-sm text-[#52647A]">ما في تخصصات مطابقة للبحث.</p>}
+            {visiblePrograms.length === 0 && <p className="mb-3 text-sm text-[#52647A]">ما في تخصصات مطابقة للبحث.</p>}
 
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {visiblePrograms.map((program) => {
-              const isFavorite = favoriteIds.includes(program.id);
+            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {visiblePrograms.map((program) => {
+                const isFavorite = favoriteIds.includes(program.id);
 
-              return (
-                <li key={program.id} className="rounded-lg bg-[#EAF1FF] p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <a href={"https://ween.ps/universities/anu/" + encodeURIComponent(program.slug)} target="_blank" rel="noopener noreferrer" className="font-medium text-[#2459DB] underline hover:text-[#1D46AD]">
-                      {program.name}
-                    </a>
-                    <button
-                      type="button"
-                      aria-label={"المفضلة: " + program.name}
-                      aria-pressed={isFavorite}
-                      title={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
-                      onClick={() => toggleFavorite(program.id)}
-                      className="shrink-0 rounded-lg border border-[#D2DCEA] bg-white px-2 text-xl text-[#2459DB] hover:bg-[#E8EDF6]"
-                    >
-                      <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
-                    </button>
-                  </div>
-                  <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#52647A]">
-                    <div>
-                      <dt className="sr-only">الدرجة العلمية</dt>
-                      <dd>{program.degree}</dd>
+                return (
+                  <li key={program.id} className="rounded-lg bg-[#EAF1FF] p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <a href={"https://ween.ps/universities/anu/" + encodeURIComponent(program.slug)} target="_blank" rel="noopener noreferrer" className="font-medium text-[#2459DB] underline hover:text-[#1D46AD]">
+                        {program.name}
+                      </a>
+                      <button
+                        type="button"
+                        aria-label={"المفضلة: " + program.name}
+                        aria-pressed={isFavorite}
+                        title={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
+                        onClick={() => toggleFavorite(program.id)}
+                        className="shrink-0 rounded-lg border border-[#D2DCEA] bg-white px-2 text-xl text-[#2459DB] hover:bg-[#E8EDF6]"
+                      >
+                        <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
+                      </button>
                     </div>
-                    <div className="flex gap-1">
-                      <dt>المدة:</dt>
-                      <dd>{program.duration}</dd>
-                    </div>
-                  </dl>
-                </li>
-              );
-            })}
-          </ul>
-          <a href={weenUrl} target="_blank" rel="noopener noreferrer" className={linkClasses + " mt-4 inline-block"}>عرض التخصصات على دليل وين</a>
-        </div>
-      </section>
+                    <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#52647A]">
+                      <div>
+                        <dt className="sr-only">الدرجة العلمية</dt>
+                        <dd>{program.degree}</dd>
+                      </div>
+                      <div className="flex gap-1">
+                        <dt>المدة:</dt>
+                        <dd>{program.duration}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                );
+              })}
+            </ul>
+            <a href={weenUrl} target="_blank" rel="noopener noreferrer" className={linkClasses + " mt-4 inline-block"}>عرض التخصصات على دليل وين</a>
+          </div>
+        </section>
+
+        <aside aria-labelledby="filter-title" className={panelClasses}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="filter-title" className="text-lg font-bold text-[#142847]">خيارات البحث</h2>
+            <button
+              type="button"
+              aria-expanded={showFilters}
+              aria-controls="filter-options"
+              onClick={() => setShowFilters(!showFilters)}
+              className={buttonClasses}
+            >
+              {showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}
+            </button>
+          </div>
+
+          <div id="filter-options" hidden={!showFilters}>
+            <p id="filter-description" className="mb-3 mt-1 text-sm text-[#52647A]">الفلاتر قيد الإعداد.</p>
+
+            <fieldset aria-describedby="filter-description" className="grid gap-3 text-sm text-[#52647A]">
+              <legend className="sr-only">فلاتر التخصصات الجامعية</legend>
+              <button type="button" onClick={showFilterAlert} className={filterFieldClasses}>مسح الخيارات</button>
+
+              <label className="grid gap-1">
+                المعدل
+                <input type="number" placeholder="أدخل معدلك" value="" onChange={showFilterAlert} className={filterFieldClasses} />
+              </label>
+
+              {[
+                { label: "الفرع", placeholder: "اختر الفرع", options: ["الأدبي", "العلمي", "الصناعي"] },
+                { label: "المنطقة", placeholder: "اختر المنطقة", options: ["الضفة الغربية", "قطاع غزة"] },
+                { label: "المدينة", placeholder: "اختر المدينة", options: ["نابلس", "رام الله", "الخليل", "جنين", "غزة"] },
+                { label: "الجامعة", placeholder: "اختر الجامعة", options: ["جامعة النجاح الوطنية"] },
+                { label: "الدرجة العلمية", placeholder: "اختر الدرجة العلمية", options: ["دبلوم", "بكالوريوس", "ماجستير", "دكتوراه"] },
+              ].map(({ label, placeholder, options }) => (
+                <label key={label} className="grid gap-1">
+                  {label}
+                  <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
+                    <option value="" disabled>{placeholder}</option>
+                    {options.map((option) => <option key={option}>{option}</option>)}
+                  </select>
+                </label>
+              ))}
+
+              <label className="grid gap-1">
+                الرسوم الدراسية
+                <input type="range" min="0" max="10000" value="10000" onChange={showFilterAlert} className="w-full accent-[#2459DB]" />
+                <span>حتى 10,000 دينار</span>
+              </label>
+
+              <label className="grid gap-1">
+                التصنيف
+                <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
+                  <option value="" disabled>اختر التصنيف الرئيسي</option>
+                  {["الصحة", "الهندسة", "العلوم", "التكنولوجيا", "العلوم الإنسانية"].map((category) => (
+                    <option key={category}>{category}</option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
+                <p className="font-medium">خيارات إضافية</p>
+                {["برامج جديدة", "برامج مميزة", "للإناث فقط"].map((label) => (
+                  <label key={label} className="flex items-center gap-2">
+                    <input type="checkbox" checked={false} onChange={showFilterAlert} />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        </aside>
+      </div>
 
       <a href={import.meta.env.BASE_URL + "Home.html"} className={linkClasses + " mt-5 inline-block"}>العودة إلى الصفحة الرئيسية</a>
     </main>
