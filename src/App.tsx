@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   BrowserRouter,
   Route,
@@ -23,20 +22,9 @@ import LevelAnalysis from "./pages/LevelAnalysis.jsx";
 import Notifications from "./pages/Notifications.jsx";
 import Sponsorships from "./pages/Sponsorships.jsx";
 
-const documents = [
-  "curriculum-search.html",
-  "madarik-lab.html",
-  "my-study-plan.html",
-];
-
-function OpenDocument({ file }: { file: string }) {
-  const { search, hash } = useLocation();
-  const url = import.meta.env.BASE_URL + file + search + hash;
-  useEffect(() => {
-    window.location.replace(url);
-  }, [url]);
-  return <a href={url}>فتح الصفحة</a>;
-}
+import MyStudyPlan from "./pages/MyStudyPlan.jsx";
+import KnowledgeLab from "./pages/KnowledgeLab.jsx";
+import CurriculumSearch from "./pages/CurriculumSearch.jsx";
 
 function PageRoutes() {
   const { pathname, search, hash } = useLocation();
@@ -88,7 +76,7 @@ function PageRoutes() {
           path="/react/development-roadmap"
           element={<DevelopmentRoadmap />}
         />
-        {["scholarships", "admin-dashboard", "development-roadmap", "saved-items", "madarik-aniqadh", "personal-profile"].map(
+        {["scholarships", "admin-dashboard", "development-roadmap", "saved-items", "madarik-aniqadh", "personal-profile", "my-study-plan", "madarik-lab", "curriculum-search"].map(
           (name) => (
             <Route
               key={name}
@@ -109,13 +97,9 @@ function PageRoutes() {
         <Route path="/react/subjects" element={<Subjects />} />
         <Route path="/react/smart-assistant" element={<SmartAssistant />} />
         <Route path="/react/challenges" element={<Challenges />} />
-        {documents.map((file) => (
-          <Route
-            key={file}
-            path={"/" + file.slice(0, -5).toLowerCase()}
-            element={<OpenDocument file={file} />}
-          />
-        ))}
+        <Route path="/react/my-study-plan" element={<MyStudyPlan />} />
+        <Route path="/react/madarik-lab" element={<KnowledgeLab />} />
+        <Route path="/react/curriculum-search" element={<CurriculumSearch />} />
         <Route
           path="*"
           element={

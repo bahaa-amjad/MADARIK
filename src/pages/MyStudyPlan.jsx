@@ -1,338 +1,150 @@
 import { useState } from "react";
 
-const styles = `
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+const cardClass = "rounded-xl border border-[#D2DCEA] bg-white p-4 min-[701px]:p-[22px]";
+const badgeClass = "shrink-0 rounded-full bg-[#EAF1FF] px-3 py-1.5 text-xs text-[#2459DB]";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+function StudySidebar() {
+  const links = [
+    { href: import.meta.env.BASE_URL, title: "🏠 الرئيسية" },
+    { href: "#study-plan", title: "📚 خطتي الدراسية" },
+    { href: "#weekly-plan", title: "📅 الجدول الأسبوعي" },
+    { href: "#study-tasks", title: "📝 المهام والواجبات" },
+    { href: "#study-progress", title: "📊 تقدمي الدراسي" },
+  ];
+
+  return (
+    <aside className="hidden w-[245px] shrink-0 bg-[#142847] px-[18px] py-[30px] text-white min-[701px]:block">
+      <h2 className="mb-[45px] text-[25px] font-bold">Study<span className="text-[#89aaff]">Plan</span></h2>
+      <p className="mb-[15px] text-[13px] text-[#AAB8CC]">القائمة الرئيسية</p>
+      <nav className="flex flex-col gap-2.5" aria-label="أقسام خطتي الدراسية">
+        {links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className={"rounded-[9px] p-[13px] hover:bg-[#2459DB] hover:text-white " +
+              (link.href === "#study-plan" ? "bg-[#2459DB] text-white" : "text-[#DCE5F3]")}
+          >
+            {link.title}
+          </a>
+        ))}
+      </nav>
+      <div className="mt-[150px] border-t border-[#52647A] pt-5">👤 الطالب<br />طالب جامعي</div>
+    </aside>
+  );
 }
 
-body {
-  font-family: 'Cairo', sans-serif;
-  background: #E8EDF6;
-  color: #1E293B;
+function PlanStats({ courses, completed, taskCount }) {
+  const stats = [
+    { icon: "📚", label: "المواد الدراسية", value: courses.length },
+    { icon: "⏰", label: "الساعات المعتمدة", value: courses.reduce((sum, course) => sum + course.hours, 0) },
+    { icon: "✅", label: "المهام المكتملة", value: completed },
+    { icon: "📝", label: "المهام المتبقية", value: taskCount - completed },
+  ];
+
+  return (
+    <section id="study-progress" className="mb-[22px] grid scroll-mt-36 grid-cols-2 gap-2 min-[701px]:gap-[15px] min-[1051px]:grid-cols-4">
+      {stats.map((stat) => (
+        <div key={stat.label} className="rounded-xl border border-[#D2DCEA] bg-white p-3 min-[701px]:p-5">
+          <span className="mb-2.5 inline-block rounded-[9px] bg-[#EAF1FF] p-2.5" aria-hidden="true">{stat.icon}</span>
+          <p className="text-[13px] text-[#52647A]">{stat.label}</p>
+          <p className="text-[25px] font-bold text-[#142847]">{stat.value}</p>
+        </div>
+      ))}
+    </section>
+  );
 }
 
-button, input { font-family: inherit; }
-
-.app {
-  display: flex;
-  min-height: 100vh;
-  direction: rtl;
-  background: #E8EDF6;
+function PlanCard({ id, title, description, badge, children }) {
+  return (
+    <section id={id} className={cardClass + " scroll-mt-36"}>
+      <header className="mb-5 flex items-center justify-between gap-2">
+        <div>
+          <h2 className="text-[19px] font-bold text-[#142847]">{title}</h2>
+          <p className="text-xs text-[#52647A]">{description}</p>
+        </div>
+        {badge && <span className={badgeClass}>{badge}</span>}
+      </header>
+      {children}
+    </section>
+  );
 }
 
-.sidebar {
-  width: 245px;
-  background: #142847;
-  color: white;
-  padding: 30px 18px;
-  flex-shrink: 0;
+function CourseList({ courses }) {
+  return (
+    <PlanCard title="المواد الدراسية" description="المواد المسجلة لهذا الفصل" badge={courses.length + " مواد"}>
+      {courses.map((course) => (
+        <div key={course.id} className="flex items-center gap-3 border-b border-[#D2DCEA] py-4 last:border-0">
+          <div className="rounded-[10px] bg-[#EAF1FF] p-3 text-xl" aria-hidden="true">{course.icon}</div>
+          <div className="min-w-0 flex-1">
+            <h3 className="break-words text-sm font-bold text-[#142847]">{course.name}</h3>
+            <p className="text-[11px] text-[#52647A]">{course.code} · {course.hours} ساعات</p>
+            <progress
+              aria-label={"نسبة إنجاز " + course.name}
+              className="mt-[9px] mb-[5px] block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-[#E8EDF6] [&::-moz-progress-bar]:bg-[#2459DB] [&::-webkit-progress-bar]:bg-[#E8EDF6] [&::-webkit-progress-value]:bg-[#2459DB]"
+              value={course.progress}
+              max={100}
+              dir="ltr"
+            />
+            <small className="text-[10px] text-[#52647A]">نسبة الإنجاز {course.progress}%</small>
+          </div>
+          <span className={badgeClass}>مسجلة</span>
+        </div>
+      ))}
+    </PlanCard>
+  );
 }
 
-.logo {
-  font-size: 25px;
-  margin-bottom: 45px;
+function WeeklyPlan({ days }) {
+  return (
+    <PlanCard id="weekly-plan" title="الخطة الأسبوعية" description="المواد التي تحتاج إلى دراستها">
+      {days.map((item) => (
+        <div key={item.day} className="flex items-center gap-[15px] border-b border-[#D2DCEA] py-[15px] last:border-0">
+          <strong className="min-w-[65px] text-[13px] text-[#142847]">{item.day}</strong>
+          <div className="flex flex-wrap gap-[7px]">
+            {item.subjects.map((subject) => (
+              <span key={subject} className="rounded-[7px] bg-[#EAF1FF] px-2.5 py-1.5 text-[11px] text-[#2459DB]">{subject}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </PlanCard>
+  );
 }
 
-.logo span { color: #2459DB; }
-
-.menu-title {
-  color: #AAB8CC;
-  margin-bottom: 15px;
-  font-size: 13px;
+function TaskList({ tasks, completed, onToggle }) {
+  return (
+    <PlanCard id="study-tasks" title="المهام الدراسية" description="تابع إنجاز مهامك اليومية" badge={completed + "/" + tasks.length}>
+      {tasks.map((task) => (
+        <div key={task.id} className="flex items-center justify-between gap-2 border-b border-[#D2DCEA] py-[15px] text-xs last:border-0">
+          <label className="flex cursor-pointer items-center gap-[9px]">
+            <input type="checkbox" checked={task.done} onChange={() => onToggle(task.id)} className="accent-[#2459DB]" />
+            <span className={task.done ? "text-[#52647A] line-through" : ""}>{task.name}</span>
+          </label>
+          <span className={"shrink-0 rounded-md px-2 py-[5px] text-[10px] " +
+            (task.done ? "bg-[#EAF1FF] text-[#2459DB]" : "bg-[#FFF3E6] text-[#92400E]")}>
+            {task.done ? "مكتملة" : "قيد الإنجاز"}
+          </span>
+        </div>
+      ))}
+    </PlanCard>
+  );
 }
 
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+function SemesterGoal() {
+  return (
+    <section className="rounded-xl bg-[#142847] p-[23px] text-white">
+      <div className="text-3xl" aria-hidden="true">🎯</div>
+      <h2 className="my-2.5 font-bold">هدفك لهذا الفصل</h2>
+      <p className="text-xs leading-loose text-[#D2DCEA]">حافظ على استمراريتك وأنجز مهامك الدراسية لتحقيق أفضل النتائج.</p>
+      <div className="mt-[18px] mb-2.5 h-2 overflow-hidden rounded-full bg-[#52647A]" aria-hidden="true">
+        <div className="h-full w-[70%] bg-[#2459DB]" />
+      </div>
+      <small>هدفك الدراسي: التميز والنجاح</small>
+    </section>
+  );
 }
 
-.nav a {
-  text-decoration: none;
-  color: #DCE5F3;
-  padding: 13px;
-  border-radius: 9px;
-}
-
-.nav a:hover, .nav a.active {
-  background: #2459DB;
-  color: white;
-}
-
-.profile {
-  margin-top: 150px;
-  padding-top: 20px;
-  border-top: 1px solid #52647A;
-}
-
-.main {
-  flex: 1;
-  min-width: 0;
-  padding: 30px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 28px;
-}
-
-.header h1 {
-  color: #142847;
-  font-size: 28px;
-}
-
-.header p {
-  color: #52647A;
-  font-size: 14px;
-}
-
-.date {
-  background: white;
-  padding: 12px 18px;
-  border: 1px solid #D2DCEA;
-  border-radius: 10px;
-  font-size: 13px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 22px;
-}
-
-.stat {
-  background: white;
-  border: 1px solid #D2DCEA;
-  padding: 20px;
-  border-radius: 12px;
-}
-
-.stat-icon {
-  background: #EAF1FF;
-  padding: 10px;
-  display: inline-block;
-  border-radius: 9px;
-  margin-bottom: 10px;
-}
-
-.stat p { color: #52647A; font-size: 13px; }
-.stat h2 { color: #142847; font-size: 25px; }
-
-.add-area {
-  margin-bottom: 20px;
-}
-
-.add-btn {
-  background: #2459DB;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 20px;
-  cursor: pointer;
-}
-
-.add-btn:hover { background: #1D46AD; }
-
-.content {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.card {
-  background: white;
-  border: 1px solid #D2DCEA;
-  border-radius: 13px;
-  padding: 22px;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.card h2 { color: #142847; font-size: 19px; }
-.card-header p { color: #52647A; font-size: 12px; }
-
-.badge {
-  background: #EAF1FF;
-  color: #2459DB;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-.course {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 0;
-  border-bottom: 1px solid #D2DCEA;
-}
-
-.course:last-child { border: none; }
-
-.course-icon {
-  background: #EAF1FF;
-  padding: 12px;
-  border-radius: 10px;
-  font-size: 20px;
-}
-
-.course-info { flex: 1; min-width: 0; }
-.course-info h3 { color: #142847; font-size: 14px; }
-.course-info p { color: #52647A; font-size: 11px; }
-
-.progress {
-  background: #E8EDF6;
-  height: 6px;
-  border-radius: 10px;
-  margin: 9px 0 5px;
-  overflow: hidden;
-}
-
-.progress div {
-  background: #2459DB;
-  height: 100%;
-}
-
-.course-info small { color: #52647A; font-size: 10px; }
-
-.day {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid #D2DCEA;
-}
-
-.day:last-child { border: none; }
-.day strong { min-width: 65px; color: #142847; font-size: 13px; }
-
-.subjects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.subjects span {
-  background: #EAF1FF;
-  color: #2459DB;
-  padding: 6px 10px;
-  border-radius: 7px;
-  font-size: 11px;
-}
-
-.task {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 15px 0;
-  border-bottom: 1px solid #D2DCEA;
-  font-size: 12px;
-}
-
-.task:last-child { border: none; }
-
-.task label {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  cursor: pointer;
-}
-
-.task input { accent-color: #2459DB; }
-
-.completed {
-  text-decoration: line-through;
-  color: #52647A;
-}
-
-.done {
-  background: #EAF1FF;
-  color: #2459DB;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 10px;
-}
-
-.pending {
-  background: #FFF3E6;
-  color: #92400E;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 10px;
-}
-
-.goal {
-  background: #142847;
-  color: white;
-  padding: 23px;
-  border-radius: 13px;
-}
-
-.goal h2 { color: white; margin: 10px 0; }
-.goal p { color: #D2DCEA; font-size: 12px; line-height: 2; }
-
-.goal-bar {
-  height: 8px;
-  background: #52647A;
-  border-radius: 10px;
-  margin: 18px 0 10px;
-  overflow: hidden;
-}
-
-.goal-bar div {
-  height: 100%;
-  width: 70%;
-  background: #2459DB;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #52647A;
-  font-size: 12px;
-}
-
-@media(max-width: 1050px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .content { grid-template-columns: 1fr; }
-}
-
-@media(max-width: 700px) {
-  .sidebar { width: 65px; padding: 20px 7px; }
-  .logo { font-size: 12px; }
-  .menu-title, .nav a:not(.active), .profile { display: none; }
-  .nav a.active { font-size: 0; text-align: center; }
-  .main { padding: 15px; }
-  .header h1 { font-size: 22px; }
-  .stats { gap: 8px; }
-  .stat { padding: 12px; }
-  .card { padding: 15px; }
-}
-`;
-
-function App() {
+export default function MyStudyPlan() {
   const [courses, setCourses] = useState([
     { id: 1, name: "مقدمة في البرمجة", code: "CS101", hours: 3, progress: 80, icon: "💻" },
     { id: 2, name: "تطوير تطبيقات الويب", code: "CS202", hours: 3, progress: 65, icon: "🌐" },
@@ -362,7 +174,7 @@ function App() {
     if (name && name.trim()) {
       setCourses([...courses, {
         id: Date.now(),
-        name: name,
+        name: name.trim(),
         code: "NEW",
         hours: 3,
         progress: 0,
@@ -380,160 +192,36 @@ function App() {
   ];
 
   return (
-    <>
-      <style>{styles}</style>
-
-      <div className="app">
-        <aside className="sidebar">
-          <h2 className="logo">Study<span>Plan</span></h2>
-          <p className="menu-title">القائمة الرئيسية</p>
-
-          <nav className="nav">
-            <a href="#">🏠 الرئيسية</a>
-            <a href="#" className="active">📚 خطتي الدراسية</a>
-            <a href="#">📅 الجدول الأسبوعي</a>
-            <a href="#">📝 المهام والواجبات</a>
-            <a href="#">📊 تقدمي الدراسي</a>
-          </nav>
-
-          <div className="profile">👤 الطالب<br />طالب جامعي</div>
-        </aside>
-
-        <main className="main">
-          <header className="header">
-            <div>
-              <h1>خطتي الدراسية</h1>
-              <p>نظّم وقتك، تابع مهامك، وحقق أهدافك الدراسية.</p>
-            </div>
-            <div className="date">📅 الفصل الدراسي الأول 2026</div>
-          </header>
-
-          <section className="stats">
-            <div className="stat">
-              <span className="stat-icon">📚</span>
-              <p>المواد الدراسية</p>
-              <h2>{courses.length}</h2>
-            </div>
-            <div className="stat">
-              <span className="stat-icon">⏰</span>
-              <p>الساعات المعتمدة</p>
-              <h2>{courses.reduce((sum, course) => sum + course.hours, 0)}</h2>
-            </div>
-            <div className="stat">
-              <span className="stat-icon">✅</span>
-              <p>المهام المكتملة</p>
-              <h2>{completed}</h2>
-            </div>
-            <div className="stat">
-              <span className="stat-icon">📝</span>
-              <p>المهام المتبقية</p>
-              <h2>{tasks.length - completed}</h2>
-            </div>
-          </section>
-
-          <div className="add-area">
-            <button className="add-btn" onClick={addCourse}>
-              + إضافة مادة جديدة
-            </button>
+    <div className="flex min-h-screen bg-[#E8EDF6] pt-16 text-[#1E293B] lg:pt-32" dir="rtl">
+      <StudySidebar />
+      <main id="study-plan" className="min-w-0 flex-1 scroll-mt-36 p-[15px] min-[701px]:p-[30px]">
+        <header className="mb-7 flex flex-wrap items-center justify-between gap-[15px]">
+          <div>
+            <h1 className="text-[22px] font-bold text-[#142847] min-[701px]:text-[28px]">خطتي الدراسية</h1>
+            <p className="text-sm text-[#52647A]">نظّم وقتك، تابع مهامك، وحقق أهدافك الدراسية.</p>
           </div>
+          <div className="rounded-[10px] border border-[#D2DCEA] bg-white px-[18px] py-3 text-[13px]">📅 الفصل الدراسي الأول 2026</div>
+        </header>
 
-          <div className="content">
-            <div className="column">
-              <section className="card">
-                <div className="card-header">
-                  <div>
-                    <h2>المواد الدراسية</h2>
-                    <p>المواد المسجلة لهذا الفصل</p>
-                  </div>
-                  <span className="badge">{courses.length} مواد</span>
-                </div>
+        <PlanStats courses={courses} completed={completed} taskCount={tasks.length} />
 
-                {courses.map(course => (
-                  <div className="course" key={course.id}>
-                    <div className="course-icon">{course.icon}</div>
-                    <div className="course-info">
-                      <h3>{course.name}</h3>
-                      <p>{course.code} · {course.hours} ساعات</p>
-                      <div className="progress">
-                        <div style={{ width: course.progress + "%" }}></div>
-                      </div>
-                      <small>نسبة الإنجاز {course.progress}%</small>
-                    </div>
-                    <span className="badge">مسجلة</span>
-                  </div>
-                ))}
-              </section>
+        <button type="button" onClick={addCourse} className="mb-5 cursor-pointer rounded-lg bg-[#2459DB] px-5 py-[11px] text-white hover:bg-[#1D46AD]">
+          + إضافة مادة جديدة
+        </button>
 
-              <section className="card">
-                <div className="card-header">
-                  <div>
-                    <h2>الخطة الأسبوعية</h2>
-                    <p>المواد التي تحتاج إلى دراستها</p>
-                  </div>
-                </div>
-
-                {days.map((item, index) => (
-                  <div className="day" key={index}>
-                    <strong>{item.day}</strong>
-                    <div className="subjects">
-                      {item.subjects.map((subject, i) => (
-                        <span key={i}>{subject}</span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </section>
-            </div>
-
-            <div className="column">
-              <section className="card">
-                <div className="card-header">
-                  <div>
-                    <h2>المهام الدراسية</h2>
-                    <p>تابع إنجاز مهامك اليومية</p>
-                  </div>
-                  <span className="badge">{completed}/{tasks.length}</span>
-                </div>
-
-                {tasks.map(task => (
-                  <div className="task" key={task.id}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={task.done}
-                        onChange={() => toggleTask(task.id)}
-                      />
-                      <span className={task.done ? "completed" : ""}>
-                        {task.name}
-                      </span>
-                    </label>
-                    <span className={task.done ? "done" : "pending"}>
-                      {task.done ? "مكتملة" : "قيد الإنجاز"}
-                    </span>
-                  </div>
-                ))}
-              </section>
-
-              <section className="goal">
-                <div style={{ fontSize: "30px" }}>🎯</div>
-                <h2>هدفك لهذا الفصل</h2>
-                <p>
-                  حافظ على استمراريتك وأنجز مهامك الدراسية
-                  لتحقيق أفضل النتائج.
-                </p>
-                <div className="goal-bar"><div></div></div>
-                <small>هدفك الدراسي: التميز والنجاح</small>
-              </section>
-            </div>
+        <div className="grid items-start gap-5 min-[1051px]:grid-cols-[3fr_2fr]">
+          <div className="flex flex-col gap-5">
+            <CourseList courses={courses} />
+            <WeeklyPlan days={days} />
           </div>
+          <div className="flex flex-col gap-5">
+            <TaskList tasks={tasks} completed={completed} onToggle={toggleTask} />
+            <SemesterGoal />
+          </div>
+        </div>
 
-          <footer>
-            Study Plan © 2026 - جميع الحقوق محفوظة
-          </footer>
-        </main>
-      </div>
-    </>
+        <footer className="p-[30px] text-center text-xs text-[#52647A]">Study Plan © 2026 - جميع الحقوق محفوظة</footer>
+      </main>
+    </div>
   );
 }
-
-export default App;

@@ -24,7 +24,116 @@ function readStudioData() {
   }
 }
 
-export default function App() {
+function LabBanner({ onStart }) {
+  const actionClass = "rounded-[10px] px-4 py-2.5 text-[11px] font-extrabold";
+
+  return (
+    <section className="relative flex min-h-[225px] items-center justify-between gap-[15px] overflow-hidden rounded-[20px] bg-linear-[120deg] from-[#142847] via-[#2459DB] via-65% to-[#2d8cbb] p-[23px] text-white sm:min-h-52 sm:px-[34px] sm:py-[29px]">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-[140px] -left-[125px] size-80 rounded-full border-[48px] border-white/5" />
+      <div className="relative min-w-0">
+        <span className="text-[10px] font-black tracking-[3px] text-[#9de9ed]">MA D A R E K • STUDIO</span>
+        <h2 className="my-2 text-[21px] font-black sm:text-[26px]">تعلّم بطريقة ما جرّبتها قبل ✨</h2>
+        <p className="max-w-[610px] text-xs leading-loose text-[#d9e8ff]">
+          سبع تجارب للتفكير، والتفسير، واتخاذ القرار.
+          إجاباتك ونتائجك محفوظة في متصفحك.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <button type="button" onClick={onStart} className={actionClass + " cursor-pointer border border-transparent bg-white text-[#2459DB] hover:bg-[#EAF1FF]"}>
+            ابدأ اصطد الخطأ ←
+          </button>
+          <a href={import.meta.env.BASE_URL + "level-analysis.html"} className={actionClass + " border border-white/40 bg-white/10 hover:bg-white/20"}>
+            تحليل المستوى
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" className="relative hidden size-[110px] shrink-0 -rotate-[8deg] place-items-center rounded-[27px] border border-white/30 bg-white/10 text-[62px] font-extrabold text-[#9af5ff] sm:grid">
+        ✦
+        <span className="absolute bottom-2 left-5 text-[21px] text-[#ffdc9b]">{studioCatalog.length}</span>
+      </div>
+    </section>
+  );
+}
+
+function LabStats({ completed, total, questions }) {
+  const stats = [
+    { label: "أدوات جرّبتها", value: completed + " / " + studioCatalog.length },
+    { label: "محاولات وتجارب محفوظة", value: total },
+    { label: "أسئلة من إنشائك", value: questions },
+  ];
+
+  return (
+    <section className="mt-[15px] mb-5 grid gap-3 sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex items-center gap-3.5 rounded-[13px] border border-[#d9e1ed] bg-white px-[15px] py-[11px] sm:p-4">
+          <strong className="shrink-0 text-[23px] font-black text-[#2459DB]">{stat.value}</strong>
+          <span className="text-[11px] text-slate-500">{stat.label}</span>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function LabTools({ countFor, onSelect }) {
+  return (
+    <section className="grid gap-4 sm:grid-cols-2 min-[1051px]:grid-cols-3">
+      {studioCatalog.map((tool) => (
+        <button
+          key={tool.id}
+          type="button"
+          onClick={() => onSelect(tool)}
+          className="flex min-h-[165px] w-full cursor-pointer flex-col items-start gap-2.5 rounded-[18px] border border-[#d9e1ed] bg-white p-[21px] text-right shadow-sm transition hover:-translate-y-1 hover:border-[#76a0ee] focus-visible:outline-3 focus-visible:outline-[#91b1ff] sm:min-h-[213px]"
+        >
+          <span className="grid size-[53px] place-items-center rounded-[15px] bg-[#EAF1FF] text-[26px]" aria-hidden="true">{tool.emoji}</span>
+          <span className="font-black">{tool.title}</span>
+          <span className="min-h-11 text-xs leading-[1.8] text-slate-500">{tool.subtitle}</span>
+          <span className="mt-auto flex w-full justify-between gap-[7px] border-t border-[#e5eaf1] pt-[11px] text-[10px] text-[#2459DB]">
+            <span>{tool.tag}</span>
+            <span>{countFor(tool.id)} تجربة <span aria-hidden="true">←</span></span>
+          </span>
+        </button>
+      ))}
+    </section>
+  );
+}
+
+function LabDialog({ tool, onClose, onLog }) {
+  const actionClass = "cursor-pointer rounded-[9px] px-4 py-[11px] text-[11px] font-extrabold";
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#142847]/60 p-[18px]"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <div role="dialog" aria-labelledby="lab-dialog-title" className="w-full max-w-[430px] rounded-[18px] bg-white p-6 shadow-xl">
+        <div className="mb-[17px] flex items-center justify-between">
+          <span className="grid size-[52px] place-items-center rounded-[15px] bg-[#EAF1FF] text-[27px]" aria-hidden="true">{tool.emoji}</span>
+          <button type="button" autoFocus aria-label="إغلاق" onClick={onClose} className="size-[34px] cursor-pointer rounded-[9px] border border-[#dce3ed] text-xl text-slate-500 hover:bg-slate-50">
+            ×
+          </button>
+        </div>
+        <span className="text-xs font-bold text-[#2459DB]">{tool.tag}</span>
+        <h2 id="lab-dialog-title" className="my-[7px] text-xl font-bold">{tool.title}</h2>
+        <p className="text-xs leading-loose text-slate-500">{tool.subtitle}</p>
+        <p className="text-xs leading-loose text-slate-500">الوقت المتوقع: {tool.time}</p>
+        <div className="mt-5 flex gap-[9px]">
+          <button type="button" onClick={onLog} className={actionClass + " flex-1 bg-[#2459DB] text-white hover:bg-[#1D46AD]"}>
+            تسجيل تجربة
+          </button>
+          <button type="button" onClick={onClose} className={actionClass + " border border-[#dce3ed] text-slate-500 hover:bg-slate-50"}>
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function KnowledgeLab() {
   const [studioData, setStudioData] = useState(readStudioData);
   const [selectedTool, setSelectedTool] = useState(null);
 
@@ -37,10 +146,6 @@ export default function App() {
 
   function studioCount(id) {
     return studioData.logs.filter(item => item.kind === id).length;
-  }
-
-  function go(id) {
-    window.location.href = `?view=${id}`;
   }
 
   function logStudio(kind) {
@@ -61,547 +166,33 @@ export default function App() {
     }));
   }
 
+  function recordSelectedTool() {
+    logStudio(selectedTool.id);
+    setSelectedTool(null);
+  }
+
   return (
-    <div dir="rtl" className="min-h-screen bg-[#E8EDF6] text-[#142847]">
-      <style>{`
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: Arial, sans-serif; }
-        button { font-family: inherit; cursor: pointer; }
-
-        .studio-page {
-          width: min(1120px, calc(100% - 40px));
-          margin: 0 auto;
-          padding: 30px 0 45px;
-        }
-
-        .studio-pagehead {
-          margin-bottom: 19px;
-        }
-
-        .studio-pagehead .eyebrow {
-          font-size: 11px;
-          color: #2459DB;
-          font-weight: 800;
-          margin-bottom: 8px;
-        }
-
-        .studio-pagehead h1 {
-          font-size: 25px;
-          color: #142847;
-          font-weight: 900;
-          margin: 0 0 8px;
-        }
-
-        .studio-pagehead p {
-          color: #64748b;
-          font-size: 12px;
-          line-height: 2;
-          margin: 0;
-        }
-
-        .studio-banner {
-          background: linear-gradient(120deg,#142847,#2459DB 65%,#2d8cbb);
-          color: white;
-          min-height: 208px;
-          border-radius: 20px;
-          padding: 29px 34px;
-          display: flex;
-          justify-content: space-between;
-          gap: 15px;
-          align-items: center;
-          overflow: hidden;
-          position: relative;
-        }
-
-        .studio-banner:before {
-          content: '';
-          width: 320px;
-          height: 320px;
-          border: 48px solid #ffffff0a;
-          border-radius: 50%;
-          position: absolute;
-          left: -125px;
-          top: -140px;
-          pointer-events: none;
-        }
-
-        .studio-banner > div {
-          position: relative;
-          z-index: 1;
-        }
-
-        .studio-overline {
-          font-size: 10px;
-          font-weight: 900;
-          letter-spacing: 3px;
-          color: #9de9ed;
-        }
-
-        .studio-banner h2 {
-          font-size: 26px;
-          margin: 8px 0;
-          font-weight: 900;
-        }
-
-        .studio-banner p {
-          font-size: 12px;
-          line-height: 2;
-          color: #d9e8ff;
-          max-width: 610px;
-        }
-
-        .studio-banner-symbol {
-          flex: 0 0 110px;
-          width: 110px;
-          height: 110px;
-          border-radius: 27px;
-          display: grid;
-          place-items: center;
-          background: #ffffff19;
-          color: #9af5ff;
-          font-size: 62px;
-          font-weight: 800;
-          border: 1px solid #ffffff50;
-          transform: rotate(-8deg);
-        }
-
-        .studio-banner-symbol span {
-          position: absolute;
-          color: #ffdc9b;
-          font-size: 21px;
-          left: 20px;
-          bottom: 8px;
-        }
-
-        .studio-banner-actions {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin-top: 16px;
-        }
-
-        .studio-banner-actions button {
-          border-radius: 10px;
-          padding: 10px 16px;
-          font-size: 11px;
-          font-weight: 850;
-          border: 1px solid transparent;
-        }
-
-        .studio-primary {
-          background: white;
-          color: #2459DB;
-        }
-
-        .studio-primary:hover {
-          background: #EAF1FF;
-        }
-
-        .studio-secondary {
-          color: white;
-          border-color: #ffffff66 !important;
-          background: #ffffff17;
-        }
-
-        .studio-secondary:hover {
-          background: #ffffff30;
-        }
-
-        .studio-mini-stat {
-          display: grid;
-          grid-template-columns: repeat(3,minmax(0,1fr));
-          gap: 12px;
-          margin: 15px 0 20px;
-        }
-
-        .studio-mini-stat > div {
-          border: 1px solid #d9e1ed;
-          background: #FFFFFF;
-          border-radius: 13px;
-          padding: 16px;
-          display: flex;
-          align-items: center;
-          gap: 14px;
-        }
-
-        .studio-mini-stat strong {
-          font-size: 23px;
-          color: #2459DB;
-          font-weight: 900;
-        }
-
-        .studio-mini-stat span {
-          font-size: 11px;
-          color: #64748b;
-        }
-
-        .studio-cards {
-          display: grid;
-          grid-template-columns: repeat(3,minmax(0,1fr));
-          gap: 16px;
-        }
-
-        .studio-tile {
-          background: #FFFFFF;
-          border: 1px solid #d9e1ed;
-          border-radius: 18px;
-          min-height: 213px;
-          padding: 21px;
-          display: flex;
-          flex-direction: column;
-          text-align: right;
-          align-items: flex-start;
-          gap: 10px;
-          color: #142847;
-          box-shadow: 0 3px 12px #14284708;
-          transition: transform .18s,border-color .18s;
-          width: 100%;
-        }
-
-        .studio-tile:hover {
-          transform: translateY(-4px);
-          border-color: #76a0ee;
-        }
-
-        .studio-tile:focus-visible {
-          outline: 3px solid #91b1ff;
-        }
-
-        .studio-tile-emoji {
-          display: grid;
-          place-items: center;
-          font-size: 26px;
-          width: 53px;
-          height: 53px;
-          border-radius: 15px;
-          background: #EAF1FF;
-        }
-
-        .studio-tile-title {
-          font-size: 16px;
-          font-weight: 900;
-        }
-
-        .studio-tile-text {
-          font-size: 12px;
-          line-height: 1.8;
-          color: #64748b;
-          min-height: 44px;
-        }
-
-        .studio-tile-bottom {
-          margin-top: auto;
-          padding-top: 11px;
-          width: 100%;
-          display: flex;
-          justify-content: space-between;
-          gap: 7px;
-          font-size: 10px;
-          color: #2459DB;
-          border-top: 1px solid #e5eaf1;
-        }
-
-        .studio-notice {
-          margin-top: 20px;
-          border: 1px solid #d5e2f5;
-          border-radius: 13px;
-          background: #EAF1FF;
-          color: #52657e;
-          padding: 13px 16px;
-          font-size: 11px;
-          line-height: 2;
-        }
-
-        .studio-dialog-overlay {
-          position: fixed;
-          inset: 0;
-          z-index: 100;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          padding: 18px;
-          background: #14284799;
-        }
-
-        .studio-dialog {
-          width: min(430px, 100%);
-          background: white;
-          border-radius: 18px;
-          padding: 24px;
-          box-shadow: 0 20px 70px #14284735;
-        }
-
-        .studio-dialog-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          margin-bottom: 17px;
-        }
-
-        .studio-dialog-icon {
-          width: 52px;
-          height: 52px;
-          border-radius: 15px;
-          display: grid;
-          place-items: center;
-          background: #EAF1FF;
-          font-size: 27px;
-        }
-
-        .studio-dialog-close {
-          width: 34px;
-          height: 34px;
-          border: 1px solid #dce3ed;
-          border-radius: 9px;
-          background: white;
-          color: #64748b;
-          font-size: 20px;
-        }
-
-        .studio-dialog h2 {
-          font-size: 20px;
-          margin: 7px 0;
-          color: #142847;
-        }
-
-        .studio-dialog p {
-          color: #64748b;
-          font-size: 12px;
-          line-height: 2;
-        }
-
-        .studio-dialog-actions {
-          display: flex;
-          gap: 9px;
-          margin-top: 20px;
-        }
-
-        .studio-dialog-actions button {
-          border-radius: 9px;
-          padding: 11px 16px;
-          font-size: 11px;
-          font-weight: 800;
-        }
-
-        .studio-dialog-start {
-          flex: 1;
-          background: #2459DB;
-          color: white;
-          border: 0;
-        }
-
-        .studio-dialog-start:hover {
-          background: #1D46AD;
-        }
-
-        .studio-dialog-cancel {
-          border: 1px solid #dce3ed;
-          color: #64748b;
-          background: white;
-        }
-
-        @media(max-width:1050px) {
-          .studio-cards {
-            grid-template-columns: repeat(2,minmax(0,1fr));
-          }
-        }
-
-        @media(max-width:650px) {
-          .studio-page {
-            width: calc(100% - 28px);
-            padding-top: 22px;
-          }
-
-          .studio-banner {
-            padding: 23px;
-            min-height: 225px;
-          }
-
-          .studio-banner h2 {
-            font-size: 21px;
-          }
-
-          .studio-banner-symbol {
-            display: none;
-          }
-
-          .studio-mini-stat {
-            grid-template-columns: 1fr;
-          }
-
-          .studio-mini-stat > div {
-            padding: 11px 15px;
-          }
-
-          .studio-cards {
-            grid-template-columns: 1fr;
-          }
-
-          .studio-tile {
-            min-height: 165px;
-          }
-        }
-      `}</style>
-
-      <main className="studio-page">
-        <header className="studio-pagehead">
-          <div className="studio-pagehead eyebrow">
-            مَدارك / مساحة الابتكار
-          </div>
-
-          <h1>مختبر مَدارك</h1>
-
-          <p>
+    <div dir="rtl" className="min-h-screen bg-[#E8EDF6] pt-16 font-[Arial,sans-serif] text-[#142847] lg:pt-32">
+      <main className="mx-auto max-w-[1160px] px-3.5 pt-[22px] pb-[45px] sm:px-5 sm:pt-[30px]">
+        <header className="mb-[19px]">
+          <div className="mb-2 text-[11px] font-extrabold text-[#2459DB]">مَدارك / مساحة الابتكار</div>
+          <h1 className="mb-2 text-[25px] font-black">مختبر مَدارك</h1>
+          <p className="text-xs leading-loose text-slate-500">
             تجارب تفاعلية مستقلة عن أدوات الدراسة التقليدية؛ اختر ما تريد تجربته.
           </p>
         </header>
 
-        <section className="studio-banner">
-          <div>
-            <span className="studio-overline">
-              MA D A R E K • STUDIO
-            </span>
+        <LabBanner onStart={() => setSelectedTool(studioCatalog[0])} />
+        <LabStats completed={completed} total={total} questions={studioData.questions.length} />
+        <LabTools countFor={studioCount} onSelect={setSelectedTool} />
 
-            <h2>تعلّم بطريقة ما جرّبتها قبل ✨</h2>
-
-            <p>
-              سبع تجارب للتفكير، والتفسير، واتخاذ القرار.
-              إجاباتك ونتائجك محفوظة في متصفحك.
-            </p>
-
-            <div className="studio-banner-actions">
-              <button
-                className="studio-primary"
-                onClick={() => go("hunter")}
-              >
-                ابدأ اصطد الخطأ ←
-              </button>
-
-              <button
-                className="studio-secondary"
-                onClick={() => go("analytics")}
-              >
-                تحليل المستوى
-              </button>
-            </div>
-          </div>
-
-          <div className="studio-banner-symbol">
-            ✦
-            <span>7</span>
-          </div>
-        </section>
-
-        <section className="studio-mini-stat">
-          <div>
-            <strong>{completed} / 7</strong>
-            <span>أدوات جرّبتها</span>
-          </div>
-
-          <div>
-            <strong>{total}</strong>
-            <span>محاولات وتجارب محفوظة</span>
-          </div>
-
-          <div>
-            <strong>{studioData.questions.length}</strong>
-            <span>أسئلة من إنشائك</span>
-          </div>
-        </section>
-
-        <section className="studio-cards">
-          {studioCatalog.map(tool => (
-            <button
-              key={tool.id}
-              className="studio-tile"
-              onClick={() => setSelectedTool(tool)}
-            >
-              <span className="studio-tile-emoji">
-                {tool.emoji}
-              </span>
-
-              <span className="studio-tile-title">
-                {tool.title}
-              </span>
-
-              <span className="studio-tile-text">
-                {tool.subtitle}
-              </span>
-
-              <span className="studio-tile-bottom">
-                <span>{tool.tag}</span>
-
-                <span>
-                  {studioCount(tool.id)} تجربة
-                  <span aria-hidden="true"> ←</span>
-                </span>
-              </span>
-            </button>
-          ))}
-        </section>
-
-        <div className="studio-notice">
+        <div className="mt-5 rounded-[13px] border border-[#d5e2f5] bg-[#EAF1FF] px-4 py-[13px] text-[11px] leading-loose text-[#52657e]">
           هذه أمثلة تعليمية صُممت لاختبار فكرة كل ميزة.
           لا توجد مشاركة عامة أو نموذج ذكاء اصطناعي متصل أو تقييم وزاري رسمي.
         </div>
       </main>
 
-      {selectedTool && (
-        <div
-          className="studio-dialog-overlay"
-          onMouseDown={event => {
-            if (event.target === event.currentTarget) {
-              setSelectedTool(null);
-            }
-          }}
-        >
-          <div className="studio-dialog" dir="rtl">
-            <div className="studio-dialog-top">
-              <span className="studio-dialog-icon">
-                {selectedTool.emoji}
-              </span>
-
-              <button
-                className="studio-dialog-close"
-                onClick={() => setSelectedTool(null)}
-              >
-                ×
-              </button>
-            </div>
-
-            <span className="text-xs font-bold text-[#2459DB]">
-              {selectedTool.tag}
-            </span>
-
-            <h2>{selectedTool.title}</h2>
-
-            <p>{selectedTool.subtitle}</p>
-
-            <p>
-              الوقت المتوقع: {selectedTool.time}
-            </p>
-
-            <div className="studio-dialog-actions">
-              <button
-                className="studio-dialog-start"
-                onClick={() => {
-                  logStudio(selectedTool.id);
-                  setSelectedTool(null);
-                }}
-              >
-                تسجيل تجربة
-              </button>
-
-              <button
-                className="studio-dialog-cancel"
-                onClick={() => setSelectedTool(null)}
-              >
-                إغلاق
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {selectedTool && <LabDialog tool={selectedTool} onClose={() => setSelectedTool(null)} onLog={recordSelectedTool} />}
     </div>
   );
 }
