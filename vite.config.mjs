@@ -7,7 +7,7 @@ let siteBase = "/";
 
 const legacyPaths = new Map(
   [
-    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships"].map((name) => [
+    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships", "saved-items"].map((name) => [
       "/" + name + ".html",
       "/react/" + name,
     ]),
@@ -44,7 +44,6 @@ export default defineConfig({
         const files = getHtmlFiles();
         files.push(
           "Sticky-Header.js",
-          "saved-items.js",
           "madarik-rescue.js",
           "personal-profile.js",
           ...readdirSync("image").map((file) => "image/" + file),

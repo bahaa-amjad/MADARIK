@@ -5,7 +5,7 @@ const pages = [
   { path: "/react/subjects", label: "موادي" },
   { path: "/madarik-aniqadh.html", label: "مَدارك إنقاذ" },
   { path: "/my-study-plan.html", label: "خطتي الدراسية" },
-  { path: "/saved-items.html", label: "المحفوظات" },
+  { path: "/react/saved-items", label: "المحفوظات" },
   { path: "/react/level-analysis", label: "تحليل المستوى" },
   { path: "/focus-mode.html", label: "وضع التركيز" },
   { path: "/curriculum-search.html", label: "البحث في المنهاج" },
