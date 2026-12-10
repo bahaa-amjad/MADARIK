@@ -3,10 +3,13 @@ import react from "@vitejs/plugin-react";
 import { readdirSync, readFileSync } from "node:fs";
 
 const legacyPaths = new Map(
-  ["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships"].map((name) => [
-    "/" + name + ".html",
-    "/react/" + name,
-  ]),
+  [
+    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships"].map((name) => [
+      "/" + name + ".html",
+      "/react/" + name,
+    ]),
+    ["/Home.html", "/"],
+  ],
 );
 
 export default defineConfig({

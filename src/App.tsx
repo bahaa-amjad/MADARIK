@@ -15,19 +15,19 @@ import Header from "./pages/Sticky-Header.jsx";
 import Scholarships from "./pages/scholarships.jsx";
 import AdminDashboard from "./pages/admin-dashboard.jsx";
 import DevelopmentRoadmap from "./pages/development-roadmap.jsx";
+import Home from "./pages/Home.jsx";
+import LevelAnalysis from "./pages/LevelAnalysis.jsx";
+import Notifications from "./pages/Notifications.jsx";
+import Sponsorships from "./pages/Sponsorships.jsx";
 
 const documents = [
   "curriculum-search.html",
   "focus-mode.html",
-  "Home.html",
-  "level-analysis.html",
   "madarik-aniqadh.html",
   "madarik-lab.html",
   "my-study-plan.html",
-  "notifications.html",
   "personal-profile.html",
   "saved-items.html",
-  "sponsorships.html",
 ];
 
 function OpenDocument({ file }: { file: string }) {
@@ -73,6 +73,9 @@ function PageRoutes() {
       <Routes>
         <Route path="/react/scholarships" element={<Scholarships />} />
         <Route path="/react/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/react/level-analysis" element={<LevelAnalysis />} />
+        <Route path="/react/notifications" element={<Notifications />} />
+        <Route path="/react/sponsorships" element={<Sponsorships />} />
         <Route
           path="/react/development-roadmap"
           element={<DevelopmentRoadmap />}
@@ -92,8 +95,9 @@ function PageRoutes() {
           ),
         )}
 
-        <Route path="/" element={<OpenDocument file="Home.html" />} />
-        <Route path="/index.html" element={<OpenDocument file="Home.html" />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/index.html" element={<Home />} />
+        <Route path="/Home.html" element={<Home />} />
         <Route path="/react/subjects" element={<Subjects />} />
         <Route path="/react/smart-assistant" element={<SmartAssistant />} />
         <Route path="/react/challenges" element={<Challenges />} />
