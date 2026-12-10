@@ -62,7 +62,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="mx-auto mt-20 max-w-7xl bg-[#E8EDF6] px-4 pb-8 text-[#1E293B] md:mt-40 md:px-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { label: "إجمالي الأسئلة التجريبي", count: questionCount, id: "question-count" },
@@ -79,8 +79,8 @@ export default function AdminDashboard() {
 
       <p role="status" className="mb-3 text-sm font-medium text-[#142847]">{feedback}</p>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[2fr_1fr]">
-        <section className="min-w-0 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+        <section className="min-w-0 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm lg:col-span-2">
           <h2 className="mb-3 text-lg font-bold text-[#142847]">إدارة المحتوى</h2>
           <div className="mb-3 grid gap-3 sm:grid-cols-2">
             <label className="text-sm">

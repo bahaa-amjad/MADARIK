@@ -37,7 +37,7 @@ export default function DevelopmentRoadmap() {
   }
 
   return (
-    <main className="mx-auto mt-20 max-w-7xl bg-[#E8EDF6] px-4 pb-8 text-[#1E293B] md:mt-40 md:px-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-[#142847]">خارطة تطوير مدارك</h1>
         <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
@@ -59,10 +59,10 @@ export default function DevelopmentRoadmap() {
         ))}
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[2fr_1fr]">
-        <section className={panelClasses}>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+        <section className={panelClasses + " min-w-0 lg:col-span-2"}>
           <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
-          <div id="features" className="grid gap-3 sm:grid-cols-2">
+          <div id="features" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {features.map((feature, index) => (
               <article key={index} className="flex flex-col gap-3 rounded-lg border border-[#D2DCEA] p-3">
                 <div>
