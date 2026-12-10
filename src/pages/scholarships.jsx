@@ -309,7 +309,7 @@ export default function Scholarships() {
   }
 
   return (
-    <main className="mx-auto mt-20 max-w-7xl px-4 pb-8 text-[#1E293B] md:mt-40 md:px-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
       <section aria-labelledby="najah-title" className="mb-5 rounded-xl bg-[#142847] p-5 text-white shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -360,8 +360,8 @@ export default function Scholarships() {
         </div>
       </section>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <section aria-labelledby="programs-title" className={panelClasses}>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-4">
+        <section aria-labelledby="programs-title" className={panelClasses + " min-w-0 lg:col-span-3"}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 id="programs-title" className="text-xl font-bold text-[#142847]">التخصصات الجامعية</h2>
@@ -379,7 +379,7 @@ export default function Scholarships() {
 
             {visiblePrograms.length === 0 && <p className="mb-3 text-sm text-[#52647A]">ما في تخصصات مطابقة للبحث.</p>}
 
-            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {visiblePrograms.map((program) => {
                 const isFavorite = favoriteIds.includes(program.id);
 

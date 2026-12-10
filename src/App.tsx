@@ -46,7 +46,7 @@ function PageRoutes() {
     <>
       <div id="header">
         <Header
-          pathname={pathname.replace(/\/$/, "") || "/"}
+          pathname={pathname}
           basePath={import.meta.env.BASE_URL.slice(0, -1)}
           renderLink={(
             path: string,
@@ -64,7 +64,12 @@ function PageRoutes() {
                 {label}
               </Link>
             ) : (
-              <a key={path} href={import.meta.env.BASE_URL + path.slice(1)} className={classes}>
+              <a
+                key={path}
+                href={import.meta.env.BASE_URL + path.slice(1)}
+                className={classes}
+                aria-current={current ? "page" : undefined}
+              >
                 {label}
               </a>
             )
