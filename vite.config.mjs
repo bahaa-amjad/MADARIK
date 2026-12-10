@@ -6,10 +6,13 @@ import { join } from "node:path";
 let siteBase = "/";
 
 const legacyPaths = new Map(
-  ["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships"].map((name) => [
-    "/" + name + ".html",
-    "/react/" + name,
-  ]),
+  [
+    ...["subjects", "challenges", "smart-assistant", "admin-dashboard", "development-roadmap", "scholarships", "level-analysis", "notifications", "sponsorships"].map((name) => [
+      "/" + name + ".html",
+      "/react/" + name,
+    ]),
+    ["/Home.html", "/"],
+  ],
 );
 
 export default defineConfig({
@@ -36,6 +39,7 @@ export default defineConfig({
         files.push(
           "Sticky-Header.js",
           "saved-items.js",
+          "madarik-rescue.js",
           ...readdirSync("image").map((file) => "image/" + file),
         );
         for (const fileName of files) {
