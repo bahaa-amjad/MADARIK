@@ -16,6 +16,7 @@ import Scholarships from "./pages/scholarships.jsx";
 import AdminDashboard from "./pages/admin-dashboard.jsx";
 import DevelopmentRoadmap from "./pages/development-roadmap.jsx";
 import Home from "./pages/Home.jsx";
+import SavedItemsPage from "./pages/SavedItems.jsx";
 import LevelAnalysis from "./pages/LevelAnalysis.jsx";
 import Notifications from "./pages/Notifications.jsx";
 import Sponsorships from "./pages/Sponsorships.jsx";
@@ -27,12 +28,11 @@ const documents = [
   "madarik-lab.html",
   "my-study-plan.html",
   "personal-profile.html",
-  "saved-items.html",
 ];
 
 function OpenDocument({ file }: { file: string }) {
   const { search, hash } = useLocation();
-  const url = "/" + file + search + hash;
+  const url = import.meta.env.BASE_URL + file + search + hash;
   useEffect(() => {
     window.location.replace(url);
   }, [url]);
@@ -47,6 +47,7 @@ function PageRoutes() {
       <div id="header">
         <Header
           pathname={pathname}
+          basePath={import.meta.env.BASE_URL.slice(0, -1)}
           renderLink={(
             path: string,
             label: string,
@@ -63,7 +64,12 @@ function PageRoutes() {
                 {label}
               </Link>
             ) : (
-              <a key={path} href={path} className={classes}>
+              <a
+                key={path}
+                href={import.meta.env.BASE_URL + path.slice(1)}
+                className={classes}
+                aria-current={current ? "page" : undefined}
+              >
                 {label}
               </a>
             )
@@ -72,6 +78,7 @@ function PageRoutes() {
       </div>
       <Routes>
         <Route path="/react/scholarships" element={<Scholarships />} />
+        <Route path="/react/saved-items" element={<SavedItemsPage />} />
         <Route path="/react/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/react/level-analysis" element={<LevelAnalysis />} />
         <Route path="/react/notifications" element={<Notifications />} />
@@ -80,7 +87,7 @@ function PageRoutes() {
           path="/react/development-roadmap"
           element={<DevelopmentRoadmap />}
         />
-        {["scholarships", "admin-dashboard", "development-roadmap"].map(
+        {["scholarships", "admin-dashboard", "development-roadmap", "saved-items"].map(
           (name) => (
             <Route
               key={name}
@@ -113,7 +120,7 @@ function PageRoutes() {
           element={
             <main className="mt-40 p-6">
               <h1>الصفحة غير موجودة</h1>
-              <a href="/Home.html">العودة إلى الرئيسية</a>
+              <a href={import.meta.env.BASE_URL + "Home.html"}>العودة إلى الرئيسية</a>
             </main>
           }
         />
@@ -124,7 +131,7 @@ function PageRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <PageRoutes />
     </BrowserRouter>
   );

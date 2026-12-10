@@ -5,15 +5,15 @@ const pages = [
   { path: "/react/subjects", label: "موادي" },
   { path: "/madarik-aniqadh.html", label: "مَدارك إنقاذ" },
   { path: "/my-study-plan.html", label: "خطتي الدراسية" },
-  { path: "/saved-items.html", label: "المحفوظات" },
-  { path: "/level-analysis.html", label: "تحليل المستوى" },
+  { path: "/react/saved-items", label: "المحفوظات" },
+  { path: "/react/level-analysis", label: "تحليل المستوى" },
   { path: "/focus-mode.html", label: "وضع التركيز" },
   { path: "/curriculum-search.html", label: "البحث في المنهاج" },
   { path: "/react/challenges", label: "التحديات" },
   { path: "/madarik-lab.html", label: "مختبر مَدارِك" },
-  { path: "/notifications.html", label: "الإشعارات" },
+  { path: "/react/notifications", label: "الإشعارات" },
   { path: "/react/smart-assistant", label: "المساعد الذكي" },
-  { path: "/sponsorships.html", label: "الرعايات" },
+  { path: "/react/sponsorships", label: "الرعايات" },
   { path: "/react/development-roadmap", label: "خارطة التطوير" },
   { path: "/react/admin-dashboard", label: "لوحة الإدارة" },
   { path: "/personal-profile.html", label: "الملف الشخصي" },
@@ -34,13 +34,16 @@ function renderDocumentLink(path, label, classes, current) {
 }
 
 export default function Header({
-  pathname = window.location.pathname,
-  renderLink = renderDocumentLink,
+  basePath = "",
+  pathname = window.location.pathname.slice(basePath.length),
+  renderLink = (path, label, classes, current) => renderDocumentLink(basePath + path, label, classes, current),
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const currentPage = pages.find((page) => page.path === pathname);
+  const currentPath = pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const activePath = currentPath === "/" || currentPath === "/index.html" ? "/home.html" : currentPath;
+  const currentPage = pages.find((page) => page.path.toLowerCase() === activePath);
   const pageTitle = currentPage ? currentPage.label : "لوحتي الدراسية";
 
   useEffect(() => {
@@ -52,7 +55,7 @@ export default function Header({
   return (
     <header
       ref={header}
-      className="fixed top-0 left-0 right-0 z-10 max-h-[85dvh] md:max-h-40 overflow-y-auto p-3 madarik-header"
+      className="fixed top-0 left-0 right-0 z-10 max-h-[85dvh] md:max-h-40 w-full overflow-y-auto bg-[#142847] px-4 py-3 text-white md:px-6 md:py-2 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
@@ -60,34 +63,33 @@ export default function Header({
         }
       }}
     >
-      <link rel="stylesheet" href="/theme.css" precedence="madarik" />
-      <div className="flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <span>مَدارِك / </span>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0 text-sm sm:text-base">
+          <span className="font-bold">مَدارِك / </span>
           <span className="md:hidden">{pageTitle}</span>
           <span className="hidden md:inline">لوحتي الدراسية</span>
         </div>
 
         <button type="button" ref={menuButton} aria-controls="madarik-navigation"
           aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden min-h-11 rounded border px-3">
+          className="min-h-11 shrink-0 rounded-lg border border-[#D2DCEA] px-3 text-sm md:hidden">
           {menuOpen ? "إغلاق القائمة" : "القائمة"}
         </button>
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-4">
           <div>
             <input
               type="text"
               placeholder="ابحث عن مادة أو درس"
               aria-label="ابحث عن مادة أو درس"
-              className="w-40 border rounded p-2"
+              className="bg-white text-[#1E293B] placeholder:text-[#52647A] w-40 rounded-lg border border-[#D2DCEA] p-2 text-sm lg:w-56"
             />
           </div>
 
           <div>
             <a
-              href="/notifications.html"
+              href={basePath + "/notifications.html"}
               aria-label="الإشعارات"
-              className="block p-2"
+              className="block p-2 hover:bg-[#1D46AD]"
             >
               <i data-lucide="bell" className="w-4 h-4" aria-hidden="true"></i>
             </a>
@@ -95,9 +97,9 @@ export default function Header({
 
           <div>
             <a
-              href="/personal-profile.html"
+              href={basePath + "/personal-profile.html"}
               aria-label="الملف الشخصي"
-              className="block p-2"
+              className="block p-2 hover:bg-[#1D46AD]"
             >
               <i
                 data-lucide="user-round"
@@ -114,11 +116,11 @@ export default function Header({
         onClick={(event) => {
           if (event.target.closest("a")) setMenuOpen(false);
         }}
-        className={`${menuOpen ? "grid" : "hidden"} md:grid grid-cols-2 md:grid-cols-6 lg:grid-cols-9 gap-1 mt-2 text-sm md:text-xs`}
+        className={`${menuOpen ? "grid" : "hidden"} mt-2 grid-cols-2 gap-1 text-sm sm:grid-cols-3 md:grid md:grid-cols-6 md:text-xs lg:grid-cols-9`}
       >
         {pages.map(({ path, label }) => {
-          const current = path === pathname;
-          const classes = "flex min-h-11 items-center justify-center rounded p-1 text-center md:block md:min-h-0";
+          const current = path === currentPage?.path;
+          const classes = "flex min-h-11 items-center justify-center rounded-lg px-2 py-1 text-center hover:bg-[#1D46AD] aria-[current=page]:bg-[#EAF1FF] aria-[current=page]:text-[#2459DB] md:min-h-7";
           return renderLink(path, label, classes, current);
         })}
       </nav>

@@ -2,139 +2,180 @@ import { useState } from "react";
 
 const initialQuestionCount = 248;
 const initialItems = [
-  { name: "الرياضيات", type: "مادة", status: "منشور" },
-  { name: "الفيزياء", type: "مادة", status: "منشور" },
-  { name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
-  { name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
-  { name: "دولة مصر", type: "منهاج", status: "مفعل" },
+  { id: 1, name: "الرياضيات", type: "مادة", status: "منشور" },
+  { id: 2, name: "الفيزياء", type: "مادة", status: "منشور" },
+  { id: 3, name: "نموذج الاشتقاق", type: "سؤال", status: "منشور" },
+  { id: 4, name: "ملخص التفاضل", type: "ملخص", status: "بانتظار المراجعة" },
+  { id: 5, name: "منهاج مصر", type: "منهاج", status: "مفعل" },
+  { id: 6, name: "قوانين نيوتن", type: "ملخص - الفيزياء", topic: "الحركة والقوى", status: "بانتظار المراجعة" },
+  { id: 7, name: "تطبيقات على التكامل", type: "سؤال - الرياضيات", topic: "التكامل المحدد", status: "منشور" },
+  { id: 8, name: "توصيل المقاومات", type: "سؤال - الفيزياء", topic: "الدوائر الكهربائية", status: "بانتظار المراجعة" },
+  { id: 9, name: "مراجعة الدوال", type: "ملخص - الرياضيات", topic: "الاقترانات", status: "منشور" },
+  { id: 10, name: "مراجعة قوانين الحركة", type: "سؤال - الفيزياء", topic: "الحركة في خط مستقيم", status: "بانتظار المراجعة" },
+  { id: 11, name: "منهاج فلسطين", type: "منهاج", status: "مفعل" },
 ];
+
+const pendingStatus = "بانتظار المراجعة";
+const fieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 text-[#1E293B] placeholder:text-[#52647A]";
+const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 font-medium text-white hover:bg-[#1D46AD]";
 
 export default function AdminDashboard() {
   const [subject, setSubject] = useState("الرياضيات");
   const [question, setQuestion] = useState("");
   const [topic, setTopic] = useState("");
-
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [feedback, setFeedback] = useState("");
   const [items, setItems] = useState(initialItems);
-  const addedQuestions = items.length - initialItems.length;
-  const questionCount = initialQuestionCount + addedQuestions;
+
+  const questionCount = initialQuestionCount + items.length - initialItems.length;
+  const pendingCount = items.filter((item) => item.status === pendingStatus).length;
+  const visibleItems = items.filter((item) => {
+    const matchesStatus = statusFilter === "" || item.status === statusFilter;
+    const itemText = [item.name, item.type, item.topic].join(" ").toLowerCase();
+    return matchesStatus && itemText.includes(search.trim().toLowerCase());
+  });
 
   function addQuestion(e) {
     e.preventDefault();
 
     if (question.trim() === "" || topic.trim() === "") {
+      setFeedback("اكتب عنوان السؤال والموضوع قبل الإضافة.");
       return;
     }
 
     const newQuestion = {
-      name: question,
+      id: items.length + 1,
+      name: question.trim(),
       type: "سؤال - " + subject,
-      status: "بانتظار المراجعة",
-      topic,
+      status: pendingStatus,
+      topic: topic.trim(),
     };
 
     setItems([...items, newQuestion]);
-
+    setSearch("");
+    setStatusFilter(pendingStatus);
     setQuestion("");
     setTopic("");
+    setFeedback("تمت إضافة السؤال لقائمة المراجعة.");
+  }
+
+  function publishItem(itemToPublish) {
+    setItems(items.map((item) =>
+      item.id === itemToPublish.id ? { ...item, status: "منشور" } : item
+    ));
+    setFeedback("تم النشر: " + itemToPublish.name);
   }
 
   return (
-    <main className="madarik-page mt-40 p-6">
-      <h1 className="text-2xl font-bold">لوحة إدارة مدارك</h1>
-
-      <p className="madarik-muted mb-6">راجع المحتوى المنشور وأضف أسئلة للمراجعة.</p>
-
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div className="madarik-panel border p-4">المواد: 3</div>
-
-        <div className="madarik-panel border p-4">
-          الأسئلة: <span id="question-count">{questionCount}</span>
-        </div>
-
-        <div className="madarik-panel border p-4">ملخصات للمراجعة: 6</div>
-
-        <div className="madarik-panel border p-4">الدول: 2</div>
+    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[
+          { label: "إجمالي الأسئلة التجريبي", count: questionCount, id: "question-count" },
+          { label: "بانتظار المراجعة", count: pendingCount, id: "pending-count" },
+          { label: "منشور في القائمة", count: items.filter((item) => item.status === "منشور").length, id: "published-count" },
+          { label: "عناصر المحتوى المعروضة", count: items.length, id: "content-count" },
+        ].map(({ label, count, id }) => (
+          <div key={id} className="rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+            <p className="text-sm text-[#52647A]">{label}</p>
+            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{count}</p>
+          </div>
+        ))}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
+      <p role="status" className="mb-3 text-sm font-medium text-[#142847]">{feedback}</p>
 
-        <div className="madarik-panel border p-4">
-          <h2 className="font-bold mb-4">إدارة المحتوى</h2>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+        <section className="min-w-0 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm lg:col-span-2">
+          <h2 className="mb-1 text-lg font-bold text-[#142847]">إدارة المحتوى</h2>
+          <p className="mb-3 text-sm text-[#52647A]">عيّنة تجريبية من المواد والأسئلة والملخصات والمناهج.</p>
+          <div className="mb-3 grid gap-3 sm:grid-cols-2">
+            <label className="text-sm">
+              البحث في المحتوى
+              <input className={fieldClasses} type="search" placeholder="اسم العنصر أو الموضوع" value={search} onChange={(e) => setSearch(e.target.value)} />
+            </label>
+            <label className="text-sm">
+              الحالة
+              <select className={fieldClasses} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+                <option value="">كل الحالات</option>
+                <option>{pendingStatus}</option>
+                <option>منشور</option>
+                <option>مفعل</option>
+              </select>
+            </label>
+          </div>
+          <p className="mb-2 text-sm text-[#52647A]">النتائج: {visibleItems.length} من {items.length}</p>
 
-          <table className="w-full text-right">
-            <thead>
-              <tr>
-                <th className="border p-2">العنصر</th>
-                <th className="border p-2">النوع</th>
-                <th className="border p-2">الحالة</th>
-              </tr>
-            </thead>
-
-            <tbody id="items">
-              {items.map((item, index) => (
-                <tr key={index}>
-                  <td className="border p-2">
-                    {item.name}
-                    <div>{item.topic}</div>
-                  </td>
-
-                  <td className="border p-2">{item.type}</td>
-
-                  <td className="border p-2">
-                    <span className={item.status === "بانتظار المراجعة" ? "madarik-warning" : "madarik-success"}>
-                      {item.status}
-                    </span>
-                  </td>
+          <div className="overflow-x-auto rounded-lg border border-[#D2DCEA]">
+            <table className="w-full min-w-[460px] text-right text-sm">
+              <thead className="bg-[#EAF1FF] text-[#142847]">
+                <tr>
+                  <th scope="col" className="p-3">العنصر</th>
+                  <th scope="col" className="p-3">النوع</th>
+                  <th scope="col" className="p-3">الحالة</th>
+                  <th scope="col" className="p-3">الإجراء</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody id="items">
+                {visibleItems.map((item) => (
+                  <tr key={item.id} className="border-t border-[#D2DCEA]">
+                    <td className="p-3 font-medium">
+                      {item.name}
+                      {item.topic && <p className="text-xs text-[#52647A]">{item.topic}</p>}
+                    </td>
+                    <td className="p-3">{item.type}</td>
+                    <td className="p-3">
+                      <span className={item.status === pendingStatus ? "text-[#92400E]" : "text-[#166534]"}>
+                        {item.status}
+                      </span>
+                    </td>
+                    <td className="p-3">
+                      {item.status === pendingStatus ? (
+                        <button type="button" className={buttonClasses} onClick={() => publishItem(item)}>
+                          نشر
+                        </button>
+                      ) : "—"}
+                    </td>
+                  </tr>
+                ))}
+                {visibleItems.length === 0 && (
+                  <tr className="border-t border-[#D2DCEA]">
+                    <td colSpan="4" className="p-5 text-center text-[#52647A]">ما في عناصر مطابقة للبحث أو الفلتر.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div className="grid gap-4">
+          <form onSubmit={addQuestion} className="grid gap-3 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+            <h2 className="text-lg font-bold text-[#142847]">إضافة سؤال جديد</h2>
+            <label htmlFor="subject" className="text-sm">المادة</label>
+            <select id="subject" className={fieldClasses} value={subject} onChange={(e) => setSubject(e.target.value)}>
+              <option>الرياضيات</option>
+              <option>الفيزياء</option>
+            </select>
+
+            <label htmlFor="question" className="text-sm">عنوان السؤال</label>
+            <input id="question" className={fieldClasses} value={question} onChange={(e) => setQuestion(e.target.value)} required />
+
+            <label htmlFor="topic" className="text-sm">الموضوع / الوحدة</label>
+            <input id="topic" className={fieldClasses} value={topic} onChange={(e) => setTopic(e.target.value)} required />
+
+            <button type="submit" className={buttonClasses}>أضف السؤال للمراجعة</button>
+          </form>
+          <section className="rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+            <h2 className="font-bold text-[#142847]">خطوات مراجعة المحتوى</h2>
+            <ol className="mt-2 list-decimal space-y-2 ps-5 text-sm text-[#52647A]">
+              <li>اختَر «بانتظار المراجعة» من فلتر الحالة.</li>
+              <li>راجع عنوان العنصر والموضوع الظاهر تحته.</li>
+              <li>اضغط «نشر» حتى تتغيّر حالة العنصر وتتحدّث العدادات.</li>
+            </ol>
+          </section>
         </div>
-
-        <form onSubmit={addQuestion} className="madarik-panel border p-4">
-          <h2 className="font-bold mb-4">إضافة سؤال جديد</h2>
-
-          <label htmlFor="subject">المادة</label>
-
-          <select
-            id="subject"
-            className="border p-2 w-full mb-4"
-            value={subject}
-            onChange={(e) => setSubject(e.target.value)}
-          >
-            <option>الرياضيات</option>
-            <option>الفيزياء</option>
-          </select>
-
-          <label htmlFor="question">عنوان السؤال</label>
-
-          <input
-            id="question"
-            className="border p-2 w-full mb-4"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            required
-          />
-
-          <label htmlFor="topic">الموضوع / الوحدة</label>
-
-          <input
-            id="topic"
-            className="border p-2 w-full mb-4"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            required
-          />
-
-          <button type="submit" className="madarik-action p-2 w-full">
-            أضف السؤال للمراجعة
-          </button>
-        </form>
       </div>
-
-      <p className="text-sm madarik-muted mt-4">
-        البيانات تجريبية ولا تحفظ بعد تحديث الصفحة.
-      </p>
+      <p className="mt-4 text-sm text-[#52647A]">بيانات تجريبية تعود لقيمها الأولى عند تحديث الصفحة.</p>
     </main>
   );
 }
