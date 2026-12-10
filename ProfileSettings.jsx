@@ -3,6 +3,29 @@ import { useState } from "react";
 const secondary = "inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-profile-border bg-profile-panel px-4 py-2 text-sm font-bold text-profile-accent hover:bg-profile-soft disabled:cursor-default disabled:opacity-50";
 const allowedImages = ["image/png", "image/jpeg", "image/webp"];
 
+export function isSavedProfilePhoto(photo) {
+    if (typeof photo !== "string") {
+        return false;
+    }
+
+    // رابط الصورة يبدأ بنوعها ثم تأتي بياناتها بعد الفاصلة.
+    const parts = photo.split(",", 2);
+    if (parts.length !== 2) {
+        return false;
+    }
+
+    const header = parts[0].toLowerCase();
+    if (header === "data:image/jpg;base64") {
+        return true;
+    }
+    for (const type of allowedImages) {
+        if (header === "data:" + type + ";base64") {
+            return true;
+        }
+    }
+    return false;
+}
+
 function Preference({ label, description, checked, onChange }) {
     return (
         <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-profile-border py-3">

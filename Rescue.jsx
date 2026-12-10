@@ -263,8 +263,7 @@ function RescueFollowUp() {
     );
 }
 
-function RescuePage() {
-    const [startingData] = useState(readStartingData);
+function RescuePage({ startingData }) {
     const [subject, setSubject] = useState(startingData.subject);
 
     return (
@@ -293,4 +292,5 @@ function RescuePage() {
     );
 }
 
-createRoot(document.getElementById("rescue-root")).render(<RescuePage />);
+const startingData = readStartingData();
+createRoot(document.getElementById("rescue-root")).render(<RescuePage startingData={startingData} />);

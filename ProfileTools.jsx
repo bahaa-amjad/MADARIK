@@ -90,14 +90,16 @@ function WeeklyGoal({ goal, note, onChange, failed }) {
 }
 
 export default function ProfileTools({ activity, subjectCount, subjectsUrl, levelUrl, readWork, saveWork }) {
-    const [work, setWork] = useState(() => {
+    function loadWork() {
         const saved = readWork();
         let checks = [];
         if (Array.isArray(saved.checks)) {
             checks = saved.checks;
         }
         return { checks, goal: saved.goal || "", note: saved.note || "" };
-    });
+    }
+
+    const [work, setWork] = useState(loadWork);
     const [failed, setFailed] = useState(false);
 
     function updateWork(name, value) {

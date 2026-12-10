@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { getStudentInitials } from "./student-name.js";
 import ProfileTools from "./ProfileTools.jsx";
-import ProfileSettings from "./ProfileSettings.jsx";
+import ProfileSettings, { isSavedProfilePhoto } from "./ProfileSettings.jsx";
 import ProfileProgress, { ProfileDemoStats } from "./ProfileProgress.jsx";
 
 const profileKey = "m-profile";
@@ -162,16 +163,11 @@ function UnavailableAction({ children, buttonClass }) {
 }
 
 function ProfileAvatar({ profile }) {
-    const photo = profile.photo;
-    if (typeof photo === "string" && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(photo)) {
-        return <img src={photo} alt="الصورة الشخصية" className="size-20 shrink-0 rounded-[22px] border-2 border-white/50 object-cover sm:size-24" />;
+    if (isSavedProfilePhoto(profile.photo)) {
+        return <img src={profile.photo} alt="الصورة الشخصية" className="size-20 shrink-0 rounded-[22px] border-2 border-white/50 object-cover sm:size-24" />;
     }
 
-    const words = (profile.name || "طالب").trim().split(/\s+/);
-    let initials = words[0][0] || "ط";
-    if (words.length > 1) {
-        initials += words[1][0];
-    }
+    const initials = getStudentInitials(profile.name);
     return <span aria-hidden="true" className="grid size-20 shrink-0 place-items-center rounded-[22px] border-2 border-white/40 bg-white/20 text-3xl font-extrabold sm:size-24">{initials}</span>;
 }
 
@@ -252,21 +248,20 @@ function ProfileForm({ profile, country, track, onSave }) {
 
     function saveProfile(event) {
         event.preventDefault();
-        const fields = event.currentTarget.elements;
-        const name = fields.name.value.trim();
+        const name = document.getElementById("profileName").value.trim();
         if (!name) {
             setMessage("يرجى إدخال اسم الطالب.");
             return;
         }
         const details = readRecord(profileKey);
         details.name = name;
-        details.email = fields.email.value.trim();
-        details.phone = fields.phone.value.trim();
-        details.city = fields.city.value.trim();
-        details.school = fields.school.value.trim();
-        details.grade = fields.grade.value;
-        details.goal = Number(fields.goal.value);
-        details.about = fields.about.value.trim();
+        details.email = document.getElementById("profileEmail").value.trim();
+        details.phone = document.getElementById("profilePhone").value.trim();
+        details.city = document.getElementById("profileCity").value.trim();
+        details.school = document.getElementById("profileSchool").value.trim();
+        details.grade = document.getElementById("profileGrade").value;
+        details.goal = Number(document.getElementById("profileGoal").value);
+        details.about = document.getElementById("profileAbout").value.trim();
 
         if (saveRecord(profileKey, details)) {
             onSave(details);
@@ -313,14 +308,9 @@ function ProfileForm({ profile, country, track, onSave }) {
     );
 }
 
-function ProfilePage() {
+function ProfilePage({ activity, wallet, country, track, subjects }) {
     const [profile, setProfile] = useState(loadProfile);
-    const [activity] = useState(loadActivity);
-    const [wallet] = useState(loadWallet);
     const [darkMode, setDarkMode] = useState(initialDarkMode);
-    const country = readText("m-country", "فلسطين");
-    const track = readText("m-track", "علمي");
-    const subjects = readSubjectProgress(country, track);
 
     function saveProfileSetting(name, value) {
         const details = loadProfile();
@@ -391,4 +381,10 @@ function ProfilePage() {
 
 const initialDarkMode = readText("m-theme", "light") === "dark";
 document.documentElement.classList.toggle("profile-dark", initialDarkMode);
-createRoot(document.getElementById("profile-root")).render(<ProfilePage />);
+const activity = loadActivity();
+const wallet = loadWallet();
+const country = readText("m-country", "فلسطين");
+const track = readText("m-track", "علمي");
+const subjects = readSubjectProgress(country, track);
+const root = document.getElementById("profile-root");
+createRoot(root).render(<ProfilePage activity={activity} wallet={wallet} country={country} track={track} subjects={subjects} />);

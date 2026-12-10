@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { getStudentInitials } from "./student-name.js";
 
 const kindLabels = {
     subject: "مادة",
@@ -181,15 +182,17 @@ function ReviewChecklist({ checks, onToggle }) {
     return <div className="grid gap-2.5">{options}</div>;
 }
 
+function readReviewNotes() {
+    const saved = readObject("m-depth-work").saved || {};
+    let checks = [];
+    if (Array.isArray(saved.checks)) {
+        checks = saved.checks;
+    }
+    return { checks, goal: saved.goal || "", note: saved.note || "" };
+}
+
 function ReviewTools({ bookmarks }) {
-    const [notes, setNotes] = useState(() => {
-        const saved = readObject("m-depth-work").saved || {};
-        let checks = [];
-        if (Array.isArray(saved.checks)) {
-            checks = saved.checks;
-        }
-        return { checks, goal: saved.goal || "", note: saved.note || "" };
-    });
+    const [notes, setNotes] = useState(readReviewNotes);
     let completed = 0;
     for (let index = 0; index < steps.length; index++) {
         if (notes.checks[index]) {
@@ -509,12 +512,7 @@ function setupTopBar() {
     if (typeof profile.name === "string" && profile.name.trim()) {
         const name = profile.name.trim();
         document.getElementById("saved-student").textContent = name;
-        const words = name.split(/\s+/);
-        let initials = words[0][0];
-        if (words.length > 1) {
-            initials += words[1][0];
-        }
-        document.getElementById("saved-avatar").textContent = initials;
+        document.getElementById("saved-avatar").textContent = getStudentInitials(name);
     }
     const country = readText("m-country", "فلسطين");
     const track = readText("m-track", "علمي");
