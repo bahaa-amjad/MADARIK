@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { usePageMock } from "../hooks/usePageMock.js";
 import { showNoResults } from "../../show-no-results.js";
 
-const subjects = ["رياضيات", "فيزياء", "كيمياء", "اللغة العربية", "التاريخ", "الجغرافيا"];
-const issues = ["تراكم الدروس", "بفهم الشرح لكن ما بعرف أحل", "مش فاهم أساسيات المادة"];
-const minuteOptions = [15, 30, 45, 60, 90];
+const rescueMockDefaults = {
+    subjects: ["رياضيات", "فيزياء", "كيمياء", "اللغة العربية", "التاريخ", "الجغرافيا"],
+    issues: ["تراكم الدروس", "بفهم الشرح لكن ما بعرف أحل", "مش فاهم أساسيات المادة"],
+    minuteOptions: [15, 30, 45, 60, 90],
+    defaultMinutes: 30,
+};
 const stages = ["بيانات البداية", "التشخيص", "النتيجة", "العلاج", "التحقق"];
 const nextSteps = [
     "اختبار مهارات أساسية",
@@ -16,8 +20,8 @@ const card = "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6";
 const blueButton = "bg-[#2459db] text-white hover:bg-[#1d46ad]";
 const lightButton = "bg-[#eaf1ff] text-[#1d46ad] hover:bg-blue-100";
 
-function readStartingData() {
-    const defaults = { subject: subjects[0], issue: issues[0], minutes: 30, history: [] };
+function readStartingData({ subjects, issues, minuteOptions, defaultMinutes }) {
+    const defaults = { subject: subjects[0], issue: issues[0], minutes: defaultMinutes, history: [] };
 
     // نقرأ الاختيارات والتشخيصات المحفوظة على الجهاز.
     try {
@@ -120,7 +124,8 @@ function ChoiceGroup({ label, options, value, onChange, suffix = "" }) {
     );
 }
 
-function RescueSetup({ initialChoices }) {
+function RescueSetup({ initialChoices, options }) {
+    const { subjects, issues, minuteOptions } = options;
     const [subject, setSubject] = useState(initialChoices.subject);
     const [issue, setIssue] = useState(initialChoices.issue);
     const [minutes, setMinutes] = useState(initialChoices.minutes);
@@ -255,8 +260,8 @@ function RescueFollowUp() {
     );
 }
 
-export default function RescuePage() {
-    const [startingData] = useState(readStartingData);
+function RescueContent({ options }) {
+    const [startingData] = useState(() => readStartingData(options));
 
     return (
         <main className="mx-auto max-w-7xl px-4 pb-8 pt-24 text-[#142847] sm:px-6 md:pt-44">
@@ -264,7 +269,7 @@ export default function RescuePage() {
             <RescueHero />
             <RescueStages />
             <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
-                <RescueSetup initialChoices={startingData} />
+                <RescueSetup initialChoices={startingData} options={options} />
                 <RescueGuide />
             </div>
             <div className="mt-4 grid gap-4">
@@ -276,4 +281,13 @@ export default function RescuePage() {
             </p>
         </main>
     );
+}
+
+export default function RescuePage() {
+    const options = usePageMock("madarik-aniqadh", rescueMockDefaults);
+    if (!options) {
+        return <p role="status" className="px-4 pt-24 md:pt-44">جاري تحميل مَدارك إنقاذ…</p>;
+    }
+
+    return <RescueContent options={options} />;
 }

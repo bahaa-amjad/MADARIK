@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usePageMock } from "../hooks/usePageMock.js";
 import { showNoResults } from "../../show-no-results.js";
 
 const kindLabels = {
@@ -15,7 +16,7 @@ const searchUrl = baseUrl + "curriculum-search.html";
 const featureKey = "m-features-v1";
 
 // أسماء المواد كما تظهر في صفحة موادي.
-const subjectNames = [
+const savedDefaults = { subjects: [
     "رياضيات",
     "فيزياء",
     "كيمياء",
@@ -24,7 +25,7 @@ const subjectNames = [
     "اللغة الإنجليزية",
     "التربية الإسلامية",
     "تكنولوجيا المعلومات",
-];
+] };
 
 const cardClass = "rounded-[20px] border border-[color:var(--saved-line)] bg-[var(--saved-panel)]";
 const buttonClass = "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--saved-accent-soft)] px-4 py-2 text-sm font-bold text-[color:var(--saved-accent)] hover:underline";
@@ -295,7 +296,7 @@ function SavedItem({ item, onRemove }) {
     );
 }
 
-function SavedLibrary({ bookmarks, onRemove }) {
+function SavedLibrary({ bookmarks, onRemove, subjectNames }) {
     const [selectedSubject, setSelectedSubject] = useState("");
 
     function selectSubject(subject) {
@@ -425,7 +426,7 @@ function isSameBookmark(saved, item) {
     return JSON.stringify(saved) === JSON.stringify(item);
 }
 
-function SavedItems({ initialBookmarks, attempts }) {
+function SavedItems({ initialBookmarks, attempts, subjectNames }) {
     const [bookmarks, setBookmarks] = useState(initialBookmarks);
     const [removeMessage, setRemoveMessage] = useState("");
 
@@ -466,7 +467,7 @@ function SavedItems({ initialBookmarks, attempts }) {
                 <p role="status" className="mb-4 rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-panel)] p-3 text-sm">{removeMessage}</p>
             )}
             <div className="grid items-start gap-[18px] min-[950px]:grid-cols-[2fr_1fr]">
-                <SavedLibrary bookmarks={bookmarks} onRemove={removeBookmark} />
+                <SavedLibrary bookmarks={bookmarks} onRemove={removeBookmark} subjectNames={subjectNames} />
                 <SavedHelp />
             </div>
         </>
@@ -496,7 +497,9 @@ const darkColors = {
 };
 
 export default function SavedItemsPage() {
+    const mockData = usePageMock("saved-items", savedDefaults);
     const [data] = useState(() => readObject(featureKey));
+    const subjectNames = mockData ? mockData.subjects : savedDefaults.subjects;
     const dark = readText("m-theme", "light") === "dark";
     const bookmarks = getBookmarks(data);
     const attempts = Array.isArray(data.attempts) ? data.attempts : [];
@@ -504,7 +507,7 @@ export default function SavedItemsPage() {
     return (
         <main className="min-h-screen bg-[var(--saved-page)] pb-8 pt-24 text-[color:var(--saved-ink)] md:pt-44" style={{ ...(dark ? darkColors : lightColors), colorScheme: dark ? "dark" : "light" }}>
             <div className="mx-auto max-w-[1600px] px-4 sm:px-8">
-                <SavedItems initialBookmarks={bookmarks} attempts={attempts} />
+                <SavedItems initialBookmarks={bookmarks} attempts={attempts} subjectNames={subjectNames} />
             </div>
         </main>
     );
