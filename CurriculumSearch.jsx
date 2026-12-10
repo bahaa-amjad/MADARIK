@@ -470,6 +470,7 @@ export default function App() {
           <div className="feature-tabs">
             <button
               className={`feature-chip ${filter === "all" ? "active" : ""}`}
+              aria-pressed={filter === "all"}
               onClick={() => setFilter("all")}
             >
               جميع المواد
@@ -479,6 +480,7 @@ export default function App() {
               <button
                 key={subject}
                 className={`feature-chip ${filter === subject ? "active" : ""}`}
+                aria-pressed={filter === subject}
                 onClick={() => setFilter(subject)}
               >
                 {subject}
