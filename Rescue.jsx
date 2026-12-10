@@ -19,22 +19,32 @@ const lightButton = "bg-[#eaf1ff] text-[#1d46ad] hover:bg-blue-100";
 function readStartingData() {
     const defaults = { subject: subjects[0], issue: issues[0], minutes: 30, history: [] };
 
-    // نقرأ اختيارات المستخدم وتشخيصاته السابقة من التخزين المحلي.
+    // نقرأ الاختيارات والتشخيصات المحفوظة على الجهاز.
     try {
-        const saved = JSON.parse(localStorage.getItem("m-rescue-v1") || "{}");
-        const session = saved?.session;
-        const subject = session?.subject || localStorage.getItem("m-selected-subject");
-        const history = Array.isArray(saved?.history) ? saved.history : [];
+        const saved = JSON.parse(localStorage.getItem("m-rescue-v1") || "{}") || {};
+        const session = saved.session || {};
+        const subject = session.subject || localStorage.getItem("m-selected-subject");
 
-        return {
-            subject: subjects.includes(subject) ? subject : defaults.subject,
-            issue: issues.includes(session?.issue) ? session.issue : defaults.issue,
-            minutes: minuteOptions.includes(session?.minutes) ? session.minutes : defaults.minutes,
-            history: history.filter((entry) => entry && typeof entry.subject === "string" && entry.subject.trim()).slice(0, 4),
-        };
+        if (subjects.includes(subject)) {
+            defaults.subject = subject;
+        }
+        if (issues.includes(session.issue)) {
+            defaults.issue = session.issue;
+        }
+        if (minuteOptions.includes(session.minutes)) {
+            defaults.minutes = session.minutes;
+        }
+        if (Array.isArray(saved.history)) {
+            for (const entry of saved.history) {
+                if (defaults.history.length < 4 && entry && typeof entry.subject === "string" && entry.subject.trim()) {
+                    defaults.history.push(entry);
+                }
+            }
+        }
     } catch {
-        return defaults;
+        // عند تعذر القراءة نعرض الاختيارات الافتراضية.
     }
+    return defaults;
 }
 
 function MissingStepButton({ children, className }) {
@@ -74,34 +84,46 @@ function RescueHero() {
 }
 
 function RescueStages() {
-    return (
-        <ol aria-label="مراحل مَدارك إنقاذ" className="my-4 grid grid-cols-5 gap-1.5 sm:gap-2">
-            {stages.map((stage, index) => (
-                <li key={stage} aria-current={index === 0 ? "step" : undefined} className="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-1 py-2 text-center text-xs text-slate-600 aria-[current=step]:border-blue-300 aria-[current=step]:bg-blue-50 aria-[current=step]:font-bold aria-[current=step]:text-blue-800 sm:flex-row sm:gap-2 sm:text-sm">
-                    <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-blue-100 text-xs font-bold text-blue-900">{index + 1}</span>
-                    {stage}
-                </li>
-            ))}
-        </ol>
-    );
+    const stageItems = [];
+    for (let index = 0; index < stages.length; index++) {
+        const stage = stages[index];
+        let currentStep;
+        if (index === 0) {
+            currentStep = "step";
+        }
+
+        stageItems.push(
+            <li key={stage} aria-current={currentStep} className="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-1 py-2 text-center text-xs text-slate-600 aria-[current=step]:border-blue-300 aria-[current=step]:bg-blue-50 aria-[current=step]:font-bold aria-[current=step]:text-blue-800 sm:flex-row sm:gap-2 sm:text-sm">
+                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-blue-100 text-xs font-bold text-blue-900">{index + 1}</span>
+                {stage}
+            </li>
+        );
+    }
+
+    return <ol aria-label="مراحل مَدارك إنقاذ" className="my-4 grid grid-cols-5 gap-1.5 sm:gap-2">{stageItems}</ol>;
 }
 
 function ChoiceGroup({ label, options, value, onChange, suffix = "" }) {
+    const buttons = [];
+    for (const option of options) {
+        buttons.push(
+            <button
+                key={option}
+                type="button"
+                aria-pressed={value === option}
+                onClick={() => onChange(option)}
+                className="min-h-11 cursor-pointer rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium hover:bg-blue-50 aria-pressed:border-blue-400 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
+            >
+                {option}{suffix}
+            </button>
+        );
+    }
+
     return (
         <fieldset>
             <legend className="mb-2 text-sm font-bold">{label}</legend>
             <div className="flex flex-wrap gap-2">
-                {options.map((option) => (
-                    <button
-                        key={option}
-                        type="button"
-                        aria-pressed={value === option}
-                        onClick={() => onChange(option)}
-                        className="min-h-11 cursor-pointer rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium hover:bg-blue-50 aria-pressed:border-blue-400 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
-                    >
-                        {option}{suffix}
-                    </button>
-                ))}
+                {buttons}
             </div>
         </fieldset>
     );
@@ -110,6 +132,10 @@ function ChoiceGroup({ label, options, value, onChange, suffix = "" }) {
 function RescueSetup({ subject, onSubjectChange, initialChoices }) {
     const [issue, setIssue] = useState(initialChoices.issue);
     const [minutes, setMinutes] = useState(initialChoices.minutes);
+    const subjectOptions = [];
+    for (const name of subjects) {
+        subjectOptions.push(<option key={name} value={name}>{name}</option>);
+    }
 
     return (
         <section aria-labelledby="rescue-setup-title" className={card}>
@@ -122,7 +148,7 @@ function RescueSetup({ subject, onSubjectChange, initialChoices }) {
                 <div>
                     <label htmlFor="rescue-subject" className="mb-2 block text-sm font-bold">المادة التي تريد إنقاذها</label>
                     <select id="rescue-subject" value={subject} onChange={(event) => onSubjectChange(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-                        {subjects.map((name) => <option key={name} value={name}>{name}</option>)}
+                        {subjectOptions}
                     </select>
                 </div>
 
@@ -139,17 +165,23 @@ function RescueSetup({ subject, onSubjectChange, initialChoices }) {
 }
 
 function RescueGuide() {
+    const stepItems = [];
+    for (let index = 0; index < nextSteps.length; index++) {
+        const step = nextSteps[index];
+        stepItems.push(
+            <li key={step} className="flex items-center gap-3 text-sm font-medium">
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-xl bg-blue-50 text-xs font-bold text-blue-800">0{index + 1}</span>
+                {step}
+            </li>
+        );
+    }
+
     return (
         <aside aria-label="شرح مسار الإنقاذ" className="grid gap-4">
             <section className={card}>
                 <h2 className="font-extrabold">ماذا سيحدث بعد التشخيص؟</h2>
                 <ol className="mt-4 space-y-3">
-                    {nextSteps.map((step, index) => (
-                        <li key={step} className="flex items-center gap-3 text-sm font-medium">
-                            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-xl bg-blue-50 text-xs font-bold text-blue-800">0{index + 1}</span>
-                            {step}
-                        </li>
-                    ))}
+                    {stepItems}
                 </ol>
             </section>
             <section className="rounded-2xl border border-teal-200 bg-teal-50 p-5">
@@ -165,9 +197,18 @@ function HistoryEntry({ entry }) {
     const date = new Date(entry.date);
     const hasDate = entry.date && !Number.isNaN(date.getTime());
     const hasScore = Number.isFinite(entry.score) && Number.isFinite(entry.total);
-    const weakSkills = Array.isArray(entry.weak)
-        ? entry.weak.filter((skill) => typeof skill === "string" && skill.trim())
-        : [];
+    const weakSkills = [];
+    if (Array.isArray(entry.weak)) {
+        for (const skill of entry.weak) {
+            if (typeof skill === "string" && skill.trim()) {
+                weakSkills.push(skill);
+            }
+        }
+    }
+    let advice = "توصية بتثبيت المهارات";
+    if (weakSkills.length > 0) {
+        advice = "تحتاج مراجعة: " + weakSkills.join("، ");
+    }
 
     return (
         <li className="flex items-start gap-3 py-3">
@@ -180,7 +221,7 @@ function HistoryEntry({ entry }) {
                     <time className="mt-1 block text-sm text-slate-600" dateTime={date.toISOString()}>{date.toLocaleDateString("ar-PS")}</time>
                 )}
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                    {weakSkills.length ? "تحتاج مراجعة: " + weakSkills.join("، ") : "توصية بتثبيت المهارات"}
+                    {advice}
                 </p>
             </div>
         </li>
@@ -192,6 +233,11 @@ function RescueHistory({ history }) {
         return null;
     }
 
+    const entries = [];
+    for (let index = 0; index < history.length; index++) {
+        entries.push(<HistoryEntry key={index} entry={history[index]} />);
+    }
+
     return (
         <section aria-labelledby="rescue-history-title" className={card}>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -199,9 +245,7 @@ function RescueHistory({ history }) {
                 <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">محفوظة على هذا الجهاز</span>
             </div>
             <ul className="mt-2 divide-y divide-slate-200">
-                {history.map((entry, index) => (
-                    <HistoryEntry key={index} entry={entry} />
-                ))}
+                {entries}
             </ul>
         </section>
     );
@@ -219,8 +263,7 @@ function RescueFollowUp() {
     );
 }
 
-function RescuePage() {
-    const [startingData] = useState(readStartingData);
+function RescuePage({ startingData }) {
     const [subject, setSubject] = useState(startingData.subject);
 
     return (
@@ -249,4 +292,5 @@ function RescuePage() {
     );
 }
 
-createRoot(document.getElementById("rescue-root")).render(<RescuePage />);
+const startingData = readStartingData();
+createRoot(document.getElementById("rescue-root")).render(<RescuePage startingData={startingData} />);

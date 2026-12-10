@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getStudentInitials } from "../../student-name.js";
 
 const kindLabels = {
     subject: "مادة",
@@ -45,7 +46,11 @@ function readText(key, fallback) {
 
 function readObject(key) {
     try {
-        return JSON.parse(readText(key, "{}")) || {};
+        const data = JSON.parse(readText(key, "{}"));
+        if (data && typeof data === "object" && !Array.isArray(data)) {
+            return data;
+        }
+        return {};
     } catch {
         return {};
     }
@@ -60,20 +65,44 @@ function saveText(key, value) {
     }
 }
 
+function saveObject(key, data) {
+    return saveText(key, JSON.stringify(data));
+}
+
 function getBookmarks(data) {
-    if (!Array.isArray(data.bookmarks)) {
-        return [];
+    const bookmarks = [];
+    if (Array.isArray(data.bookmarks)) {
+        for (const item of data.bookmarks) {
+            if (item && typeof item.title === "string") {
+                bookmarks.push(item);
+            }
+        }
+    }
+    return bookmarks;
+}
+
+function bookmarkExportText(bookmarks) {
+    let text = "محفوظاتي في مَدارك\n\n";
+    if (bookmarks.length === 0) {
+        return text + "لا توجد محفوظات بعد";
     }
 
-    return data.bookmarks.filter((item) => item && typeof item.title === "string");
+    for (let index = 0; index < bookmarks.length; index++) {
+        const item = bookmarks[index];
+        if (index > 0) {
+            text += "\n";
+        }
+        text += (index + 1) + ". " + item.title;
+        if (item.subject) {
+            text += " — " + item.subject;
+        }
+    }
+    return text;
 }
 
 function downloadBookmarks(bookmarks) {
-    const lines = bookmarks.map((item, index) => {
-        const subject = item.subject ? " — " + item.subject : "";
-        return (index + 1) + ". " + item.title + subject;
-    });
-    const text = "محفوظاتي في مَدارك\n\n" + (lines.join("\n") || "لا توجد محفوظات بعد");
+    const text = bookmarkExportText(bookmarks);
+    // المتصفح ينشئ الملف في الذاكرة ثم يتيح تنزيله برابط مؤقت.
     const file = new Blob([text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
@@ -85,11 +114,34 @@ function downloadBookmarks(bookmarks) {
 
 function ReviewOverview({ bookmarks, attempts }) {
     const currentSubject = readText("m-selected-subject", "رياضيات");
+    let currentSubjectCount = 0;
+    let reviewCount = 0;
+
+    for (const item of bookmarks) {
+        if (item.subject === currentSubject) {
+            currentSubjectCount++;
+        }
+    }
+    for (const attempt of attempts) {
+        if (attempt && attempt.correct === false) {
+            reviewCount++;
+        }
+    }
+
     const counts = [
         [bookmarks.length, "عنصر محفوظ"],
-        [bookmarks.filter((item) => item.subject === currentSubject).length, "من المادة الحالية"],
-        [attempts.filter((attempt) => attempt?.correct === false).length, "إجابات للمراجعة"],
+        [currentSubjectCount, "من المادة الحالية"],
+        [reviewCount, "إجابات للمراجعة"],
     ];
+    const countCards = [];
+    for (const [count, label] of counts) {
+        countCards.push(
+            <div key={label} className={cardClass + " flex min-h-26 flex-col items-center justify-center gap-2 px-2 py-4 text-center min-[950px]:min-h-[146px]"}>
+                <strong className="text-2xl tabular-nums sm:text-3xl">{count}</strong>
+                <span className="text-xs leading-relaxed text-[color:var(--saved-muted)] sm:text-sm">{label}</span>
+            </div>
+        );
+    }
 
     return (
         <section aria-label="مكتبة المراجعة الشخصية" className="mb-[18px] grid gap-[18px] min-[950px]:grid-cols-[1.2fr_1fr]">
@@ -103,37 +155,66 @@ function ReviewOverview({ bookmarks, attempts }) {
             </div>
 
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                {counts.map(([count, label]) => (
-                    <div key={label} className={cardClass + " flex min-h-26 flex-col items-center justify-center gap-2 px-2 py-4 text-center min-[950px]:min-h-[146px]"}>
-                        <strong className="text-2xl tabular-nums sm:text-3xl">{count}</strong>
-                        <span className="text-xs leading-relaxed text-[color:var(--saved-muted)] sm:text-sm">{label}</span>
-                    </div>
-                ))}
+                {countCards}
             </div>
         </section>
     );
 }
 
+function ReviewChecklist({ checks, onToggle }) {
+    const options = [];
+    for (let index = 0; index < steps.length; index++) {
+        const step = steps[index];
+        const checked = Boolean(checks[index]);
+        let textClass = "";
+        if (checked) {
+            textClass = "text-[color:var(--saved-muted)] line-through";
+        }
+
+        options.push(
+            <label key={step} className="flex min-h-[53px] cursor-pointer items-center gap-3 rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-4 py-3 text-sm">
+                <input type="checkbox" checked={checked} onChange={() => onToggle(index)} className="size-4 accent-blue-600" />
+                <span className={textClass}>{step}</span>
+            </label>
+        );
+    }
+
+    return <div className="grid gap-2.5">{options}</div>;
+}
+
+function readReviewNotes() {
+    const saved = readObject("m-depth-work").saved || {};
+    let checks = [];
+    if (Array.isArray(saved.checks)) {
+        checks = saved.checks;
+    }
+    return { checks, goal: saved.goal || "", note: saved.note || "" };
+}
+
 function ReviewTools({ bookmarks }) {
-    const [notes, setNotes] = useState(() => {
-        const saved = readObject("m-depth-work").saved || {};
-        return {
-            checks: Array.isArray(saved.checks) ? saved.checks : [],
-            goal: saved.goal || "",
-            note: saved.note || "",
-        };
-    });
-    const completed = steps.filter((_, index) => notes.checks[index]).length;
+    const [notes, setNotes] = useState(readReviewNotes);
+    let completed = 0;
+    for (let index = 0; index < steps.length; index++) {
+        if (notes.checks[index]) {
+            completed++;
+        }
+    }
 
     function updateNotes(name, value) {
-        const updated = { ...notes, [name]: value };
+        const updated = { checks: notes.checks, goal: notes.goal, note: notes.note };
+        updated[name] = value;
         setNotes(updated);
+
         const work = readObject("m-depth-work");
-        saveText("m-depth-work", JSON.stringify({ ...work, saved: updated }));
+        work.saved = updated;
+        saveObject("m-depth-work", work);
     }
 
     function toggleStep(index) {
-        const checks = [...notes.checks];
+        const checks = [];
+        for (const checked of notes.checks) {
+            checks.push(checked);
+        }
         checks[index] = !checks[index];
         updateNotes("checks", checks);
     }
@@ -147,14 +228,7 @@ function ReviewTools({ bookmarks }) {
                 </div>
                 <p className="mb-4 mt-1 text-sm leading-relaxed text-[color:var(--saved-muted)]">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
 
-                <div className="grid gap-2.5">
-                    {steps.map((step, index) => (
-                        <label key={step} className="flex min-h-[53px] cursor-pointer items-center gap-3 rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-4 py-3 text-sm">
-                            <input type="checkbox" checked={Boolean(notes.checks[index])} onChange={() => toggleStep(index)} className="size-4 accent-blue-600" />
-                            <span className={notes.checks[index] ? "text-[color:var(--saved-muted)] line-through" : ""}>{step}</span>
-                        </label>
-                    ))}
-                </div>
+                <ReviewChecklist checks={notes.checks} onToggle={toggleStep} />
 
                 <div className="mt-4 flex flex-wrap gap-2.5">
                     <a href={subjectsUrl} className={buttonClass}>فتح موادي <span aria-hidden="true" dir="ltr">‹</span></a>
@@ -190,13 +264,18 @@ function ReviewTools({ bookmarks }) {
 function SavedItem({ item, onRemove }) {
     const [showMessage, setShowMessage] = useState(false);
     const date = new Date(item.added);
-    const savedDate = item.added && !Number.isNaN(date.getTime())
-        ? date.toLocaleDateString("ar-PS")
-        : "";
-    const details = [item.subject, kindLabels[item.kind] || "مصدر", savedDate]
-        .filter(Boolean)
-        .join(" · ");
+    let details = kindLabels[item.kind] || "مصدر";
+    if (item.subject) {
+        details = item.subject + " · " + details;
+    }
+    if (item.added && !Number.isNaN(date.getTime())) {
+        details += " · " + date.toLocaleDateString("ar-PS");
+    }
     const openClass = "w-fit rounded-xl bg-[var(--saved-accent-soft)] px-4 py-2 text-sm font-bold text-[color:var(--saved-accent)] hover:underline";
+    let openAction = <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>;
+    if (item.kind === "subject") {
+        openAction = <a className={openClass} href={subjectsUrl}>فتح</a>;
+    }
 
     return (
         <li className="border-b border-[color:var(--saved-line)] py-4 last:border-b-0">
@@ -207,11 +286,7 @@ function SavedItem({ item, onRemove }) {
                     <p className="mt-1 break-words text-sm text-[color:var(--saved-muted)]">{details}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                    {item.kind === "subject" ? (
-                        <a className={openClass} href={subjectsUrl}>فتح</a>
-                    ) : (
-                        <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>
-                    )}
+                    {openAction}
                     <button type="button" className="cursor-pointer rounded-xl border border-[color:var(--saved-line)] px-4 py-2 text-sm font-bold hover:bg-[var(--saved-soft)]" onClick={() => onRemove(item)}>
                         إزالة
                     </button>
@@ -226,7 +301,10 @@ function SavedItem({ item, onRemove }) {
 
 function SavedLibrary({ bookmarks, onRemove }) {
     const [selectedSubject, setSelectedSubject] = useState("");
-    const filters = ["", ...subjectNames];
+    const filters = [""];
+    for (const subject of subjectNames) {
+        filters.push(subject);
+    }
 
     // نضيف المواد المحفوظة من المسارات الدراسية الأخرى أيضًا.
     for (const item of bookmarks) {
@@ -238,38 +316,44 @@ function SavedLibrary({ bookmarks, onRemove }) {
         filters.push(selectedSubject);
     }
 
-    const visibleBookmarks = selectedSubject
-        ? bookmarks.filter((item) => item.subject === selectedSubject)
-        : bookmarks;
+    const filterButtons = [];
+    for (const subject of filters) {
+        filterButtons.push(
+            <button
+                key={subject}
+                type="button"
+                aria-pressed={selectedSubject === subject}
+                className="cursor-pointer rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-3 py-2 text-sm font-bold hover:text-[color:var(--saved-accent)] aria-pressed:border-[color:var(--saved-accent)] aria-pressed:bg-[var(--saved-accent-soft)] aria-pressed:text-[color:var(--saved-accent)]"
+                onClick={() => setSelectedSubject(subject)}
+            >
+                {subject || "كل المواد"}
+            </button>
+        );
+    }
+
+    const visibleItems = [];
+    for (const item of bookmarks) {
+        if (!selectedSubject || item.subject === selectedSubject) {
+            let key = item.id;
+            if (key == null) {
+                key = JSON.stringify(item) + visibleItems.length;
+            }
+            visibleItems.push(<SavedItem key={key} item={item} onRemove={onRemove} />);
+        }
+    }
 
     return (
         <section aria-labelledby="saved-list-title" className={cardClass + " p-4 sm:p-[22px]"}>
             <h2 id="saved-list-title" className="mb-4 text-lg font-bold">المحتوى المحفوظ</h2>
             <div role="group" aria-label="تصفية المحفوظات حسب المادة" className="mb-4 flex flex-wrap gap-2">
-                {filters.map((subject) => (
-                    <button
-                        key={subject}
-                        type="button"
-                        aria-pressed={selectedSubject === subject}
-                        className="cursor-pointer rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-3 py-2 text-sm font-bold hover:text-[color:var(--saved-accent)] aria-pressed:border-[color:var(--saved-accent)] aria-pressed:bg-[var(--saved-accent-soft)] aria-pressed:text-[color:var(--saved-accent)]"
-                        onClick={() => setSelectedSubject(subject)}
-                    >
-                        {subject || "كل المواد"}
-                    </button>
-                ))}
+                {filterButtons}
             </div>
 
-            {visibleBookmarks.length > 0 && (
-                <ul>
-                    {visibleBookmarks.map((item, index) => (
-                        <SavedItem key={item.id ?? JSON.stringify(item) + index} item={item} onRemove={onRemove} />
-                    ))}
-                </ul>
-            )}
-            {visibleBookmarks.length === 0 && selectedSubject && (
+            {visibleItems.length > 0 && <ul>{visibleItems}</ul>}
+            {visibleItems.length === 0 && selectedSubject && (
                 <p role="status" className="rounded-2xl border border-dashed border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-4 py-8 text-center font-bold">ما في نتائج</p>
             )}
-            {visibleBookmarks.length === 0 && !selectedSubject && (
+            {visibleItems.length === 0 && !selectedSubject && (
                 <div className="rounded-2xl border border-dashed border-[color:var(--saved-line)] bg-[var(--saved-soft)] px-4 py-8 text-center">
                     <p className="font-bold">محفوظاتك فارغة حاليًا</p>
                     <p className="mt-2 text-sm leading-relaxed text-[color:var(--saved-muted)]">
@@ -287,7 +371,10 @@ function SavedLibrary({ bookmarks, onRemove }) {
 function SavedHelp() {
     const [showForumMessage, setShowForumMessage] = useState(false);
     const forum = readObject("m-forum-v1");
-    const forumCount = Array.isArray(forum.saved) ? forum.saved.length : 0;
+    let forumCount = 0;
+    if (Array.isArray(forum.saved)) {
+        forumCount = forum.saved.length;
+    }
 
     return (
         <aside aria-label="مساعدة المحفوظات" className="grid gap-4">
@@ -322,6 +409,15 @@ function SavedHelp() {
     );
 }
 
+function isSameBookmark(saved, item) {
+    if (item.id != null) {
+        return saved && saved.id === item.id;
+    }
+
+    // بعض العناصر القديمة ما إلها رقم، فنقارن بياناتها المحفوظة.
+    return JSON.stringify(saved) === JSON.stringify(item);
+}
+
 function SavedItems({ initialBookmarks, attempts }) {
     const [bookmarks, setBookmarks] = useState(initialBookmarks);
     const [removeMessage, setRemoveMessage] = useState("");
@@ -333,19 +429,20 @@ function SavedItems({ initialBookmarks, attempts }) {
             return;
         }
 
-        // السجلات القديمة قد لا تحتوي على معرّف، فنقارن بيانات العنصر نفسها.
-        const index = data.bookmarks.findIndex((saved) => {
-            if (item.id != null) {
-                return saved?.id === item.id;
+        const remaining = [];
+        let removed = false;
+        for (const saved of data.bookmarks) {
+            if (!removed && isSameBookmark(saved, item)) {
+                removed = true;
+            } else {
+                remaining.push(saved);
             }
-            return JSON.stringify(saved) === JSON.stringify(item);
-        });
-        if (index !== -1) {
-            data.bookmarks.splice(index, 1);
-            if (!saveText(featureKey, JSON.stringify(data))) {
-                setRemoveMessage("تعذّرت إزالة العنصر من المحفوظات.");
-                return;
-            }
+        }
+
+        data.bookmarks = remaining;
+        if (removed && !saveObject(featureKey, data)) {
+            setRemoveMessage("تعذّرت إزالة العنصر من المحفوظات.");
+            return;
         }
 
         setBookmarks(getBookmarks(data));
@@ -413,7 +510,7 @@ export default function SavedItemsPage() {
     const rewards = readObject("m-rewards-v1");
     const profile = readObject("m-profile");
     const name = typeof profile.name === "string" ? profile.name.trim() : "";
-    const initials = name ? name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("") : "طم";
+    const initials = name ? getStudentInitials(name) : "طم";
     const country = readText("m-country", "فلسطين");
     const track = readText("m-track", "علمي");
 
