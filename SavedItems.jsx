@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { showNoResults } from "./show-no-results.js";
 
 const kindLabels = {
     subject: "مادة",
@@ -261,7 +262,6 @@ function ReviewTools({ bookmarks }) {
 }
 
 function SavedItem({ item, onRemove }) {
-    const [showMessage, setShowMessage] = useState(false);
     const date = new Date(item.added);
     let details = kindLabels[item.kind] || "مصدر";
     if (item.subject) {
@@ -271,7 +271,7 @@ function SavedItem({ item, onRemove }) {
         details += " · " + date.toLocaleDateString("ar-PS");
     }
     const openClass = "w-fit rounded-xl bg-accent-soft px-4 py-2 text-sm font-bold text-accent hover:underline";
-    let openAction = <button className={openClass} type="button" onClick={() => setShowMessage(true)}>فتح</button>;
+    let openAction = <button className={openClass} type="button" onClick={showNoResults}>فتح</button>;
     if (item.kind === "subject") {
         openAction = <a className={openClass} href={subjectsUrl}>فتح</a>;
     }
@@ -291,15 +291,27 @@ function SavedItem({ item, onRemove }) {
                     </button>
                 </div>
             </div>
-            {showMessage && (
-                <p role="status" className="mt-3 rounded-xl bg-soft px-4 py-2 text-sm text-ink">ما في نتائج</p>
-            )}
         </li>
     );
 }
 
 function SavedLibrary({ bookmarks, onRemove }) {
     const [selectedSubject, setSelectedSubject] = useState("");
+
+    function selectSubject(subject) {
+        setSelectedSubject(subject);
+        if (!subject) {
+            return;
+        }
+
+        for (const item of bookmarks) {
+            if (item.subject === subject) {
+                return;
+            }
+        }
+        showNoResults();
+    }
+
     const filters = [""];
     for (const subject of subjectNames) {
         filters.push(subject);
@@ -323,7 +335,7 @@ function SavedLibrary({ bookmarks, onRemove }) {
                 type="button"
                 aria-pressed={selectedSubject === subject}
                 className="cursor-pointer rounded-xl border border-line bg-soft px-3 py-2 text-sm font-bold hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent"
-                onClick={() => setSelectedSubject(subject)}
+                onClick={() => selectSubject(subject)}
             >
                 {subject || "كل المواد"}
             </button>
@@ -368,7 +380,6 @@ function SavedLibrary({ bookmarks, onRemove }) {
 }
 
 function SavedHelp() {
-    const [showForumMessage, setShowForumMessage] = useState(false);
     const forum = readObject("m-forum-v1");
     let forumCount = 0;
     if (Array.isArray(forum.saved)) {
@@ -390,12 +401,9 @@ function SavedHelp() {
                 <p className="my-3 text-sm leading-relaxed text-muted">
                     لديك {forumCount} منشور أو تعليق محفوظ من منتدى الطلاب. افتحها للمتابعة والمراجعة.
                 </p>
-                <button type="button" className={buttonClass} onClick={() => setShowForumMessage(true)}>
+                <button type="button" className={buttonClass} onClick={showNoResults}>
                     عرض محفوظات المنتدى <span aria-hidden="true" dir="ltr">‹</span>
                 </button>
-                {showForumMessage && (
-                    <p role="status" className="mt-3 rounded-xl bg-soft px-4 py-2 text-sm">ما في نتائج</p>
-                )}
             </section>
 
             <div className="rounded-2xl border border-line bg-accent-soft p-4 sm:p-5">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { showNoResults } from "./show-no-results.js";
 import { getStudentInitials } from "./student-name.js";
 import ProfileTools from "./ProfileTools.jsx";
 import ProfileSettings, { isSavedProfilePhoto } from "./ProfileSettings.jsx";
@@ -151,14 +152,10 @@ function readSubjectProgress(country, track) {
 }
 
 function UnavailableAction({ children, buttonClass }) {
-    const [showMessage, setShowMessage] = useState(false);
     return (
-        <div>
-            <button className={buttonClass + " cursor-pointer"} type="button" onClick={() => setShowMessage(true)}>{children}</button>
-            {showMessage && (
-                <p role="status" className="mt-2 w-fit rounded-lg bg-profile-panel px-3 py-2 text-sm font-bold text-profile-ink">ما في نتائج</p>
-            )}
-        </div>
+        <button className={buttonClass + " cursor-pointer"} type="button" onClick={showNoResults}>
+            {children}
+        </button>
     );
 }
 

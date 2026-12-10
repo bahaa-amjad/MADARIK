@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { showNoResults } from "./show-no-results.js";
 
 const subjects = ["رياضيات", "فيزياء", "كيمياء", "اللغة العربية", "التاريخ", "الجغرافيا"];
 const issues = ["تراكم الدروس", "بفهم الشرح لكن ما بعرف أحل", "مش فاهم أساسيات المادة"];
@@ -48,19 +49,10 @@ function readStartingData() {
 }
 
 function MissingStepButton({ children, className }) {
-    const [showMessage, setShowMessage] = useState(false);
-
     return (
-        <div>
-            <button type="button" className={"min-h-11 cursor-pointer rounded-xl px-4 py-2 text-sm font-bold " + className} onClick={() => setShowMessage(true)}>
-                {children}
-            </button>
-            <div role="status">
-                {showMessage && (
-                    <p className="mt-2 w-fit rounded-lg bg-white px-3 py-2 text-sm font-bold text-[#142847]">ما في نتائج</p>
-                )}
-            </div>
-        </div>
+        <button type="button" className={"min-h-11 cursor-pointer rounded-xl px-4 py-2 text-sm font-bold " + className} onClick={showNoResults}>
+            {children}
+        </button>
     );
 }
 
