@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 
 const subjects = [
   "رياضيات",
@@ -176,7 +177,8 @@ function ResultDialog({ result, onClose }) {
 }
 
 export default function CurriculumSearch() {
-  const [query, setQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [filter, setFilter] = useState("all");
   const [selectedResult, setSelectedResult] = useState(null);
 

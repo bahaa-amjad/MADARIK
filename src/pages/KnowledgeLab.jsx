@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 
 const STORAGE_KEY = "m-studio-v1";
 
@@ -135,7 +136,10 @@ function LabDialog({ tool, onClose, onLog }) {
 
 export default function KnowledgeLab() {
   const [studioData, setStudioData] = useState(readStudioData);
-  const [selectedTool, setSelectedTool] = useState(null);
+  const [searchParams] = useSearchParams();
+  const [selectedTool, setSelectedTool] = useState(() =>
+    studioCatalog.find((tool) => tool.id === searchParams.get("view")) || null
+  );
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(studioData));
