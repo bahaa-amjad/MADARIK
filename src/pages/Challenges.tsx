@@ -148,7 +148,7 @@ function Challenges() {
 
         </div>
 
-            <div className="w-[50%] bg-white h-full rounded-[13px] shadow-md p-4 flex flex-col gap-4 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+            <div className="w-[50%] bg-white h-full rounded-[13px] pb-[137px] shadow-md p-4 flex flex-col gap-4 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
                 <div>
                     <h4 className="font-bold h-full w-full text-[12px]">هدفي في هذا القسم</h4>
                 </div>
