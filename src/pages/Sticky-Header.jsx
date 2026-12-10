@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import useToggle from "../hooks/useToggle.js";
 
 const pages = [
   { path: "/Home.html", label: "الرئيسية" },
@@ -40,7 +41,7 @@ export default function Header({
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { isOpen: menuOpen, toggle: toggleMenu, setIsOpen: setMenuOpen } = useToggle();
   const currentPath = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   const activePath = currentPath === "/" || currentPath === "/index.html" ? "/home.html" : currentPath;
   const currentPage = pages.find((page) => page.path.toLowerCase() === activePath);
@@ -48,7 +49,7 @@ export default function Header({
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+  }, [pathname, setMenuOpen]);
   useEffect(() => {
     window.lucide?.createIcons({ root: header.current });
   }, []);
@@ -71,7 +72,7 @@ export default function Header({
         </div>
 
         <button type="button" ref={menuButton} aria-controls="madarik-navigation"
-          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen} onClick={toggleMenu}
           className="min-h-11 shrink-0 rounded-lg border border-[#D2DCEA] px-3 text-sm lg:hidden">
           {menuOpen ? "إغلاق القائمة" : "القائمة"}
         </button>
