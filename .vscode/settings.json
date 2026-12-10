@@ -1,11 +1,3 @@
 {
-  "livePreview.defaultPreviewPath": "/focus-mode.html",
-  "liveServer.settings.root": "/dist",
-  "liveServer.settings.file": "index.html",
-  "liveServer.settings.AdvanceCustomBrowserCmdLine": "C:/Users/Home/OneDrive/Desktop/MADARIK-router/MADARIK-main/.vscode/open-live.cmd",
-  "liveServer.settings.proxy": {
-    "enable": true,
-    "proxyUri": "http://127.0.0.1:5184/",
-    "baseUri": "/"
-  }
+  "livePreview.defaultPreviewPath": "/focus-mode.html"
 }
