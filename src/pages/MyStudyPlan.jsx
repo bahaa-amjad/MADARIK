@@ -3,36 +3,6 @@ import { useState } from "react";
 const cardClass = "rounded-xl border border-[#D2DCEA] bg-white p-4 min-[701px]:p-[22px]";
 const badgeClass = "shrink-0 rounded-full bg-[#EAF1FF] px-3 py-1.5 text-xs text-[#2459DB]";
 
-function StudySidebar() {
-  const links = [
-    { href: import.meta.env.BASE_URL, title: "🏠 الرئيسية" },
-    { href: "#study-plan", title: "📚 خطتي الدراسية" },
-    { href: "#weekly-plan", title: "📅 الجدول الأسبوعي" },
-    { href: "#study-tasks", title: "📝 المهام والواجبات" },
-    { href: "#study-progress", title: "📊 تقدمي الدراسي" },
-  ];
-
-  return (
-    <aside className="hidden w-[245px] shrink-0 bg-[#142847] px-[18px] py-[30px] text-white min-[701px]:block">
-      <h2 className="mb-[45px] text-[25px] font-bold">Study<span className="text-[#89aaff]">Plan</span></h2>
-      <p className="mb-[15px] text-[13px] text-[#AAB8CC]">القائمة الرئيسية</p>
-      <nav className="flex flex-col gap-2.5" aria-label="أقسام خطتي الدراسية">
-        {links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className={"rounded-[9px] p-[13px] hover:bg-[#2459DB] hover:text-white " +
-              (link.href === "#study-plan" ? "bg-[#2459DB] text-white" : "text-[#DCE5F3]")}
-          >
-            {link.title}
-          </a>
-        ))}
-      </nav>
-      <div className="mt-[150px] border-t border-[#52647A] pt-5">👤 الطالب<br />طالب جامعي</div>
-    </aside>
-  );
-}
-
 function PlanStats({ courses, completed, taskCount }) {
   const stats = [
     { icon: "📚", label: "المواد الدراسية", value: courses.length },
@@ -192,9 +162,8 @@ export default function MyStudyPlan() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-[#E8EDF6] pt-16 text-[#1E293B] lg:pt-32" dir="rtl">
-      <StudySidebar />
-      <main id="study-plan" className="min-w-0 flex-1 scroll-mt-36 p-[15px] min-[701px]:p-[30px]">
+    <div className="min-h-screen bg-[#E8EDF6] pt-16 text-[#1E293B] lg:pt-32" dir="rtl">
+      <main id="study-plan" className="scroll-mt-36 p-[15px] min-[701px]:p-[30px]">
         <header className="mb-7 flex flex-wrap items-center justify-between gap-[15px]">
           <div>
             <h1 className="text-[22px] font-bold text-[#142847] min-[701px]:text-[28px]">خطتي الدراسية</h1>
