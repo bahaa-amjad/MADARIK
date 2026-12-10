@@ -8,6 +8,7 @@ const exampleScholarships = [
     grade: "90%",
     discount: "50%",
     description: "منحة للطلاب المتفوقين",
+  
   },
   {
     university: "جامعة المستقبل الدولية",
@@ -97,14 +98,7 @@ export default function Scholarships() {
           منحة دراسية للطلاب المتفوقين تصل إلى 50% من رسوم الساعات الدراسية.
         </p>
 
-        <button
-          id="toggle-terms"
-          aria-expanded={showTerms}
-          onClick={() => setShowTerms(!showTerms)}
-          className="madarik-action p-2"
-        >
-          {showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
-        </button>
+        <button id="toggle-terms"aria-expanded={showTerms}onClick={() => setShowTerms(!showTerms)}className="madarik-action p-2">{showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}</button>
 
         {showTerms && (
           <div id="terms" className="border p-3 mt-3">
@@ -132,12 +126,7 @@ export default function Scholarships() {
           <p className="madarik-warning mb-3">قيد الإعداد</p>
           <h2 className="font-bold mb-3">فرص حسب المعدل</h2>
           <p className="mb-4">عرض المنح المناسبة لمعدل الطالب والدولة.</p>
-          <Link
-            to="/react/admin-dashboard"
-            className="madarik-action p-2 inline-block"
-          >
-            إدارة المحتوى
-          </Link>
+          <Link to="/react/admin-dashboard"className="madarik-action p-2 inline-block"> إدارة المحتوى</Link>
         </div>
 
         <div className="madarik-panel border p-5">
