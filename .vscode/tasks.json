@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "فتح مدارك",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$root = (Get-Location).Path; $nodes = Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf(($root + '\\node_modules\\'), [StringComparison]::OrdinalIgnoreCase) -ge 0 -and $_.CommandLine -match 'vite[\\\\/]bin[\\\\/]vite\\.js(?:\"|\\s|$)' }; foreach ($node in $nodes) { foreach ($socket in (Get-NetTCPConnection -State Listen -OwningProcess $node.ProcessId -ErrorAction SilentlyContinue)) { $url = 'http://localhost:' + $socket.LocalPort + '/'; try { $page = Invoke-WebRequest -UseBasicParsing $url -TimeoutSec 2 -ErrorAction Stop; if ($page.Content.Contains('/src/main.tsx')) { Write-Host $url; Start-Process $url; exit 0 } } catch {} } }; npm.cmd run dev; exit $LASTEXITCODE"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
