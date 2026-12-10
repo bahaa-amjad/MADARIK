@@ -63,11 +63,6 @@ export default function AdminDashboard() {
 
   return (
     <main className="mx-auto mt-20 max-w-7xl bg-[#E8EDF6] px-4 pb-8 text-[#1E293B] md:mt-40 md:px-6 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
-      <div className="mb-5 rounded-xl bg-[#142847] p-5 text-white md:p-6">
-        <h1 className="text-2xl font-bold">لوحة إدارة مدارك</h1>
-        <p className="mt-2 text-sm text-[#EAF1FF]">ابحث في المحتوى، أضف أسئلة، وراجع العناصر قبل نشرها.</p>
-      </div>
-
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { label: "إجمالي الأسئلة التجريبي", count: questionCount, id: "question-count" },
