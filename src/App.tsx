@@ -25,7 +25,6 @@ import Sponsorships from "./pages/Sponsorships.jsx";
 
 const documents = [
   "curriculum-search.html",
-  "focus-mode.html",
   "madarik-lab.html",
   "my-study-plan.html",
 ];
