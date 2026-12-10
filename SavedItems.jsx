@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getStudentInitials } from "./student-name.js";
 
 const kindLabels = {
     subject: "مادة",
@@ -451,19 +450,7 @@ function SavedItems({ initialBookmarks, attempts }) {
 
     return (
         <>
-            <header className="mb-[22px] flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-                <div>
-                    <p className="text-sm font-bold text-accent">مصادري / المحفوظات</p>
-                    <h1 className="mt-2 text-3xl font-bold">محفوظاتي</h1>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                        مراجعات ومواد وأسئلة تحفظها من داخل صفحة المادة أو البحث، وتجد المنشورات المحفوظة داخل منتدى الطلاب.
-                    </p>
-                </div>
-                <span className="rounded-lg bg-accent-soft px-3 py-1.5 text-sm font-bold text-accent">
-                    {bookmarks.length} محفوظ
-                </span>
-            </header>
-
+            <h1 className="sr-only">المحفوظات</h1>
             <ReviewOverview bookmarks={bookmarks} attempts={attempts} />
             <ReviewTools bookmarks={bookmarks} />
 
@@ -478,51 +465,8 @@ function SavedItems({ initialBookmarks, attempts }) {
     );
 }
 
-function setupTopBar() {
-    const themeButton = document.getElementById("saved-theme");
-
-    function showTheme(dark) {
-        document.documentElement.classList.toggle("saved-dark", dark);
-        themeButton.setAttribute("aria-pressed", String(dark));
-    }
-
-    showTheme(readText("m-theme", "light") === "dark");
-    themeButton.addEventListener("click", () => {
-        const dark = !document.documentElement.classList.contains("saved-dark");
-        showTheme(dark);
-        if (dark) {
-            saveText("m-theme", "dark");
-        } else {
-            saveText("m-theme", "light");
-        }
-    });
-
-    const rewards = readObject("m-rewards-v1");
-    document.getElementById("saved-cups").textContent = Number(rewards.cups) || 0;
-    document.getElementById("saved-gold").textContent = Number(rewards.gold) || 0;
-    const rewardsButton = document.getElementById("saved-rewards");
-    const message = document.getElementById("saved-rewards-message");
-    rewardsButton.addEventListener("click", () => {
-        message.hidden = false;
-        message.textContent = "ما في نتائج";
-        rewardsButton.setAttribute("aria-expanded", "true");
-    });
-
-    const profile = readObject("m-profile");
-    if (typeof profile.name === "string" && profile.name.trim()) {
-        const name = profile.name.trim();
-        document.getElementById("saved-student").textContent = name;
-        document.getElementById("saved-avatar").textContent = getStudentInitials(name);
-    }
-    const country = readText("m-country", "فلسطين");
-    const track = readText("m-track", "علمي");
-    document.getElementById("saved-track").textContent = country + " • " + track;
-    if (window.lucide) {
-        window.lucide.createIcons();
-    }
-}
-
-setupTopBar();
+const darkMode = readText("m-theme", "light") === "dark";
+document.documentElement.classList.toggle("saved-dark", darkMode);
 const data = readObject(featureKey);
 const bookmarks = getBookmarks(data);
 let attempts = [];

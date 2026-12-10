@@ -129,7 +129,8 @@ function ChoiceGroup({ label, options, value, onChange, suffix = "" }) {
     );
 }
 
-function RescueSetup({ subject, onSubjectChange, initialChoices }) {
+function RescueSetup({ initialChoices }) {
+    const [subject, setSubject] = useState(initialChoices.subject);
     const [issue, setIssue] = useState(initialChoices.issue);
     const [minutes, setMinutes] = useState(initialChoices.minutes);
     const subjectOptions = [];
@@ -147,7 +148,7 @@ function RescueSetup({ subject, onSubjectChange, initialChoices }) {
             <div className="space-y-5">
                 <div>
                     <label htmlFor="rescue-subject" className="mb-2 block text-sm font-bold">المادة التي تريد إنقاذها</label>
-                    <select id="rescue-subject" value={subject} onChange={(event) => onSubjectChange(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                    <select id="rescue-subject" value={subject} onChange={(event) => setSubject(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
                         {subjectOptions}
                     </select>
                 </div>
@@ -264,21 +265,14 @@ function RescueFollowUp() {
 }
 
 function RescuePage({ startingData }) {
-    const [subject, setSubject] = useState(startingData.subject);
 
     return (
         <>
-            <div className="mb-5">
-                <p className="text-sm font-bold text-[#2459db]">مَدارك / أدوات التعلم</p>
-                <h1 className="mt-2 text-3xl font-extrabold"><span aria-hidden="true">🛟 </span>مَدارك إنقاذ</h1>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    اعرف أين تعطل فهمك، وابدأ علاج الفجوات الأساسية في {subject} قبل التوسع في الدروس.
-                </p>
-            </div>
+            <h1 className="sr-only">مَدارك إنقاذ</h1>
             <RescueHero />
             <RescueStages />
             <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
-                <RescueSetup subject={subject} onSubjectChange={setSubject} initialChoices={startingData} />
+                <RescueSetup initialChoices={startingData} />
                 <RescueGuide />
             </div>
             <div className="mt-4 grid gap-4">

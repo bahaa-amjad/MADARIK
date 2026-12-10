@@ -348,14 +348,7 @@ function ProfilePage({ activity, wallet, country, track, subjects }) {
 
     return (
         <>
-            <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                    <p className="text-sm font-bold text-profile-accent">حسابي / الإعدادات</p>
-                    <h1 className="mt-2 text-3xl font-extrabold">الملف الشخصي</h1>
-                    <p className="mt-2 text-sm text-profile-muted">مساحتك الخاصة: بياناتك، مسارك الدراسي، أهدافك وإنجازاتك.</p>
-                </div>
-                <a href={subjectsUrl} className={secondary}>الذهاب إلى موادي</a>
-            </header>
+            <h1 className="sr-only">الملف الشخصي</h1>
             <ProfileTools activity={activity} subjectCount={subjects.length} subjectsUrl={subjectsUrl} levelUrl={levelUrl} readWork={readWork} saveWork={saveWork} />
             <ProfileCover profile={profile} country={country} track={track} />
             <ProfileSummary activity={activity} wallet={wallet} />
