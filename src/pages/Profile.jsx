@@ -1,6 +1,17 @@
 import { useState } from "react";
+import { usePageMock } from "../hooks/usePageMock.js";
 import { showNoResults } from "../../show-no-results.js";
 import { getStudentInitials } from "../../student-name.js";
+
+const profileMockDefaults = {
+    defaults: {
+        name: "طالب مَدارك",
+        grade: "الثاني عشر",
+        goal: 95,
+        about: "أسعى لتنظيم دراستي والتقدم خطوة بخطوة.",
+    },
+    grades: ["العاشر", "الحادي عشر", "الثاني عشر"],
+};
 
 const profileKey = "m-profile";
 const workKey = "m-depth-work";
@@ -44,19 +55,19 @@ function saveRecord(key, data) {
     return saveText(key, JSON.stringify(data));
 }
 
-function loadProfile() {
+function loadProfile(defaults) {
     const profile = readRecord(profileKey);
     if (typeof profile.name !== "string" || !profile.name.trim()) {
-        profile.name = "طالب مَدارك";
+        profile.name = defaults.name;
     }
     if (!profile.grade) {
-        profile.grade = "الثاني عشر";
+        profile.grade = defaults.grade;
     }
     if (profile.goal == null) {
-        profile.goal = 95;
+        profile.goal = defaults.goal;
     }
     if (profile.about == null) {
-        profile.about = "أسعى لتنظيم دراستي والتقدم خطوة بخطوة.";
+        profile.about = defaults.about;
     }
     return profile;
 }
@@ -236,7 +247,7 @@ function ProfileField({ id, name, label, type = "text", value, maxLength, placeh
     );
 }
 
-function ProfileForm({ profile, country, track, onSave }) {
+function ProfileForm({ profile, country, track, grades, onSave }) {
     const [message, setMessage] = useState("");
 
     function saveProfile(event) {
@@ -278,7 +289,7 @@ function ProfileForm({ profile, country, track, onSave }) {
                 <ProfileField id="profileSchool" name="school" label="المدرسة" value={profile.school} maxLength={90} placeholder="اسم المدرسة" />
                 <label className="block text-sm font-bold" htmlFor="profileGrade">الصف الدراسي
                     <select id="profileGrade" name="grade" className={fieldClass} defaultValue={profile.grade}>
-                        <option>العاشر</option><option>الحادي عشر</option><option>الثاني عشر</option>
+                        {grades.map((grade) => <option key={grade}>{grade}</option>)}
                     </select>
                 </label>
                 <label className="block text-sm font-bold" htmlFor="profileGoal">الهدف الدراسي (%)
@@ -709,12 +720,12 @@ const darkColors = {
     "--profile-accent": "#a9c7ff",
 };
 
-function ProfilePage({ activity, wallet, country, track, subjects }) {
-    const [profile, setProfile] = useState(loadProfile);
+function ProfilePage({ activity, wallet, country, track, subjects, mockData }) {
+    const [profile, setProfile] = useState(() => loadProfile(mockData.defaults));
     const [darkMode, setDarkMode] = useState(() => readText("m-theme", "light") === "dark");
 
     function saveProfileSetting(name, value) {
-        const details = loadProfile();
+        const details = loadProfile(mockData.defaults);
         details[name] = value;
         if (!saveRecord(profileKey, details)) {
             return false;
@@ -756,7 +767,7 @@ function ProfilePage({ activity, wallet, country, track, subjects }) {
             <ProfileDemoStats />
             <div className="grid items-start gap-4 lg:grid-cols-[1.7fr_1fr]">
                 <div className="grid gap-4">
-                    <ProfileForm profile={profile} country={country} track={track} onSave={setProfile} />
+                    <ProfileForm profile={profile} country={country} track={track} grades={mockData.grades} onSave={setProfile} />
                     <ProfileSettings profile={profile} darkMode={darkMode} onThemeChange={changeTheme} onSave={saveProfileSetting} />
                 </div>
                 <ProfileProgress
@@ -775,6 +786,7 @@ function ProfilePage({ activity, wallet, country, track, subjects }) {
 }
 
 export default function PersonalProfile() {
+    const mockData = usePageMock("personal-profile", profileMockDefaults);
     const [data] = useState(() => {
         const country = readText("m-country", "فلسطين");
         const track = readText("m-track", "علمي");
@@ -786,5 +798,9 @@ export default function PersonalProfile() {
             subjects: readSubjectProgress(country, track),
         };
     });
-    return <ProfilePage {...data} />;
+    if (!mockData) {
+        return <p role="status" className="px-4 pt-24 md:pt-44">جاري تحميل الملف الشخصي…</p>;
+    }
+
+    return <ProfilePage {...data} mockData={mockData} />;
 }
