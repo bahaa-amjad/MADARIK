@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-// شكل كل تحدي
 type Challenge = {
   icon: string;
   name: string;
@@ -22,7 +21,6 @@ function Challenges() {
   
   const [filter, setFilter] = useState("all");
 
-  // انضم للتحدي / الغاء الانضمام
   function toggleJoin(index: number): void {
     const newList = [...challenges];
     const c = newList[index];
@@ -30,7 +28,6 @@ function Challenges() {
     setChallenges(newList);
   }
 
-  // لون زر الفلتر: الزر المختار لونه أزرق
   function filterClass(name: string): string {
     const classes = "pt-[8px] pb-[8px] pr-[13px] pl-[13px] rounded-[10px] font-bold border border-1 border-[#e8edf6]";
     if (filter === name) {
@@ -173,11 +170,10 @@ function Challenges() {
         <div className="flex flex-col gap-4 max-lg:w-full" >
             <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 {challenges.map((challenge, index) => {
-                    // المنضم اليها: بنخفي اللي مش منضمين الها
+
                     if (filter === "joined" && !challenge.joined) {
                         return null;
                     }
-                    // المكتملة: لسا ما في ولا وحدة مكتملة
                     if (filter === "completed") {
                         return null;
                     }
