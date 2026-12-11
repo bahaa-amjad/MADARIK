@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/react/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

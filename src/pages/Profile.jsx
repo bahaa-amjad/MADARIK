@@ -2,6 +2,11 @@ import { useState } from "react";
 import { usePageMock } from "../hooks/usePageMock.js";
 import { showNoResults } from "../../show-no-results.js";
 import { getStudentInitials } from "../../student-name.js";
+import {
+    authenticateAdmin,
+    clearAdminAuthentication,
+    isAdminAuthenticated,
+} from "../auth/adminAuth.js";
 
 const profileMockDefaults = {
     defaults: {
@@ -369,11 +374,11 @@ function ProfileChecklist({ checks, onCheck, subjectsUrl, levelUrl }) {
     }
 
     return (
-        <section className={panel}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-extrabold">خطوات استخدام الصفحة</h2>
-                <span className="rounded-lg bg-[var(--profile-soft)] px-2 py-1 text-xs text-[color:var(--profile-muted)]">{completed} / {steps.length} خطوة</span>
-            </div>
+        <section className={"compact-disclosure " + panel}>
+            <h2 className="flex flex-wrap items-center justify-between gap-2 font-bold ">
+                <span>خطوات استخدام الصفحة</span>
+                <span dir="rtl" className="step-counter"><bdi>{completed}</bdi> من <bdi>{steps.length}</bdi> خطوات</span>
+            </h2>
             <div className="mt-3 grid gap-2">{rows}</div>
             <div className="mt-3 flex flex-wrap gap-2">
                 <a href={subjectsUrl} className={link}>موادي</a>
@@ -389,9 +394,10 @@ function ProfileChecklist({ checks, onCheck, subjectsUrl, levelUrl }) {
 
 function WeeklyGoal({ goal, note, onChange, failed }) {
     return (
-        <section className={panel}>
-            <h2 className="font-extrabold">هدفي في هذا القسم</h2>
-            <p className="mb-3 mt-1 text-sm leading-relaxed text-[color:var(--profile-muted)]">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
+        <section className={"compact-disclosure " + panel}>
+            <h2 className="font-bold ">هدفي في هذا القسم</h2>
+            <div className="mt-2">
+            <p className="mb-3 text-sm leading-relaxed text-[color:var(--profile-muted)]">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
             <label className="block text-sm text-[color:var(--profile-muted)]" htmlFor="profile-weekly-goal">هدفي لهذا الأسبوع
                 <input id="profile-weekly-goal" value={goal} onChange={(event) => onChange("goal", event.target.value)} className={field} maxLength={130} placeholder="مثال: أراجع 3 عناصر" />
             </label>
@@ -399,6 +405,7 @@ function WeeklyGoal({ goal, note, onChange, failed }) {
                 <textarea id="profile-private-note" value={note} onChange={(event) => onChange("note", event.target.value)} className={field} rows={3} maxLength={600} placeholder="اكتب ملاحظة قصيرة..." />
             </label>
             {failed && <p role="status" className="mt-2 text-sm font-bold text-red-700">تعذّر الحفظ على هذا المتصفح.</p>}
+            </div>
         </section>
     );
 }
@@ -758,9 +765,13 @@ function ProfilePage({ activity, wallet, country, track, subjects, mockData }) {
     }
 
     return (
-        <main className="min-h-screen bg-[var(--profile-page)] px-4 pb-8 pt-24 text-[color:var(--profile-ink)] sm:px-6 md:pt-44 [&_input]:scroll-mt-44" style={{ ...(darkMode ? darkColors : lightColors), colorScheme: darkMode ? "dark" : "light" }}>
+        <main dir="rtl" className="madarik-page min-h-screen bg-[var(--profile-page)] text-[color:var(--profile-ink)] [&_input]:scroll-mt-44" style={{ ...(darkMode ? darkColors : lightColors), colorScheme: darkMode ? "dark" : "light" }}>
           <div className="mx-auto max-w-7xl">
-            <h1 className="sr-only">الملف الشخصي</h1>
+            <header className="mb-5">
+              <p className="text-sm font-bold text-[color:var(--profile-accent)]">إعداداتك وإنجازك</p>
+              <h1 className="mt-1 text-[color:var(--profile-ink)]">الملف الشخصي</h1>
+            </header>
+            <AdminLogin />
             <ProfileTools activity={activity} subjectCount={subjects.length} subjectsUrl={subjectsUrl} levelUrl={levelUrl} readWork={readWork} saveWork={saveWork} />
             <ProfileCover profile={profile} country={country} track={track} />
             <ProfileSummary activity={activity} wallet={wallet} />
@@ -782,6 +793,60 @@ function ProfilePage({ activity, wallet, country, track, subjects, mockData }) {
             <p className="mt-4 text-sm leading-relaxed text-[color:var(--profile-muted)]">البيانات والصورة محفوظة في هذا المتصفح فقط.</p>
           </div>
         </main>
+    );
+}
+
+function AdminLogin() {
+    const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated);
+    const [name, setName] = useState("");
+    const [password, setPassword] = useState("");
+    const [message, setMessage] = useState("");
+
+    function login(event) {
+        event.preventDefault();
+        if (authenticateAdmin(name.trim(), password)) {
+            setIsAdmin(true);
+            setMessage("تم تسجيل الدخول كمسؤول.");
+            return;
+        }
+        setMessage("اسم المستخدم أو كلمة المرور غير صحيحة.");
+    }
+
+    function logout() {
+        clearAdminAuthentication();
+        setIsAdmin(false);
+        setMessage("تم تسجيل الخروج.");
+    }
+
+    return (
+        <section className={card + " mb-4"} aria-labelledby="admin-login-title">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 id="admin-login-title" className="text-lg font-extrabold">تسجيل دخول الإدارة</h2>
+                    <p className="mt-1 text-sm text-[color:var(--profile-muted)]">الدخول التجريبي للوحة الإدارة على هذا المتصفح.</p>
+                </div>
+                {isAdmin && <a href={import.meta.env.BASE_URL + "react/admin-dashboard"} className={primary}>فتح لوحة الإدارة</a>}
+            </div>
+            {isAdmin ? (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <p role="status" className="text-sm font-bold text-[color:var(--profile-accent)]">{message || "تم تسجيل الدخول كمسؤول."}</p>
+                    <button type="button" className={secondary} onClick={logout}>تسجيل الخروج</button>
+                </div>
+            ) : (
+                <form onSubmit={login} className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <label className="block text-sm font-bold" htmlFor="admin-name">اسم المستخدم
+                        <input id="admin-name" className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} placeholder="اكتب اسم المستخدم" autoComplete="username" required />
+                    </label>
+                    <label className="block text-sm font-bold" htmlFor="admin-password">كلمة المرور
+                        <input id="admin-password" className={fieldClass} type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="اكتب كلمة المرور" autoComplete="current-password" required />
+                    </label>
+                    <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
+                        <p role="status" className="text-sm font-bold text-[color:var(--profile-accent)]">{message}</p>
+                        <button type="submit" className={primary}>تسجيل الدخول</button>
+                    </div>
+                </form>
+            )}
+        </section>
     );
 }
 
