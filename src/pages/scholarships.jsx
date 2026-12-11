@@ -155,7 +155,7 @@ const programs = [
   {"id":"e898571e-f655-4b23-8506-7be55443fa75","name":"السياحة والآثار","degree":"بكالوريوس","slug":"alsyahh-walaathar","duration":"4 سنوات"},
   {"id":"ade29526-71fd-4a10-bdec-d00e71df20c6","name":"التربيه البدنيه والصحية","degree":"بكالوريوس","slug":"ltrbyh-lbdnyh-wlSHy-jm-lnjH-lwTny","duration":"4 سنوات"},
   {"id":"faf3acc1-bd5b-4c76-ba6d-81c7609c5686","name":"الفيزياء","degree":"بكالوريوس","slug":"alnjah-alfyzyaa","duration":"4 سنوات"},
-  {"id":"fe233e81-d804-4775-9ff3-a4472e6d754e","name":"العناية التنفسية","degree":"بكالوريوس","slug":"alnjah-alanayh-altnfsyh","duration":"4 سنوات"},
+  {"id":"fe233e81-d804-4775-9ff3-a4472e6d754e","name":"العناية التنفسية","degree":"��كالوريوس","slug":"alnjah-alanayh-altnfsyh","duration":"4 سنوات"},
   {"id":"5e68ed32-0ba6-4a9b-b0e4-96181914eaef","name":"الكيمياء التطبيقية","degree":"بكالوريوس","slug":"alnjah-alkymyaa-alttbyqyh","duration":"4 سنوات"},
   {"id":"748ab39c-3975-4bdd-9fd2-b0acbc6ef478","name":"ماجستير الإدارة الرياضية","degree":"ماجستير","slug":"ماجستير-الإدارة-الرياضية","duration":"24 شهر (2 سنوات)"},
   {"id":"ae83f441-962d-4f5d-8014-f4ecdd7f5ac9","name":"ماجستير الإدارة الهندسية","degree":"ماجستير","slug":"ماجستير-الإدارة-الهندسية","duration":"24 شهر (2 سنوات)"},
@@ -310,12 +310,16 @@ export default function Scholarships() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+    <main dir="rtl" className="madarik-page">
+      <header className="mb-5">
+        <h1 className="text-3xl font-extrabold text-[#142847]">المنح الدراسية</h1>
+        <p className="mt-2 text-base leading-relaxed text-[#52647A]">استكشف المنح الدراسية، وشروطها، والجامعات والتخصصات المتاحة.</p>
+      </header>
       <section aria-labelledby="najah-title" className="mb-5 rounded-xl bg-[#142847] p-5 text-white shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm text-[#EAF1FF]">نابلس، فلسطين</p>
-            <h1 id="najah-title" className="mt-1 text-2xl font-bold sm:text-3xl">جامعة النجاح الوطنية</h1>
+            <p className="text-sm text-[#EAF1FF]">جامعة — نابلس، فلسطين</p>
+            <h2 id="najah-title" className="mt-1 text-2xl font-bold sm:text-3xl">جامعة النجاح الوطنية</h2>
             <p className="mt-2 text-[#EAF1FF]">تعرّف على منح الجامعة واستكشف التخصصات اللي بتناسبك.</p>
           </div>
           <button id="toggle-terms" type="button" aria-expanded={showTerms} aria-controls="terms" onClick={toggleTerms} className={buttonClasses}>
@@ -415,7 +419,7 @@ export default function Scholarships() {
                 );
               })}
             </ul>
-            <a href={weenUrl} target="_blank" rel="noopener noreferrer" className={linkClasses + " mt-4 inline-block"}>عرض التخصصات على دليل وين</a>
+            <a href={weenUrl} target="_blank" rel="noopener noreferrer" className={linkClasses + " mt-4 inline-block"}>عرض التخصصا�� على دليل وين</a>
           </div>
         </section>
 

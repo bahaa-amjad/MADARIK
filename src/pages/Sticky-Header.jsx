@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router";
 import useToggle from "../hooks/useToggle.js";
 
 const pages = [
@@ -36,15 +37,36 @@ function renderDocumentLink(path, label, classes, current) {
 export default function Header({
   basePath = "",
   pathname = window.location.pathname.slice(basePath.length),
+  isAdmin = false,
   renderLink = (path, label, classes, current) => renderDocumentLink(basePath + path, label, classes, current),
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);
   const { isOpen: menuOpen, toggle: toggleMenu, setIsOpen: setMenuOpen } = useToggle();
+  const navigate = useNavigate();
+  const [searchValue, setSearchValue] = useState("");
   const currentPath = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   const activePath = currentPath === "/" || currentPath === "/index.html" ? "/home.html" : currentPath;
   const currentPage = pages.find((page) => page.path.toLowerCase() === activePath);
   const pageTitle = currentPage ? currentPage.label : "لوحتي الدراسية";
+
+  function handleSearchKeyDown(event) {
+    if (
+      event.key !== "Enter" ||
+      event.nativeEvent.isComposing ||
+      event.keyCode === 229
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    const query = searchValue.trim();
+    navigate({
+      pathname: "/react/curriculum-search",
+      search: query ? `?q=${encodeURIComponent(query)}` : "",
+    });
+    setMenuOpen(false);
+  }
 
   useEffect(() => {
     setMenuOpen(false);
@@ -55,7 +77,7 @@ export default function Header({
   return (
     <header
       ref={header}
-      className="fixed inset-x-0 top-0 z-10 max-h-[85dvh] overflow-x-hidden overflow-y-auto lg:max-h-40 bg-[#142847] px-4 py-3 text-white md:px-6 md:py-2 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white"
+      className="fixed inset-x-0 top-0 z-30 max-h-[90dvh] overflow-x-hidden overflow-y-auto border-b border-white/10 bg-[#142847] px-4 py-3 text-white shadow-lg shadow-[#142847]/10 md:px-6 md:py-3 lg:max-h-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
@@ -72,13 +94,16 @@ export default function Header({
 
         <button type="button" ref={menuButton} aria-controls="madarik-navigation"
           aria-expanded={menuOpen} onClick={toggleMenu}
-          className="min-h-11 shrink-0 rounded-lg border border-[#D2DCEA] px-3 text-sm lg:hidden">
+          className="min-h-11 shrink-0 rounded-xl border border-white/25 px-4 text-sm font-bold transition-colors hover:bg-white/10 lg:hidden">
           {menuOpen ? "إغلاق القائمة" : "القائمة"}
         </button>
         <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-4">
           <div>
             <input
-              type="text"
+              type="search"
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.target.value)}
+              onKeyDown={handleSearchKeyDown}
               placeholder="ابحث عن مادة أو درس"
               aria-label="ابحث عن مادة أو درس"
               className="bg-white text-[#1E293B] placeholder:text-[#52647A] w-40 rounded-lg border border-[#D2DCEA] p-2 text-sm xl:w-56"
@@ -116,11 +141,11 @@ export default function Header({
         onClick={(event) => {
           if (event.target.closest("a")) setMenuOpen(false);
         }}
-        className={`${menuOpen ? "grid" : "hidden"} mt-2 max-h-[65dvh] grid-cols-2 gap-1 overflow-y-auto p-1 text-sm sm:grid-cols-3 md:grid-cols-4 lg:grid lg:max-h-none lg:grid-cols-9 lg:overflow-visible lg:text-xs`}
+        className={`${menuOpen ? "grid" : "hidden"} mt-3 max-h-[65dvh] grid-cols-2 gap-1.5 overflow-y-auto rounded-2xl border border-white/10 bg-white/5 p-2 text-sm sm:grid-cols-3 md:grid-cols-4 lg:grid lg:max-h-none lg:grid-cols-8 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:text-xs`}
       >
-        {pages.map(({ path, label }) => {
+        {pages.filter(({ path }) => isAdmin || path !== "/react/admin-dashboard").map(({ path, label }) => {
           const current = path === currentPage?.path;
-          const classes = "flex min-h-11 items-center justify-center rounded-lg px-2 py-1 text-center break-words hover:bg-[#1D46AD] aria-[current=page]:bg-[#EAF1FF] aria-[current=page]:text-[#2459DB] lg:min-h-7";
+          const classes = "flex min-h-11 items-center justify-center rounded-xl px-2 py-2 text-center font-medium leading-relaxed break-words transition-colors hover:bg-white/10 aria-[current=page]:bg-[#EAF1FF] aria-[current=page]:font-bold aria-[current=page]:text-[#2459DB] lg:min-h-8 lg:rounded-lg lg:px-1";
           return renderLink(path, label, classes, current);
         })}
       </nav>

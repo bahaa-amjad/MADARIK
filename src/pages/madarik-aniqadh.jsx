@@ -264,8 +264,12 @@ function RescueContent({ options }) {
     const [startingData] = useState(() => readStartingData(options));
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-8 pt-24 text-[#142847] sm:px-6 md:pt-44">
-            <h1 className="sr-only">مَدارك إنقاذ</h1>
+        <main dir="rtl" className="madarik-page">
+            <header className="mb-5">
+                <p className="text-sm font-bold text-[#2459DB]">ابدأ من الأساس</p>
+                <h1 className="mt-1">مَدارك إنقاذ</h1>
+                <p className="mt-2 text-sm leading-relaxed text-[#52647A]">اختبر المهارات، حدّد الفجوات، ثم اتبع خطوات مراجعة مناسبة.</p>
+            </header>
             <RescueHero />
             <RescueStages />
             <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">

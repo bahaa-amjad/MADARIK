@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 
 const subjects = [
@@ -92,7 +92,7 @@ const kindNames = {
   studio: "مختبر مَدارك",
 };
 
-const eyebrowClass = "mb-2 text-[11px] font-extrabold text-[#2459DB]";
+const eyebrowClass = "mb-2 text-[12px] font-extrabold text-[#2459DB]";
 
 function SearchFilters({ filter, onFilter }) {
   return (
@@ -101,7 +101,7 @@ function SearchFilters({ filter, onFilter }) {
         <button
           key={subject}
           type="button"
-          className="cursor-pointer rounded-full border border-[#dce4ef] bg-white px-[11px] py-2 text-[11px] font-bold text-slate-500 transition hover:border-[#9ab7ee] hover:text-[#2459DB] aria-pressed:border-[#9ab7ee] aria-pressed:bg-[#EAF1FF] aria-pressed:text-[#2459DB] sm:px-3.5 sm:py-[9px]"
+          className="cursor-pointer rounded-full border border-[#dce4ef] bg-white px-[11px] py-2 text-[12px] font-bold text-slate-500 transition hover:border-[#9ab7ee] hover:text-[#2459DB] aria-pressed:border-[#9ab7ee] aria-pressed:bg-[#EAF1FF] aria-pressed:text-[#2459DB] sm:px-3.5 sm:py-[9px]"
           aria-pressed={filter === subject}
           onClick={() => onFilter(subject)}
         >
@@ -117,12 +117,12 @@ function SearchResults({ results, onSelect }) {
     <>
       <div className="flex items-center justify-between border-t border-[#e7edf5] pt-3.5 pb-2.5">
         <strong className="text-xs">نتائج البحث</strong>
-        <span className="text-[10px] text-slate-500" aria-live="polite">{results.length} نتيجة</span>
+        <span className="text-[12px] text-slate-500" aria-live="polite">{results.length} نتيجة</span>
       </div>
       {results.length === 0 ? (
         <div className="rounded-[15px] border border-dashed border-[#b9cae6] bg-[#EAF1FF] px-[17px] py-[30px] text-center leading-loose">
           <strong className="block text-sm">لا توجد نتائج مطابقة</strong>
-          <p className="mt-[5px] text-[11px] text-slate-500">
+          <p className="mt-[5px] text-[12px] text-slate-500">
             جرّب اسم مادة أو وحدة أخرى. البحث هنا ضمن فهرس المحتوى التجريبي فقط.
           </p>
         </div>
@@ -138,13 +138,13 @@ function SearchResults({ results, onSelect }) {
               {item.kind === "unit" ? "▤" : "⌕"}
             </span>
             <span className="min-w-0 flex-1">
-              <strong className="block [overflow-wrap:anywhere] text-xs sm:text-[13px]">{item.title}</strong>
-              <span className="mt-[5px] block text-[11px] leading-relaxed text-slate-500">{item.subject} · {item.detail}</span>
+              <strong className="block [overflow-wrap:anywhere] text-base font-bold sm:text-lg">{item.title}</strong>
+              <span className="mt-1 block text-sm leading-relaxed text-slate-600">{item.subject} · {item.detail}</span>
             </span>
-            <span className="hidden shrink-0 rounded-[7px] bg-[#f1f4f8] px-[9px] py-1.5 text-[10px] text-slate-500 sm:inline">
+            <span className="hidden shrink-0 rounded-[7px] bg-[#f1f4f8] px-[9px] py-1.5 text-[12px] text-slate-500 sm:inline">
               {kindNames[item.kind]}
             </span>
-            <span className="shrink-0 text-[11px] font-extrabold text-[#2459DB]">عرض ←</span>
+            <span className="shrink-0 text-[12px] font-extrabold text-[#2459DB]">عرض ←</span>
           </button>
         ))
       )}
@@ -168,7 +168,7 @@ function ResultDialog({ result, onClose }) {
         <h2 id="curriculum-result-title" className="mb-[9px] text-[19px] font-bold">{result.title}</h2>
         <p className="text-xs leading-[1.9] text-slate-500">المادة: {result.subject}</p>
         <p className="text-xs leading-[1.9] text-slate-500">{result.detail}</p>
-        <button type="button" autoFocus onClick={onClose} className="mt-3 cursor-pointer rounded-[9px] bg-[#EAF1FF] px-4 py-2.5 text-[11px] font-extrabold text-[#2459DB] hover:bg-blue-100">
+        <button type="button" autoFocus onClick={onClose} className="mt-3 cursor-pointer rounded-[9px] bg-[#EAF1FF] px-4 py-2.5 text-[12px] font-extrabold text-[#2459DB] hover:bg-blue-100">
           إغلاق
         </button>
       </div>
@@ -178,8 +178,13 @@ function ResultDialog({ result, onClose }) {
 
 export default function CurriculumSearch() {
   const [searchParams] = useSearchParams();
-  const [query, setQuery] = useState(() => searchParams.get("q") || "");
+  const incomingQuery = searchParams.get("q") || "";
+  const [query, setQuery] = useState(incomingQuery);
   const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    setQuery(incomingQuery);
+  }, [incomingQuery]);
   const [selectedResult, setSelectedResult] = useState(null);
 
   const results = useMemo(() => {
@@ -207,12 +212,12 @@ export default function CurriculumSearch() {
   }
 
   return (
-    <main dir="rtl" className="min-h-screen bg-[#E8EDF6] px-4 pt-24 pb-8 font-[Arial,sans-serif] text-[#142847] sm:px-7 lg:pt-40">
+    <main dir="rtl" className="madarik-page">
       <div className="mx-auto max-w-[1120px]">
         <header className="mb-5">
           <div className={eyebrowClass}>التعلّم / البحث</div>
           <h1 className="mb-2 text-[22px] font-black sm:text-[25px]">البحث داخل المنهاج</h1>
-          <p className="text-xs leading-[1.9] text-slate-500">
+          <p className="text-base leading-relaxed text-slate-600">
             ابحث في أسماء المواد والوحدات والأدوات المتوفرة في النموذج الأولي.
           </p>
         </header>
@@ -228,12 +233,12 @@ export default function CurriculumSearch() {
               placeholder="ابحث عن التكامل، المشتقة، فيزياء، الملخصات..."
               aria-label="بحث داخل المنهاج"
             />
-            <button type="button" onClick={clearSearch} className="shrink-0 cursor-pointer rounded-lg bg-[#EAF1FF] px-[13px] py-2 text-[11px] font-extrabold text-[#2459DB] hover:bg-blue-100">
+            <button type="button" onClick={clearSearch} className="shrink-0 cursor-pointer rounded-lg bg-[#EAF1FF] px-[13px] py-2 text-[12px] font-extrabold text-[#2459DB] hover:bg-blue-100">
               مسح
             </button>
           </div>
 
-          <p className="mt-3 mb-[18px] text-[11px] leading-[1.9] text-slate-500">
+          <p className="mt-3 mb-[18px] text-[12px] leading-[1.9] text-slate-500">
             نتائج من العناوين المفهرسة فقط؛ لا يوجد بحث بالذكاء الاصطناعي أو في محتويات الملفات بعد.
           </p>
           <SearchFilters filter={filter} onFilter={setFilter} />

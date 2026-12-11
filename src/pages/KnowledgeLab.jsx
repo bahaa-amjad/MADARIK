@@ -26,13 +26,13 @@ function readStudioData() {
 }
 
 function LabBanner({ onStart }) {
-  const actionClass = "rounded-[10px] px-4 py-2.5 text-[11px] font-extrabold";
+  const actionClass = "rounded-[10px] px-4 py-2.5 text-[12px] font-extrabold";
 
   return (
     <section className="relative flex min-h-[225px] items-center justify-between gap-[15px] overflow-hidden rounded-[20px] bg-linear-[120deg] from-[#142847] via-[#2459DB] via-65% to-[#2d8cbb] p-[23px] text-white sm:min-h-52 sm:px-[34px] sm:py-[29px]">
       <div aria-hidden="true" className="pointer-events-none absolute -top-[140px] -left-[125px] size-80 rounded-full border-[48px] border-white/5" />
       <div className="relative min-w-0">
-        <span className="text-[10px] font-black tracking-[3px] text-[#9de9ed]">MA D A R E K • STUDIO</span>
+        <span className="text-[12px] font-black tracking-[3px] text-[#9de9ed]">MA D A R E K • STUDIO</span>
         <h2 className="my-2 text-[21px] font-black sm:text-[26px]">تعلّم بطريقة ما جرّبتها قبل ✨</h2>
         <p className="max-w-[610px] text-xs leading-loose text-[#d9e8ff]">
           سبع تجارب للتفكير، والتفسير، واتخاذ القرار.
@@ -57,7 +57,7 @@ function LabBanner({ onStart }) {
 
 function LabStats({ completed, total, questions }) {
   const stats = [
-    { label: "أدوات جرّبتها", value: completed + " / " + studioCatalog.length },
+    { label: "أدوات جرّبتها", value: completed },
     { label: "محاولات وتجارب محفوظة", value: total },
     { label: "أسئلة من إنشائك", value: questions },
   ];
@@ -66,8 +66,10 @@ function LabStats({ completed, total, questions }) {
     <section className="mt-[15px] mb-5 grid gap-3 sm:grid-cols-3">
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-center gap-3.5 rounded-[13px] border border-[#d9e1ed] bg-white px-[15px] py-[11px] sm:p-4">
-          <strong className="shrink-0 text-[23px] font-black text-[#2459DB]">{stat.value}</strong>
-          <span className="text-[11px] text-slate-500">{stat.label}</span>
+          <strong className="shrink-0 text-2xl font-black text-[#2459DB]">
+            {stat.label === "أدوات جرّبتها" ? <><bdi>{stat.value}</bdi> من <bdi>{studioCatalog.length}</bdi></> : <bdi dir="ltr">{stat.value}</bdi>}
+          </strong>
+          <span className="text-sm leading-relaxed text-slate-600">{stat.label}</span>
         </div>
       ))}
     </section>
@@ -82,12 +84,12 @@ function LabTools({ countFor, onSelect }) {
           key={tool.id}
           type="button"
           onClick={() => onSelect(tool)}
-          className="flex min-h-[165px] w-full cursor-pointer flex-col items-start gap-2.5 rounded-[18px] border border-[#d9e1ed] bg-white p-[21px] text-right shadow-sm transition hover:-translate-y-1 hover:border-[#76a0ee] focus-visible:outline-3 focus-visible:outline-[#91b1ff] sm:min-h-[213px]"
+          className="flex min-h-[190px] w-full cursor-pointer flex-col items-start gap-3 rounded-[18px] border border-[#d9e1ed] bg-white p-5 text-right shadow-sm transition hover:-translate-y-1 hover:border-[#76a0ee] focus-visible:outline-3 focus-visible:outline-[#91b1ff] sm:min-h-[220px]"
         >
           <span className="grid size-[53px] place-items-center rounded-[15px] bg-[#EAF1FF] text-[26px]" aria-hidden="true">{tool.emoji}</span>
           <span className="font-black">{tool.title}</span>
-          <span className="min-h-11 text-xs leading-[1.8] text-slate-500">{tool.subtitle}</span>
-          <span className="mt-auto flex w-full justify-between gap-[7px] border-t border-[#e5eaf1] pt-[11px] text-[10px] text-[#2459DB]">
+          <span className="text-sm leading-relaxed text-slate-600">{tool.subtitle}</span>
+          <span className="mt-auto flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#e5eaf1] pt-3 text-sm font-semibold text-[#2459DB]">
             <span>{tool.tag}</span>
             <span>{countFor(tool.id)} تجربة <span aria-hidden="true">←</span></span>
           </span>
@@ -98,7 +100,7 @@ function LabTools({ countFor, onSelect }) {
 }
 
 function LabDialog({ tool, onClose, onLog }) {
-  const actionClass = "cursor-pointer rounded-[9px] px-4 py-[11px] text-[11px] font-extrabold";
+  const actionClass = "cursor-pointer rounded-[9px] px-4 py-[11px] text-[12px] font-extrabold";
 
   return (
     <div
@@ -176,10 +178,10 @@ export default function KnowledgeLab() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#E8EDF6] pt-16 font-[Arial,sans-serif] text-[#142847] lg:pt-32">
-      <main className="mx-auto max-w-[1160px] px-3.5 pt-[22px] pb-[45px] sm:px-5 sm:pt-[30px]">
+    <div dir="rtl" className="min-h-screen bg-[#E8EDF6] font-[Noto_Sans_Arabic,Arial,sans-serif] text-[#142847]">
+      <main className="madarik-page">
         <header className="mb-[19px]">
-          <div className="mb-2 text-[11px] font-extrabold text-[#2459DB]">مَدارك / مساحة الابتكار</div>
+          <div className="mb-2 text-[12px] font-extrabold text-[#2459DB]">مَدارك / مساحة الابتكار</div>
           <h1 className="mb-2 text-[25px] font-black">مختبر مَدارك</h1>
           <p className="text-xs leading-loose text-slate-500">
             تجارب تفاعلية مستقلة عن أدوات الدراسة التقليدية؛ اختر ما تريد تجربته.
@@ -190,7 +192,7 @@ export default function KnowledgeLab() {
         <LabStats completed={completed} total={total} questions={studioData.questions.length} />
         <LabTools countFor={studioCount} onSelect={setSelectedTool} />
 
-        <div className="mt-5 rounded-[13px] border border-[#d5e2f5] bg-[#EAF1FF] px-4 py-[13px] text-[11px] leading-loose text-[#52657e]">
+        <div className="mt-5 rounded-[13px] border border-[#d5e2f5] bg-[#EAF1FF] px-4 py-[13px] text-[12px] leading-loose text-[#52657e]">
           هذه أمثلة تعليمية صُممت لاختبار فكرة كل ميزة.
           لا توجد مشاركة عامة أو نموذج ذكاء اصطناعي متصل أو تقييم وزاري رسمي.
         </div>

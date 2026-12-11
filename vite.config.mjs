@@ -67,5 +67,5 @@ export default defineConfig({
       },
     },
   ],
-  server: { open: "/" },
+  server: { open: false },
 });

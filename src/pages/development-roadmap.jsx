@@ -61,8 +61,12 @@ export default function DevelopmentRoadmap() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
-      <h1 className="sr-only">خارطة تطوير مدارك</h1>
+    <main dir="rtl" className="madarik-page">
+      <header className="mb-5">
+        <p className="text-sm font-bold text-[#2459DB]">شاركنا أفكارك</p>
+        <h1 className="mt-1">خارطة تطوير مَدارك</h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#52647A]">استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية.</p>
+      </header>
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[

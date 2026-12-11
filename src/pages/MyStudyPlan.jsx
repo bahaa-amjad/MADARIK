@@ -47,7 +47,7 @@ function CourseList({ courses }) {
           <div className="rounded-[10px] bg-[#EAF1FF] p-3 text-xl" aria-hidden="true">{course.icon}</div>
           <div className="min-w-0 flex-1">
             <h3 className="break-words text-sm font-bold text-[#142847]">{course.name}</h3>
-            <p className="text-[11px] text-[#52647A]">{course.code} · {course.hours} ساعات</p>
+            <p className="text-[12px] text-[#52647A]">{course.code} · {course.hours} ساعات</p>
             <progress
               aria-label={"نسبة إنجاز " + course.name}
               className="mt-[9px] mb-[5px] block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-[#E8EDF6] [&::-moz-progress-bar]:bg-[#2459DB] [&::-webkit-progress-bar]:bg-[#E8EDF6] [&::-webkit-progress-value]:bg-[#2459DB]"
@@ -55,7 +55,7 @@ function CourseList({ courses }) {
               max={100}
               dir="ltr"
             />
-            <small className="text-[10px] text-[#52647A]">نسبة الإنجاز {course.progress}%</small>
+            <small className="text-[12px] text-[#52647A]">نسبة الإنجاز {course.progress}%</small>
           </div>
           <span className={badgeClass}>مسجلة</span>
         </div>
@@ -72,7 +72,7 @@ function WeeklyPlan({ days }) {
           <strong className="min-w-[65px] text-[13px] text-[#142847]">{item.day}</strong>
           <div className="flex flex-wrap gap-[7px]">
             {item.subjects.map((subject) => (
-              <span key={subject} className="rounded-[7px] bg-[#EAF1FF] px-2.5 py-1.5 text-[11px] text-[#2459DB]">{subject}</span>
+              <span key={subject} className="rounded-[7px] bg-[#EAF1FF] px-2.5 py-1.5 text-[12px] text-[#2459DB]">{subject}</span>
             ))}
           </div>
         </div>
@@ -90,7 +90,7 @@ function TaskList({ tasks, completed, onToggle }) {
             <input type="checkbox" checked={task.done} onChange={() => onToggle(task.id)} className="accent-[#2459DB]" />
             <span className={task.done ? "text-[#52647A] line-through" : ""}>{task.name}</span>
           </label>
-          <span className={"shrink-0 rounded-md px-2 py-[5px] text-[10px] " +
+          <span className={"shrink-0 rounded-md px-2 py-[5px] text-[12px] " +
             (task.done ? "bg-[#EAF1FF] text-[#2459DB]" : "bg-[#FFF3E6] text-[#92400E]")}>
             {task.done ? "مكتملة" : "قيد الإنجاز"}
           </span>
@@ -162,9 +162,9 @@ export default function MyStudyPlan() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#E8EDF6] pt-16 text-[#1E293B] lg:pt-32" dir="rtl">
-      <main id="study-plan" className="scroll-mt-36 p-[15px] min-[701px]:p-[30px]">
-        <header className="mb-7 flex flex-wrap items-center justify-between gap-[15px]">
+    <div className="min-h-screen bg-[#E8EDF6] text-[#1E293B]" dir="rtl">
+      <main id="study-plan" className="madarik-page scroll-mt-36">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D2DCEA] bg-white p-5 shadow-sm sm:p-6">
           <div>
             <h1 className="text-[22px] font-bold text-[#142847] min-[701px]:text-[28px]">خطتي الدراسية</h1>
             <p className="text-sm text-[#52647A]">نظّم وقتك، تابع مهامك، وحقق أهدافك الدراسية.</p>
