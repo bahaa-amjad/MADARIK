@@ -164,13 +164,7 @@ export default function MyStudyPlan() {
   return (
     <div className="min-h-screen bg-[#E8EDF6] pt-16 text-[#1E293B] lg:pt-32" dir="rtl">
       <main id="study-plan" className="scroll-mt-36 p-[15px] min-[701px]:p-[30px]">
-        <header className="mb-7 flex flex-wrap items-center justify-between gap-[15px]">
-          <div>
-            <h1 className="text-[22px] font-bold text-[#142847] min-[701px]:text-[28px]">خطتي الدراسية</h1>
-            <p className="text-sm text-[#52647A]">نظّم وقتك، تابع مهامك، وحقق أهدافك الدراسية.</p>
-          </div>
-          <div className="rounded-[10px] border border-[#D2DCEA] bg-white px-[18px] py-3 text-[13px]">📅 الفصل الدراسي الأول 2026</div>
-        </header>
+        <h1 className="sr-only">خطتي الدراسية</h1>
 
         <PlanStats courses={courses} completed={completed} taskCount={tasks.length} />
 
