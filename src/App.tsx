@@ -1,4 +1,8 @@
 import {
+  useEffect,
+  useState,
+} from "react";
+import {
   BrowserRouter,
   Route,
   Routes,
@@ -6,6 +10,10 @@ import {
   Navigate,
   Link,
 } from "react-router";
+import {
+  isAdminAuthenticated,
+  subscribeToAdminAuth,
+} from "./auth/adminAuth.js";
 import Subjects from "./pages/Subjects";
 import SmartAssistant from "./pages/SmartAssistant";
 import Challenges from "./pages/Challenges";
@@ -28,6 +36,9 @@ import CurriculumSearch from "./pages/CurriculumSearch.jsx";
 
 function PageRoutes() {
   const { pathname, search, hash } = useLocation();
+  const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated);
+
+  useEffect(() => subscribeToAdminAuth(setIsAdmin), []);
 
   return (
     <>
@@ -35,6 +46,7 @@ function PageRoutes() {
         <Header
           pathname={pathname}
           basePath={import.meta.env.BASE_URL.slice(0, -1)}
+          isAdmin={isAdmin}
           renderLink={(
             path: string,
             label: string,
@@ -68,7 +80,16 @@ function PageRoutes() {
         <Route path="/react/saved-items" element={<SavedItemsPage />} />
         <Route path="/react/madarik-aniqadh" element={<RescuePage />} />
         <Route path="/react/personal-profile" element={<ProfilePage />} />
-        <Route path="/react/admin-dashboard" element={<AdminDashboard />} />
+        <Route
+          path="/react/admin-dashboard"
+          element={
+            isAdmin ? (
+              <AdminDashboard />
+            ) : (
+              <Navigate to="/react/personal-profile" replace />
+            )
+          }
+        />
         <Route path="/react/level-analysis" element={<LevelAnalysis />} />
         <Route path="/react/notifications" element={<Notifications />} />
         <Route path="/react/sponsorships" element={<Sponsorships />} />

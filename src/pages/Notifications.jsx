@@ -189,13 +189,18 @@ function Notifications() {
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css" />
-      <main className="mr-0 pt-36 px-6 pb-6">
+      <main dir="rtl" className="madarik-page">
+        <header className="mb-5">
+          <p className="text-sm font-bold text-[#2459DB]">مركز المتابعة</p>
+          <h1 className="mt-1">الإشعارات</h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#52647A]">راجع المستجدات وصفِّ التنبيهات حسب حالتها.</p>
+        </header>
         <div dir="rtl" className="m-4 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           <section className="flex items-center gap-2 rounded-[15px] bg-white bg-[linear-gradient(#EAF1FF,#FFFFFF)] p-3 sm:col-span-3 lg:col-span-2">
             <p className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[white] text-[#FF0000]">🔔</p>
             <div>
               <strong className="m-1 block p-1 text-[17px]">مركز المتابعة بدون إزعاج</strong>
-              <p className="m-1 p-1 text-[11px] text-gray-500">صفِّ الإشعارات حسب حالتها، وتعامل مع المهم فقط بدل تراكم التنبيهات.</p>
+              <p className="m-1 p-1 text-[12px] text-gray-500">صفِّ الإشعارات حسب حالتها، وتعامل مع المهم فقط بدل تراكم التنبيهات.</p>
             </div>
           </section>
 
@@ -203,29 +208,32 @@ function Notifications() {
             <section key={metric.label} className="flex min-w-0 items-center justify-center rounded-[15px] bg-white p-3">
               <div className="text-center">
                 <strong className="m-1 block p-1 text-[23px] font-bold">{metric.value}</strong>
-                <p className="m-1 p-1 text-[11px] text-gray-500">{metric.label}</p>
+                <p className="m-1 p-1 text-[12px] text-gray-500">{metric.label}</p>
               </div>
             </section>
           ))}
         </div>
 
         {/* القسم الثاني */}
-        <div dir="rtl" className="m-4 flex flex-wrap items-stretch gap-2">
+        <div dir="rtl" className="m-4 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap">
           {/* المربع الأول */}
-          <section className="flex min-w-[280px] flex-[2] flex-col gap-2 rounded-[15px] bg-[white] p-3">
+          <section className="flex w-full min-w-0 flex-col gap-2 rounded-[15px] bg-[white] p-3 sm:min-w-[280px] sm:flex-[2] sm:w-auto">
             <div className="w-full">
-              <div className="mb-5 flex items-center justify-between">
-                <strong className="m-1 block p-1 text-[17px]">خطوات استخدام الصفحة</strong>
-                <span className="rounded-[5px] bg-gray-300 px-2 py-1 text-[12px] font-bold text-gray-700">{completedCount} / {notificationSteps.length} خطوة</span>
-              </div>
-              <p className="m-1 p-1 text-[11px] text-gray-500">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
-
-              {notificationSteps.map((step, index) => (
-                <label key={step} className="m-2 flex cursor-pointer items-center gap-2 rounded-[10px] bg-[#EAF1FF] p-2">
-                  <input type="checkbox" checked={completedSteps[index]} onChange={(event) => setStepCompleted(index, event.currentTarget.checked)} className="peer" />
-                  <span className="text-[12px] text-black peer-checked:line-through peer-checked:text-gray-400">{step}</span>
-                </label>
-              ))}
+              <section className="compact-disclosure">
+                <h2 className="flex flex-wrap items-center justify-between gap-2 rounded-lg p-1 font-bold ">
+                  <span>خطوات استخدام الصفحة</span>
+                  <span dir="rtl" className="step-counter"><bdi>{completedCount}</bdi> من <bdi>{notificationSteps.length}</bdi> خطوات</span>
+                </h2>
+                <div className="mt-2">
+                  <p className="mb-2 text-sm text-gray-600">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
+                  {notificationSteps.map((step, index) => (
+                    <label key={step} className="mb-2 flex cursor-pointer items-center gap-2 rounded-[10px] bg-[#EAF1FF] p-2">
+                      <input type="checkbox" checked={completedSteps[index]} onChange={(event) => setStepCompleted(index, event.currentTarget.checked)} className="peer" />
+                      <span className="text-sm text-black peer-checked:line-through peer-checked:text-gray-400">{step}</span>
+                    </label>
+                  ))}
+                </div>
+              </section>
             </div>
 
             <div className="flex">
@@ -252,25 +260,25 @@ function Notifications() {
           </section>
 
           {/* المربع الثاني */}
-          <section className="flex min-w-[250px] flex-1 flex-col justify-between gap-3 rounded-[15px] border border-gray-200 bg-white p-4">
-            <div>
-              <strong className="block text-[15px] text-gray-800">هدفي في هذا القسم</strong>
-              <p className="mt-1 text-[12px] text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
-            </div>
+          <section className="compact-disclosure flex w-full min-w-0 flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4 sm:min-w-[250px] sm:flex-1 sm:w-auto">
+            <h2 className="font-bold ">هدفي في هذا القسم</h2>
+            <div className="mt-2">
+              <p className="text-sm text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
 
             {/*  الهدف الاسبوعي  */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="goal" className="text-[12px] font-bold text-gray-700">هدفي لهذا الأسبوع</label>
-              <input id="goal" type="text" placeholder="اكتب هدفك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black" />
+            <div className="flex flex-col gap-1 p-1">
+              <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
+              <input id="goal" type="text" placeholder="اكتب هدفك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
             </div>
 
             {/* ملاحظاتي */}
             <div className="flex flex-col gap-1">
-              <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700">ملاحظاتي</label>
+              <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
               <textarea id="notes" rows={3} placeholder="اكتب ملاحظاتك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
             </div>
 
-            <p className="text-[11px] text-gray-500">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+              <p className="mt-2 text-sm text-gray-600">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+            </div>
           </section>
         </div>
 
@@ -280,15 +288,15 @@ function Notifications() {
             <div className="flex items-center justify-between gap-2">
               <strong className="block p-1 text-[16px]">آخر التنبيهات</strong>
               <div className="flex translate-x-2 items-center gap-2">
-                <button type="button" onClick={handleMarkAllAsRead} disabled={isLoading || bulkAction !== null || unreadCount === 0} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[5px] border border-gray-100 bg-white px-2.5 text-[11px] font-bold leading-none text-black disabled:cursor-not-allowed disabled:opacity-50">{bulkAction === "mark-read" ? "جارٍ التعليم..." : "تعليم الكل كمقروء"}</button>
-                <button type="button" onClick={handleDeleteAllNotifications} disabled={isLoading || bulkAction !== null || notifications.length === 0} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[5px] bg-red-200 px-2.5 text-[11px] font-bold leading-none text-gray-700 disabled:cursor-not-allowed disabled:opacity-50">{bulkAction === "delete" ? "جارٍ المسح..." : "مسح الكل"}</button>
+                <button type="button" onClick={handleMarkAllAsRead} disabled={isLoading || bulkAction !== null || unreadCount === 0} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[5px] border border-gray-100 bg-white px-2.5 text-[12px] font-bold leading-none text-black disabled:cursor-not-allowed disabled:opacity-50">{bulkAction === "mark-read" ? "جارٍ التعليم..." : "تعليم الكل كمقروء"}</button>
+                <button type="button" onClick={handleDeleteAllNotifications} disabled={isLoading || bulkAction !== null || notifications.length === 0} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[5px] bg-red-200 px-2.5 text-[12px] font-bold leading-none text-gray-700 disabled:cursor-not-allowed disabled:opacity-50">{bulkAction === "delete" ? "جارٍ المسح..." : "مسح الكل"}</button>
               </div>
             </div>
 
             {deletedNotifications.length > 0 && (
               <div role="status" className="mt-3 flex items-center justify-between gap-3 rounded-[8px] bg-emerald-50 p-3 text-[12px] text-emerald-800">
                 <span>إشعارات محذوفة: {deletedNotifications.length}</span>
-                <button type="button" onClick={handleRestoreDeletedNotifications} disabled={bulkAction !== null} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[6px] bg-white px-2.5 text-[11px] font-bold leading-none text-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">
+                <button type="button" onClick={handleRestoreDeletedNotifications} disabled={bulkAction !== null} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-[6px] bg-white px-2.5 text-[12px] font-bold leading-none text-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">
                   {bulkAction === "restore" ? "جارٍ الاستعادة..." : "استعادة الكل"}
                 </button>
               </div>
@@ -309,9 +317,9 @@ function Notifications() {
                     <div>
                       <strong className={`block text-[13px] ${notification.isRead ? "font-normal text-gray-500" : "font-bold text-black"}`}>{notification.title}</strong>
                       <p className="mt-1 text-[12px] text-gray-500">{notification.message}</p>
-                      <span className="mt-1 block text-[10px] text-gray-400">{notification.isRead ? "مقروء" : "غير مقروء"}</span>
+                      <span className="mt-1 block text-[12px] text-gray-400">{notification.isRead ? "مقروء" : "غير مقروء"}</span>
                     </div>
-                    <button type="button" data-notification-id={notification.id} onClick={handleToggleNotificationRead} disabled={bulkAction !== null} className="shrink-0 rounded-[7px] border border-gray-200 bg-white px-3 py-2 text-[11px] font-bold text-[#2459DB] disabled:cursor-not-allowed disabled:opacity-50">
+                    <button type="button" data-notification-id={notification.id} onClick={handleToggleNotificationRead} disabled={bulkAction !== null} className="shrink-0 rounded-[7px] border border-gray-200 bg-white px-3 py-2 text-[12px] font-bold text-[#2459DB] disabled:cursor-not-allowed disabled:opacity-50">
                       {notification.isRead ? "تعليم كغير مقروء" : "تعليم كمقروء"}
                     </button>
                   </article>

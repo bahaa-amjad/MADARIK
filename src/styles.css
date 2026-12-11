@@ -1,0 +1,799 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --madarik-navy: #142847;
+  --madarik-blue: #2459db;
+  --madarik-page: #e8edf6;
+  --madarik-white: #ffffff;
+  --madarik-muted: #52647a;
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+  color: var(--madarik-navy);
+  background: var(--madarik-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  background: var(--madarik-page);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--madarik-page);
+  color: var(--madarik-navy);
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--madarik-blue);
+  outline-offset: 2px;
+}
+
+main {
+  scroll-margin-top: 11rem;
+  font-family: "Noto Sans Arabic", Arial, sans-serif !important;
+}
+
+main.madarik-page {
+  width: 100%;
+  max-width: 112rem;
+  min-height: calc(100vh - 5rem);
+  margin-inline: auto !important;
+  padding: 7.5rem clamp(1rem, 2.5vw, 3rem) 3rem !important;
+  color: var(--madarik-navy);
+  overflow-x: clip;
+}
+
+main.madarik-page > :is(div, section) {
+  min-width: 0;
+}
+
+main.madarik-page :is(.max-w-7xl, .max-w-\[1120px\], .max-w-\[1600px\]) {
+  width: 100%;
+  max-width: none;
+}
+
+main.madarik-page :is(button, a, input, select, textarea) {
+  font-size: max(0.875rem, 1em);
+}
+
+main.madarik-page :is(p, label, td, th) {
+  overflow-wrap: anywhere;
+}
+
+main.madarik-page h6,
+main.madarik-page label {
+  font-size: max(0.875rem, 1em);
+}
+
+main.madarik-page h1:not(.sr-only) {
+  font-size: clamp(1.625rem, 1.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+main.madarik-page :is(section, article)[class~="bg-white"],
+main.madarik-page :is(section, article)[class~="bg-[white]"] {
+  border-color: rgb(20 40 71 / 12%);
+  border-radius: 1rem;
+  box-shadow: 0 5px 18px rgb(20 40 71 / 5%);
+}
+
+main p {
+  font-size: max(0.75rem, 1em);
+}
+
+main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  border-color: rgb(20 40 71 / 18%);
+  border-radius: 0.75rem;
+  color: var(--madarik-navy);
+  line-height: 1.5;
+}
+
+main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) {
+  min-height: 2.75rem;
+}
+
+main textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+main :is(input, select, textarea):focus {
+  border-color: var(--madarik-blue);
+  box-shadow: 0 0 0 3px rgb(36 89 219 / 12%);
+  outline: none;
+}
+
+main button:disabled {
+  cursor: not-allowed;
+}
+
+main table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-color: rgb(20 40 71 / 12%);
+  overflow: hidden;
+}
+
+main table thead {
+  background-color: var(--madarik-page);
+  color: var(--madarik-navy);
+}
+
+main table :is(th, td) {
+  padding: 0.75rem 1rem;
+  border-color: rgb(20 40 71 / 10%);
+  text-align: start;
+  vertical-align: middle;
+}
+
+main table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+main table tbody tr:hover {
+  background-color: rgb(36 89 219 / 5%);
+}
+
+main.madarik-page > header {
+  border: 1px solid rgb(20 40 71 / 12%);
+  border-radius: 1.25rem;
+  background: var(--madarik-white);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: 0 8px 24px rgb(20 40 71 / 5%);
+}
+
+.home-page > div.flex.flex-wrap.gap-2 > section {
+  border: 1px solid rgb(20 40 71 / 12%);
+  background: var(--madarik-white) !important;
+  box-shadow: 0 5px 18px rgb(20 40 71 / 5%);
+}
+
+.home-page > div.flex.flex-wrap.gap-2 > section :is(h3, p) {
+  color: var(--madarik-navy) !important;
+}
+
+.home-page > div.flex.flex-wrap.gap-2 > section p {
+  color: var(--madarik-muted) !important;
+}
+
+.home-page > section:nth-of-type(6) > div {
+  border-color: rgb(20 40 71 / 12%);
+  background: var(--madarik-white) !important;
+}
+
+@media (min-width: 768px) {
+  main.madarik-page {
+    padding-top: 10.5rem !important;
+  }
+}
+
+.home-page {
+  width: min(100%, 112rem);
+  margin-inline: auto !important;
+  padding: 10rem clamp(1rem, 3vw, 2rem) 3rem !important;
+  color: var(--madarik-navy);
+}
+
+.home-page > section {
+  margin: 0 0 1rem !important;
+  gap: 1.5rem;
+  border: 1px solid rgb(20 40 71 / 12%);
+  border-radius: 1.25rem !important;
+  background: var(--madarik-white) !important;
+  padding: clamp(1rem, 2.5vw, 1.75rem) !important;
+  box-shadow: 0 6px 20px rgb(20 40 71 / 5%);
+}
+
+.home-page > section:nth-of-type(2),
+.home-page > section:nth-of-type(5) {
+  border-color: var(--madarik-navy);
+  background: var(--madarik-navy) !important;
+  color: var(--madarik-white);
+}
+
+.home-page > section:nth-of-type(2) h3,
+.home-page > section:nth-of-type(2) p,
+.home-page > section:nth-of-type(5) strong,
+.home-page > section:nth-of-type(5) p {
+  color: var(--madarik-white) !important;
+}
+
+.home-page > section:nth-of-type(2) a,
+.home-page > section:nth-of-type(5) a {
+  background: var(--madarik-white) !important;
+  color: var(--madarik-navy) !important;
+}
+
+.home-page > section > a {
+  flex-shrink: 0;
+  border-radius: 0.75rem !important;
+  background: var(--madarik-blue) !important;
+  padding: 0.75rem 1rem !important;
+  color: var(--madarik-white) !important;
+  font-weight: 700;
+}
+
+.home-page > section > div > a {
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.home-page > section h3,
+.home-page > section strong {
+  color: var(--madarik-navy);
+  line-height: 1.45;
+}
+
+.home-page > section p {
+  color: var(--madarik-muted);
+  line-height: 1.7;
+}
+
+.home-page > div[dir="rtl"] > a,
+.home-page > div[dir="rtl"] > section {
+  border: 1px solid rgb(20 40 71 / 12%);
+  border-radius: 1rem;
+  box-shadow: 0 5px 18px rgb(20 40 71 / 5%);
+}
+
+.home-page > div[dir="rtl"] > a:hover {
+  border-color: var(--madarik-blue);
+  box-shadow: 0 8px 22px rgb(20 40 71 / 9%);
+  transform: translateY(-2px);
+}
+
+.home-page > div[dir="rtl"] > section {
+  background: var(--madarik-white);
+}
+
+.home-page > div[dir="rtl"] > section strong {
+  color: var(--madarik-navy) !important;
+}
+
+#header > header {
+  border-bottom-color: rgb(255 255 255 / 12%);
+  background: var(--madarik-navy) !important;
+  box-shadow: 0 8px 24px rgb(20 40 71 / 16%);
+}
+
+#madarik-navigation a {
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  color: rgb(255 255 255 / 88%);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+#madarik-navigation a:hover {
+  border-color: rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 9%);
+  color: var(--madarik-white);
+}
+
+#madarik-navigation a[aria-current="page"] {
+  border-color: rgb(255 255 255 / 16%);
+  background: var(--madarik-white);
+  color: var(--madarik-blue);
+}
+
+#header button {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  #header > header {
+    max-height: none;
+    overflow-y: clip;
+  }
+
+  #madarik-navigation {
+    row-gap: 0.25rem;
+  }
+
+  #madarik-navigation a {
+    min-height: 2rem;
+    padding-block: 0.35rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  #header > header {
+    max-height: 90dvh;
+  }
+
+  #madarik-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    scroll-margin-top: 7rem;
+  }
+
+  main :is(button, a) {
+    max-width: 100%;
+  }
+
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main table :is(th, td) {
+    padding: 0.7rem 0.8rem;
+  }
+
+  main.madarik-page,
+  .home-page {
+    padding-top: 7.25rem !important;
+  }
+
+  .home-page > section {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-page > section > a {
+    align-self: flex-start;
+  }
+
+  .home-page > div[dir="rtl"] > div {
+    flex-wrap: wrap;
+  }
+
+  .subjects-page [class~="gap-8"].items-center {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .subjects-page [class~="w-[180px]"] {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  main.madarik-page {
+    padding-top: 10.5rem !important;
+  }
+}
+
+.challenge-summary > div {
+  min-height: 6.5rem;
+}
+
+.challenge-summary > div:not(:first-child) > div {
+  align-items: center;
+}
+
+.challenge-grid {
+  grid-auto-rows: 1fr;
+}
+
+.challenge-card {
+  min-height: 17rem;
+}
+
+.challenge-card > div:last-child {
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.challenge-card h4,
+.challenge-card h6 {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.madarik-page section:has(input[type="checkbox"]) .mb-5.flex.items-center.justify-between {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.madarik-page section:has(input[type="checkbox"]) .mb-5.flex.items-center.justify-between > :first-child {
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.madarik-page section:has(input[type="checkbox"]) .mb-5.flex.items-center.justify-between > span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.madarik-page label:has(input[type="checkbox"]) {
+  min-height: 2.75rem;
+  align-items: center;
+  line-height: 1.55;
+}
+
+.madarik-page input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 1.125rem;
+  margin-top: 0;
+  accent-color: var(--madarik-blue);
+}
+
+.madarik-page label:has(input[type="checkbox"]) span {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.madarik-page .mx-auto.max-w-7xl,
+.madarik-page .mx-auto.max-w-\[1120px\],
+.madarik-page .mx-auto.max-w-\[1600px\] {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  main.madarik-page,
+  .home-page {
+    padding-inline: clamp(2rem, 2.5vw, 3rem) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .challenge-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .challenge-summary > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .challenge-summary > div:not(:first-child) {
+    min-width: 0;
+  }
+
+  .challenge-workspace > div {
+    width: 100%;
+  }
+
+  .challenge-card {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared typography and step-counter rules for all nav pages */
+main :is(h1, h2, h3, h4, h5, h6, p, span, strong, small, label, button, a, input, select, textarea, td, th) {
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+}
+
+main.madarik-page :is(h2, h3) {
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+main.madarik-page :is(h4, h5, h6) {
+  line-height: 1.5;
+}
+
+main.madarik-page :is(p, label, li) {
+  line-height: 1.6;
+}
+
+main.madarik-page small {
+  font-size: 0.8125rem;
+}
+
+main.madarik-page :is([class~="text-[12px]"], [class~="text-xs"]) {
+  line-height: 1.5;
+}
+
+.step-counter {
+  display: inline-block;
+  width: max-content;
+  flex: 0 0 auto;
+  border-radius: 0.5rem;
+  background: #f1f4f8;
+  padding: 0.25rem 0.75rem;
+  color: var(--madarik-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#madarik-navigation a {
+  font-size: 0.8125rem;
+}
+
+main.madarik-page :is(button, a)[class*="rounded"] {
+  min-height: 2.5rem;
+}
+
+main.madarik-page :is(button, a):hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+
+main.madarik-page > header {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem) !important;
+}
+
+main.madarik-page > header h1 {
+  margin-block: 0.25rem 0;
+}
+
+main.madarik-page > header p:last-child {
+  margin-top: 0.5rem;
+  color: var(--madarik-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.compact-disclosure {
+  min-width: 0;
+}
+
+.compact-disclosure > h2 {
+  margin: 0;
+  color: var(--madarik-navy);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.compact-disclosure > h2 .step-counter {
+  margin-inline-start: auto;
+}
+
+.madarik-page :is(.statistics, [class*="stat-card"]) :is(strong, h2) {
+  font-variant-numeric: tabular-nums;
+}
+
+.madarik-page bdi[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.madarik-page :is(h1, h2, h3, h4) + p {
+  margin-top: 0.5rem;
+}
+
+.madarik-page table :is(th, td) {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.madarik-page [role="dialog"] :is(h2, p) {
+  line-height: 1.65;
+}
+
+.home-page,
+main.madarik-page {
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 0.9375rem;
+}
+
+.home-page h1,
+main.madarik-page h1:not(.sr-only) {
+  font-size: clamp(1.625rem, 1.8vw, 1.75rem) !important;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.home-page :is(h2, h3),
+main.madarik-page :is(h2, h3) {
+  font-size: 1.125rem !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.home-page :is(h4, h5, h6),
+main.madarik-page :is(h4, h5, h6) {
+  font-size: 0.9375rem !important;
+  line-height: 1.5;
+}
+
+.home-page :is(p, span, strong, label, button, a, input, select, textarea, li),
+main.madarik-page :is(p, span, strong, label, button, a, input, select, textarea, li, td, th) {
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 0.9375rem !important;
+  line-height: 1.55;
+}
+
+.home-page small,
+main.madarik-page small,
+.home-page :is(.text-xs, [class~="text-[12px]"]),
+main.madarik-page :is(.text-xs, [class~="text-[12px]"]) {
+  font-size: 0.8125rem !important;
+}
+
+.home-page [class~="text-[13px]"],
+main.madarik-page [class~="text-[13px]"] {
+  font-size: 0.875rem !important;
+}
+
+.subjects-page .subjects-statistics strong {
+  font-size: 1.5rem !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.subjects-page .subjects-statistics p {
+  font-size: 0.8125rem !important;
+}
+
+.subjects-page .subjects-statistics bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.subjects-page section h3 {
+  font-size: 1.125rem !important;
+}
+
+.subjects-page section button {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .home-page :is(h2, h3),
+  main.madarik-page :is(h2, h3) {
+    font-size: 1.0625rem !important;
+  }
+
+  .home-page :is(p, span, strong, label, button, a, input, select, textarea, li),
+  main.madarik-page :is(p, span, strong, label, button, a, input, select, textarea, li, td, th) {
+    font-size: 0.875rem !important;
+  }
+
+  .home-page small,
+  main.madarik-page small,
+  .home-page :is(.text-xs, [class~="text-[12px]"]),
+  main.madarik-page :is(.text-xs, [class~="text-[12px]"]) {
+    font-size: 0.75rem !important;
+  }
+
+  main.madarik-page > header {
+    padding: 1rem;
+  }
+}
+
+.home-page,
+main.madarik-page {
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 0.9375rem;
+}
+
+.home-page h1,
+main.madarik-page h1:not(.sr-only) {
+  font-size: clamp(1.625rem, 1.8vw, 1.75rem) !important;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.home-page :is(h2, h3),
+main.madarik-page :is(h2, h3) {
+  font-size: 1.125rem !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.home-page :is(h4, h5, h6),
+main.madarik-page :is(h4, h5, h6) {
+  font-size: 0.9375rem !important;
+  line-height: 1.5;
+}
+
+.home-page :is(p, span, strong, label, button, a, input, select, textarea, li),
+main.madarik-page :is(p, span, strong, label, button, a, input, select, textarea, li, td, th) {
+  font-family: "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 0.9375rem !important;
+  line-height: 1.55;
+}
+
+.home-page small,
+main.madarik-page small,
+.home-page :is(.text-xs, [class~="text-[12px]"]),
+main.madarik-page :is(.text-xs, [class~="text-[12px]"]) {
+  font-size: 0.8125rem !important;
+}
+
+.home-page [class~="text-[13px]"],
+main.madarik-page [class~="text-[13px]"] {
+  font-size: 0.875rem !important;
+}
+
+.subjects-page .subjects-statistics strong {
+  font-size: 1.5rem !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.subjects-page .subjects-statistics p {
+  font-size: 0.8125rem !important;
+}
+
+.subjects-page .subjects-statistics bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.subjects-page section h3 {
+  font-size: 1.125rem !important;
+}
+
+.subjects-page section button {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .home-page :is(h2, h3),
+  main.madarik-page :is(h2, h3) {
+    font-size: 1.0625rem !important;
+  }
+
+  .home-page :is(p, span, strong, label, button, a, input, select, textarea, li),
+  main.madarik-page :is(p, span, strong, label, button, a, input, select, textarea, li, td, th) {
+    font-size: 0.875rem !important;
+  }
+
+  .home-page small,
+  main.madarik-page small,
+  .home-page :is(.text-xs, [class~="text-[12px]"]),
+  main.madarik-page :is(.text-xs, [class~="text-[12px]"]) {
+    font-size: 0.75rem !important;
+  }
+
+  main.madarik-page > header {
+    padding: 1rem;
+  }
+}

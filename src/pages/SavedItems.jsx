@@ -222,11 +222,12 @@ function ReviewTools({ bookmarks }) {
 
     return (
         <div className="mb-[18px] grid gap-[18px] min-[950px]:grid-cols-[1.25fr_1fr]">
-            <section className={cardClass + " p-4 sm:p-[22px]"}>
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h2 className="font-bold">خطوات استخدام الصفحة</h2>
-                    <span className="rounded-lg bg-[var(--saved-soft)] px-3 py-1.5 text-sm font-bold text-[color:var(--saved-muted)]">{completed} / {steps.length} خطوة</span>
-                </div>
+            <section className={"compact-disclosure " + cardClass + " p-4 sm:p-[22px]"}>
+                <h2 className="flex flex-wrap items-center justify-between gap-2 font-bold ">
+                    <span>خطوات استخدام الصفحة</span>
+                    <span dir="rtl" className="step-counter"><bdi>{completed}</bdi> من <bdi>{steps.length}</bdi> خطوات</span>
+                </h2>
+                <div className="mt-2">
                 <p className="mb-4 mt-1 text-sm leading-relaxed text-[color:var(--saved-muted)]">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
 
                 <ReviewChecklist checks={notes.checks} onToggle={toggleStep} />
@@ -246,17 +247,20 @@ function ReviewTools({ bookmarks }) {
                         <a href={subjectsUrl} className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--saved-line)] bg-[var(--saved-panel)] px-4 py-2 text-sm font-bold hover:underline">إضافة مصدر جديد</a>
                     </div>
                 </div>
+                </div>
             </section>
 
-            <section className={cardClass + " p-4 sm:p-[22px]"}>
-                <h2 className="font-bold">هدفي في هذا القسم</h2>
-                <p className="mb-5 mt-2 text-sm leading-relaxed text-[color:var(--saved-muted)]">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
+            <section className={"compact-disclosure " + cardClass + " p-4 sm:p-[22px]"}>
+                <h2 className="font-bold ">هدفي في هذا القسم</h2>
+                <div className="mt-2">
+                <p className="mb-3 text-sm leading-relaxed text-[color:var(--saved-muted)]">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
                 <label htmlFor="saved-goal" className="mb-1 block text-sm text-[color:var(--saved-muted)]">هدفي لهذا الأسبوع</label>
                 <input id="saved-goal" value={notes.goal} onChange={(event) => updateNotes("goal", event.target.value)} maxLength={130} placeholder="مثال: أراجع 3 عناصر" className={inputClass} />
 
                 <label htmlFor="saved-note" className="mb-1 mt-4 block text-sm text-[color:var(--saved-muted)]">ملاحظاتي</label>
                 <textarea id="saved-note" value={notes.note} onChange={(event) => updateNotes("note", event.target.value)} maxLength={600} rows={4} placeholder="اكتب ملاحظة قصيرة..." className={inputClass} />
                 <p className="mt-3 text-sm leading-relaxed text-[color:var(--saved-muted)]">الملاحظات شخصية وتجريبية، لا تظهر للطلاب الآخرين.</p>
+                </div>
             </section>
         </div>
     );
@@ -459,7 +463,7 @@ function SavedItems({ initialBookmarks, attempts, subjectNames }) {
 
     return (
         <>
-            <h1 className="sr-only">المحفوظات</h1>
+            <h1 className="text-2xl font-extrabold text-[color:var(--saved-ink)] sm:text-3xl">المحفوظات</h1>
             <ReviewOverview bookmarks={bookmarks} attempts={attempts} />
             <ReviewTools bookmarks={bookmarks} />
 
@@ -505,8 +509,12 @@ export default function SavedItemsPage() {
     const attempts = Array.isArray(data.attempts) ? data.attempts : [];
 
     return (
-        <main className="min-h-screen bg-[var(--saved-page)] pb-8 pt-24 text-[color:var(--saved-ink)] md:pt-44" style={{ ...(dark ? darkColors : lightColors), colorScheme: dark ? "dark" : "light" }}>
-            <div className="mx-auto max-w-[1600px] px-4 sm:px-8">
+        <main className="madarik-page min-h-screen bg-[var(--saved-page)] text-[color:var(--saved-ink)]" style={{ ...(dark ? darkColors : lightColors), colorScheme: dark ? "dark" : "light" }}>
+            <div className="mx-auto max-w-[1600px]">
+                <div className="mb-5">
+                    <p className="text-sm font-bold text-[color:var(--saved-accent)]">مراجعتك في مكان واحد</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[color:var(--saved-muted)]">اجمع مصادر الدراسة المهمة وارجع إليها وقت الحاجة.</p>
+                </div>
                 <SavedItems initialBookmarks={bookmarks} attempts={attempts} subjectNames={subjectNames} />
             </div>
         </main>

@@ -84,7 +84,12 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-[#E8EDF6] px-4 pb-8 pt-20 text-[#1E293B] md:px-6 md:pt-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#2459DB]">
+    <main dir="rtl" className="madarik-page">
+      <header className="mb-5">
+        <p className="text-sm font-bold text-[#2459DB]">مساحة المشرف</p>
+        <h1 className="mt-1">لوحة الإدارة</h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#52647A]">راجع المحتوى التجريبي، وابحث في العناصر وحالاتها.</p>
+      </header>
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { label: "إجمالي الأسئلة التجريبي", count: questionCount, id: "question-count" },

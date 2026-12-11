@@ -38,7 +38,7 @@ const activityItems = [
 ];
 
 const labMetrics = [
-  { value: "0 / 7", label: "أدوات تمت تجربتها" },
+  { value: "0 من 7", label: "أدوات تمت تجربتها" },
   { value: "0", label: "تجارب محفوظة" },
   { value: "0", label: "أسئلة أنشأتها" },
 ];
@@ -62,13 +62,18 @@ function LevelAnalysis() {
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css" />
-      <main ref={page} className="mr-0 pt-36 px-6 pb-6">
+      <main ref={page} dir="rtl" className="madarik-page">
+        <header className="mb-5">
+          <p className="text-sm font-bold text-[#2459DB]">متابعة التقدّم</p>
+          <h1 className="mt-1">تحليل المستوى</h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#52647A]">افهم ما أنجزته وما تتقنه بالاعتماد على محاولاتك الفعلية.</p>
+        </header>
         <div dir="rtl" className="m-4 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           <section className="flex items-center gap-2 rounded-[15px] bg-white bg-[linear-gradient(#EAF1FF,#FFFFFF)] p-3 sm:col-span-3 lg:col-span-2">
             <p className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[white] px-2 py-1 text-[#FF0000]">📈</p>
             <div>
               <strong className="m-1 block p-1 text-[17px]">اقرأ تقدمك بدل تخمينه</strong>
-              <p className="m-1 p-1 text-[11px] text-gray-500">قارن ما أنجزته بما أتقنته من الأسئلة. عدم وجود محاولات لا يعني أن المستوى ضعيف.</p>
+              <p className="m-1 p-1 text-[12px] text-gray-500">قارن ما أنجزته بما أتقنته من الأسئلة. عدم وجود محاولات لا يعني أن المستوى ضعيف.</p>
               <strong className="m-1 p-1 text-[12px] text-[#2459DB]">لا تُحسب النسب إلا من محاولاتك الفعلية.</strong>
             </div>
           </section>
@@ -77,30 +82,32 @@ function LevelAnalysis() {
             <section key={metric.label} className="flex min-w-0 items-center justify-center rounded-[15px] bg-white p-3">
               <div className="text-center">
                 <strong className="m-1 block p-1 text-[23px] font-bold">{metric.value}</strong>
-                <p className="m-1 p-1 text-[11px] text-gray-500">{metric.label}</p>
+                <p className="m-1 p-1 text-[12px] text-gray-500">{metric.label}</p>
               </div>
             </section>
           ))}
         </div>
 
         {/* القسم الثاني */}
-        <div dir="rtl" className="m-4 flex flex-wrap items-stretch gap-2">
+        <div dir="rtl" className="m-4 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap">
           {/* المربع الأول */}
-          <section className="flex min-w-[280px] flex-[2] flex-col gap-2 rounded-[15px] bg-[white] p-3">
+          <section className="flex w-full min-w-0 flex-col gap-2 rounded-[15px] bg-[white] p-3 sm:min-w-[280px] sm:flex-[2] sm:w-auto">
             <div className="w-full">
-              <div className="mb-5 flex items-center justify-between">
-                <strong className="m-1 block p-1 text-[17px]">خطوات استخدام الصفحة</strong>
-                <span className="rounded-[5px] bg-gray-300 px-2 py-1 text-[12px] font-bold text-gray-700">{completedCount} / {usageSteps.length} خطوة</span>
-              </div>
-
-              <p className="m-1 p-1 text-[11px] text-gray-500">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
-
-              {usageSteps.map((step, index) => (
-                <label key={step} className="m-2 flex cursor-pointer items-center gap-2 rounded-[10px] bg-[#EAF1FF] p-2">
-                  <input type="checkbox" checked={completedSteps[index]} onChange={(event) => setStepCompleted(index, event.currentTarget.checked)} className="peer" />
-                  <span className="text-[12px] text-black peer-checked:line-through peer-checked:text-gray-400">{step}</span>
-                </label>
-              ))}
+              <section className="compact-disclosure">
+                <h2 className="flex flex-wrap items-center justify-between gap-2 rounded-lg p-1 font-bold ">
+                  <span>خطوات استخدام الصفحة</span>
+                  <span dir="rtl" className="step-counter"><bdi>{completedCount}</bdi> من <bdi>{usageSteps.length}</bdi> خطوات</span>
+                </h2>
+                <div className="mt-2">
+                  <p className="mb-2 text-sm text-gray-600">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
+                  {usageSteps.map((step, index) => (
+                    <label key={step} className="mb-2 flex cursor-pointer items-center gap-2 rounded-[10px] bg-[#EAF1FF] p-2">
+                      <input type="checkbox" checked={completedSteps[index]} onChange={(event) => setStepCompleted(index, event.currentTarget.checked)} className="peer" />
+                      <span className="text-sm text-black peer-checked:line-through peer-checked:text-gray-400">{step}</span>
+                    </label>
+                  ))}
+                </div>
+              </section>
             </div>
 
             <div className="flex">
@@ -115,25 +122,25 @@ function LevelAnalysis() {
           </section>
 
           {/* المربع الثاني */}
-          <section className="flex min-w-[250px] flex-1 flex-col justify-between gap-3 rounded-[15px] border border-gray-200 bg-white p-4">
-            <div>
-              <strong className="block text-[15px] text-gray-800">هدفي في هذا القسم</strong>
-              <p className="mt-1 text-[12px] text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
-            </div>
+          <section className="compact-disclosure flex w-full min-w-0 flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4 sm:min-w-[250px] sm:flex-1 sm:w-auto">
+            <h2 className="font-bold ">هدفي في هذا القسم</h2>
+            <div className="mt-2">
+              <p className="text-sm text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
 
             {/*  الهدف الاسبوعي  */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="goal" className="text-[12px] font-bold text-gray-700">هدفي لهذا الأسبوع</label>
-              <input id="goal" type="text" placeholder="مثال : أراجع 3 مواد" className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black" />
+            <div className="flex flex-col gap-1 p-1">
+              <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
+              <input id="goal" type="text" placeholder="مثال : أراجع 3 مواد" className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
             </div>
 
             {/* ملاحظاتي */}
             <div className="flex flex-col gap-1">
-              <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700">ملاحظاتي</label>
+              <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
               <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
             </div>
 
-            <p className="text-[11px] text-gray-500">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+              <p className="mt-2 text-sm text-gray-600">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+            </div>
           </section>
         </div>
 
@@ -144,7 +151,7 @@ function LevelAnalysis() {
               <i data-lucide={metric.icon} className={`h-10 w-10 shrink-0 rounded-[10px] px-2 py-1 ${metric.iconClass}`}></i>
               <div>
                 <strong className="block text-[25px] leading-tight text-black">{metric.value}</strong>
-                <p className="mt-1 text-[11px] text-gray-500">{metric.label}</p>
+                <p className="mt-1 text-[12px] text-gray-500">{metric.label}</p>
               </div>
             </section>
           ))}
@@ -164,7 +171,7 @@ function LevelAnalysis() {
                 <div key={subject.name}>
                   <div className="mb-1.5 flex items-center justify-between">
                     <strong className="text-[12px]">{subject.name}</strong>
-                    <span className="text-[11px] text-gray-500">0% · لا توجد إجابات بعد · 0 مهمة</span>
+                    <span className="text-[12px] text-gray-500">0% · لا توجد إجابات بعد · 0 مهمة</span>
                   </div>
                   <div role="progressbar" aria-label={subject.ariaLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} className="h-3 w-full overflow-hidden rounded-full bg-gray-200">
                     <div className="h-full rounded-full bg-[#2459DB]" style={{ width: "0%" }}></div>
@@ -189,7 +196,7 @@ function LevelAnalysis() {
                     <p className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] ${item.iconClass}`}>{item.icon}</p>
                     <div>
                       <strong className="block text-[12px]">{item.label}</strong>
-                      <span className="text-[11px] text-gray-600">{item.value}</span>
+                      <span className="text-[12px] text-gray-600">{item.value}</span>
                     </div>
                   </div>
                 </div>
@@ -229,7 +236,7 @@ function LevelAnalysis() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {labMetrics.map((metric) => (
               <div key={metric.label} className="m-1 grid gap-4 rounded-[10px] bg-gray-100 p-4">
-                <h3 className="text-[18px] font-bold text-[#2459DB]">{metric.value}</h3>
+                <h3 className="text-xl font-bold text-[#2459DB]">{metric.label === "أدوات تمت تجربتها" ? <><bdi>0</bdi> من <bdi>7</bdi></> : <bdi dir="ltr">{metric.value}</bdi>}</h3>
                 <span className="text-[12px] text-gray-500">{metric.label}</span>
               </div>
             ))}
@@ -237,8 +244,8 @@ function LevelAnalysis() {
 
           {labActivities.map((activity) => (
             <a key={activity.label} href="/madarik-lab.html" className="m-1 flex items-center justify-between gap-4 rounded-[10px] border border-gray-200 bg-white p-4">
-              <h3 className="text-[11px] text-black">{activity.icon} {activity.label}</h3>
-              <span className="text-[11px] text-gray-500">0 تجربة</span>
+              <h3 className="text-[12px] text-black">{activity.icon} {activity.label}</h3>
+              <span className="text-[12px] text-gray-500">0 تجربة</span>
             </a>
           ))}
 

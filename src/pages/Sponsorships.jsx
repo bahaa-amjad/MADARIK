@@ -72,13 +72,18 @@ function Sponsorships() {
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css" />
-      <main className="mr-0 pt-36 px-6 pb-6">
+      <main dir="rtl" className="madarik-page">
+        <header className="mb-5">
+          <p className="text-sm font-bold text-[#2459DB]">دعم رحلة التعلّم</p>
+          <h1 className="mt-1">الرعايات</h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#52647A]">تعرّف إلى الجهات الداعمة مع فصل واضح بين الرعاية والمحتوى الدراسي.</p>
+        </header>
         <div dir="rtl" className="m-4 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           <section className="flex items-center gap-2 rounded-[15px] bg-white bg-[linear-gradient(#EAF1FF,#FFFFFF)] p-3 sm:col-span-3 lg:col-span-2">
             <p className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[white] text-[#FF0000]">🤝</p>
             <div>
               <strong className="m-1 block p-1 text-[17px]">رعايات واضحة وشفافة</strong>
-              <p className="m-1 p-1 text-[11px] text-gray-500">عرّف المتعلم بالجهات الداعمة من دون خلط الإعلانات بالمناهج أو التأثير في نتائج الدراسة.</p>
+              <p className="m-1 p-1 text-[12px] text-gray-500">عرّف المتعلم بالجهات الداعمة من دون خلط الإعلانات بالمناهج أو التأثير في نتائج الدراسة.</p>
               <strong className="m-1 p-1 text-[12px] text-[#2459DB]">جميع الإعلانات والعروض هنا أمثلة غير رسمية.</strong>
             </div>
           </section>
@@ -87,29 +92,32 @@ function Sponsorships() {
             <section key={metric.label} className="flex min-w-0 items-center justify-center rounded-[15px] bg-white p-3">
               <div className="text-center">
                 <strong className="m-1 block p-1 text-[23px] font-bold">{metric.value}</strong>
-                <p className="m-1 p-1 text-[11px] text-gray-500">{metric.label}</p>
+                <p className="m-1 p-1 text-[12px] text-gray-500">{metric.label}</p>
               </div>
             </section>
           ))}
         </div>
 
         {/* القسم الثاني */}
-        <div dir="rtl" className="m-4 flex flex-wrap items-stretch gap-2">
+        <div dir="rtl" className="m-4 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap">
           {/* المربع الأول */}
-          <section className="flex min-w-[280px] flex-[2] flex-col gap-2 rounded-[15px] bg-[white] p-3">
+          <section className="flex w-full min-w-0 flex-col gap-2 rounded-[15px] bg-[white] p-3 sm:min-w-[280px] sm:flex-[2] sm:w-auto">
             <div className="w-full">
-              <div className="mb-5 flex items-center justify-between">
-                <strong className="m-1 block p-1 text-[17px]">خطوات استخدام الصفحة</strong>
-                <span className="rounded-[5px] bg-gray-300 px-2 py-1 text-[12px] font-bold text-gray-700">{completedCount} / {sponsorshipSteps.length} خطوة</span>
-              </div>
-              <p className="m-1 p-1 text-[11px] text-gray-500">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
-
-              {sponsorshipSteps.map((step, index) => (
-                <label key={step} className="m-2 flex cursor-pointer items-center gap-2 rounded-[10px] bg-[#EAF1FF] p-2">
-                  <input type="checkbox" checked={completedSteps[index]} onChange={(event) => setStepCompleted(index, event.currentTarget.checked)} className="peer" />
-                  <span className="text-[12px] text-black peer-checked:line-through peer-checked:text-gray-400">{step}</span>
-                </label>
-              ))}
+              <section className="compact-disclosure">
+                <h2 className="flex flex-wrap items-center justify-between gap-2 rounded-lg p-1 font-bold ">
+                  <span>خطوات استخدام الصفحة</span>
+                  <span dir="rtl" className="step-counter"><bdi>{completedCount}</bdi> من <bdi>{sponsorshipSteps.length}</bdi> خطوات</span>
+                </h2>
+                <div className="mt-2">
+                  <p className="mb-2 text-sm text-gray-600">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
+                  {sponsorshipSteps.map((step, index) => (
+                    <label key={step} className="mb-2 flex cursor-pointer items-center gap-2 rounded-[10px] bg-[#EAF1FF] p-2">
+                      <input type="checkbox" checked={completedSteps[index]} onChange={(event) => setStepCompleted(index, event.currentTarget.checked)} className="peer" />
+                      <span className="text-sm text-black peer-checked:line-through peer-checked:text-gray-400">{step}</span>
+                    </label>
+                  ))}
+                </div>
+              </section>
             </div>
 
             <div className="flex">
@@ -122,30 +130,30 @@ function Sponsorships() {
             <hr className="my-2 border-gray-300" />
             <div>
               <h3 className="m-1 p-1 text-[14px] font-bold">ماذا تعني الرعاية؟</h3>
-              <p className="m-1 p-1 text-[11px] text-gray-500">الدعم التعليمي غير ملزم للطلاب، ولا يمنح الجهة الراعية صلاحية التحكم بالمحتوى أو درجات الطلبة. الروابط الخارجية منفصلة عن أدوات التعلّم.</p>
+              <p className="m-1 p-1 text-[12px] text-gray-500">الدعم التعليمي غير ملزم للطلاب، ولا يمنح الجهة الراعية صلاحية التحكم بالمحتوى أو درجات الطلبة. الروابط الخارجية منفصلة عن أدوات التعلّم.</p>
             </div>
           </section>
 
           {/* المربع الثاني */}
-          <section className="flex min-w-[250px] flex-1 flex-col justify-between gap-3 rounded-[15px] border border-gray-200 bg-white p-4">
-            <div>
-              <strong className="block p-1 text-[15px] text-gray-800">هدفي في هذا القسم</strong>
-              <p className="mt-1 p-1 text-[11px] text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
-            </div>
+          <section className="compact-disclosure flex w-full min-w-0 flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4 sm:min-w-[250px] sm:flex-1 sm:w-auto">
+            <h2 className="font-bold ">هدفي في هذا القسم</h2>
+            <div className="mt-2">
+              <p className="text-sm text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
 
             {/*  الهدف الاسبوعي  */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="goal" className="text-[12px] font-bold text-gray-700">هدفي لهذا الأسبوع</label>
-              <input id="goal" type="text" placeholder="مثال:أراجع 3 مواد ..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black" />
+            <div className="flex flex-col gap-1 p-1">
+              <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
+              <input id="goal" type="text" placeholder="مثال:أراجع 3 مواد ..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
             </div>
 
             {/* ملاحظاتي */}
             <div className="flex flex-col gap-1">
-              <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700">ملاحظاتي</label>
+              <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
               <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
             </div>
 
-            <p className="text-[11px] text-gray-500">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+              <p className="mt-2 text-sm text-gray-600">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+            </div>
           </section>
         </div>
 
@@ -160,7 +168,7 @@ function Sponsorships() {
         <section className="m-2 p-2 text-right">
           <div className="mb-3 flex items-center justify-between gap-3">
             <strong className="text-[17px]">شركاء في دعم رحلتك التعليمية ✦</strong>
-            <span className="rounded-[7px] border border-[#D2DCEA] bg-white px-3 py-2 text-[10px] font-bold text-gray-500">إعلانات ورعايات تجريبية</span>
+            <span className="rounded-[7px] border border-[#D2DCEA] bg-white px-3 py-2 text-[12px] font-bold text-gray-500">إعلانات ورعايات تجريبية</span>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -205,7 +213,7 @@ function Sponsorships() {
                       </div>
                       <div>
                         <strong className="block text-[20px] text-[#075b5a]">{sponsorship.name}</strong>
-                        {subtitle && <p className="mt-1 text-[11px] text-[#66849a]">{subtitle}</p>}
+                        {subtitle && <p className="mt-1 text-[12px] text-[#66849a]">{subtitle}</p>}
                       </div>
                     </div>
                     {heading && (
@@ -221,7 +229,7 @@ function Sponsorships() {
                       </a>
                     )}
                     {disclaimer && (
-                      <p className="mt-4 text-[10px] text-[#7890a0]">{disclaimer}</p>
+                      <p className="mt-4 text-[12px] text-[#7890a0]">{disclaimer}</p>
                     )}
                   </div>
                   {sponsorship.logoUrl && (
