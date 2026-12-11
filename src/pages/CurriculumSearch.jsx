@@ -209,13 +209,7 @@ export default function CurriculumSearch() {
   return (
     <main dir="rtl" className="min-h-screen bg-[#E8EDF6] px-4 pt-24 pb-8 font-[Arial,sans-serif] text-[#142847] sm:px-7 lg:pt-40">
       <div className="mx-auto max-w-[1120px]">
-        <header className="mb-5">
-          <div className={eyebrowClass}>التعلّم / البحث</div>
-          <h1 className="mb-2 text-[22px] font-black sm:text-[25px]">البحث داخل المنهاج</h1>
-          <p className="text-xs leading-[1.9] text-slate-500">
-            ابحث في أسماء المواد والوحدات والأدوات المتوفرة في النموذج الأولي.
-          </p>
-        </header>
+        <h1 className="sr-only">البحث داخل المنهاج</h1>
 
         <section className="rounded-[17px] border border-[#dce4ef] bg-white p-[15px] shadow-sm sm:p-[22px]">
           <div className="flex min-h-[53px] items-center gap-[11px] rounded-xl border border-[#dce4ef] bg-white px-3.5 transition focus-within:border-[#2459DB] focus-within:ring-3 focus-within:ring-[#2459DB]/10">

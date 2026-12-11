@@ -178,13 +178,7 @@ export default function KnowledgeLab() {
   return (
     <div dir="rtl" className="min-h-screen bg-[#E8EDF6] pt-16 font-[Arial,sans-serif] text-[#142847] lg:pt-32">
       <main className="mx-auto max-w-[1160px] px-3.5 pt-[22px] pb-[45px] sm:px-5 sm:pt-[30px]">
-        <header className="mb-[19px]">
-          <div className="mb-2 text-[11px] font-extrabold text-[#2459DB]">مَدارك / مساحة الابتكار</div>
-          <h1 className="mb-2 text-[25px] font-black">مختبر مَدارك</h1>
-          <p className="text-xs leading-loose text-slate-500">
-            تجارب تفاعلية مستقلة عن أدوات الدراسة التقليدية؛ اختر ما تريد تجربته.
-          </p>
-        </header>
+        <h1 className="sr-only">مختبر مَدارك</h1>
 
         <LabBanner onStart={() => setSelectedTool(studioCatalog[0])} />
         <LabStats completed={completed} total={total} questions={studioData.questions.length} />
