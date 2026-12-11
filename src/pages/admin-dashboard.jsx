@@ -195,6 +195,7 @@ export default function AdminDashboard() {
               <li>اضغط «نشر» حتى تتغيّر حالة العنصر وتتحدّث العدادات.</li>
             </ol>
           </section>
+          
         </div>
       </div>
       <p className="mt-4 text-sm text-[#52647A]">بيانات تجريبية تعود لقيمها الأولى عند تحديث الصفحة.</p>
