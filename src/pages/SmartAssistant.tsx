@@ -1,20 +1,15 @@
 import assistantImg from "../../image/Untitled-9.png";
 
 function SmartAssistant() {
-  // لما يكبس ارسال
+  
   function handleSend(): void {
     alert("الخدمة غير متاحة حاليا");
   }
 
   return (
-    <main dir="rtl" className="madarik-page">
-        <header className="mb-5">
-          <p className="text-sm font-bold text-[#2459DB]">مساعد التعلّم</p>
-          <h1 className="mt-1">المساعد الذكي</h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#52647A]">اسأل عن موضوع دراسي واستكشف أمثلة الشرح المتاحة.</p>
-        </header>
+    <main className="mt-40 mr-10 ml-10 max-sm:mt-40  max-sm:mr-4 max-md:ml-4 max-md:mr-4 max-lg:ml-4 max-lg:mr-4">
         <div className="flex flex-row justify-between gap-6 max-sm:flex-col max-md:flex-col max-lg:flex-col">
-            <div className="w-[65%] bg-white  flex flex-col p-4 gap-4 shadow-md rounded-[13px] max-sm:ml-4 max-lg:w-full">
+            <div className="w-[65%] bg-white  flex flex-col p-4 gap-4 shadow-md rounded-[13px] max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px] max-sm:ml-4 ">
                 <div className="w-full bg-white h-full flex flex-row ">
                     <div className="h-full w-full flex flex-row flex-1 gap-2">
                         <img src={assistantImg} alt="Ai-ASSITANT" className="rounded-[13px]" />
@@ -34,15 +29,15 @@ function SmartAssistant() {
                 <div className="flex flex-col gap-4">
                     <span className="text-[#7b899e] text-[12px]">مثال : </span>
                     <div>
-                        <p className="mt-1 p-4 bg-[#eef4ff] w-[70%] h-full rounded-[13px] text-[#2852a2] text-base leading-relaxed">مش فاهم ليش مشتقة <bdi dir="ltr">x² + 3x</bdi> بتطلع <bdi dir="ltr">2x + 3</bdi>؟</p>
+                        <p className="mt-1 p-4 bg-[#eef4ff] w-[70%] h-full rounded-[13px] text-[#2852a2] text-[14px]">مش فاهم ليش مشتقة x² + 3x بتطلع 2x + 3؟</p>
                     </div>
 
                     <div className="h-full w-[70%] self-end bg-[#f4f6fa] p-4 rounded-[13px] text-[13px] flex flex-col mb-16 gap-2">
                         <p className="text-[#2459db] font-bold">مساعد مَدارك ✨</p>
                         <p>تمام، نشتق كل حد بشكل منفصل:</p>
-                        <p className="text-base leading-relaxed">مشتقة <bdi dir="ltr">x²</bdi> هي <bdi dir="ltr">2x</bdi>، ومشتقة <bdi dir="ltr">3x</bdi> هي <bdi dir="ltr">3</bdi>.</p>
+                        <p>مشتقة x² هي 2x، ومشتقة 3x هي 3.</p>
                         <div className="bg-white w-full flex flex-row justify-center p-4 border border-1 border-[#dce4f0]">
-                            <p dir="ltr" className="text-[#193c7a] font-bold text-xl"><bdi>f′(x) = 2x + 3</bdi></p>
+                            <p className="text-[#193c7a] font-bold text-[18px]">f′(x) = 2x + 3</p>
                         </div>
                         <p>بدك نجرب سؤال مشابه مع بعض؟</p>
                     </div>
@@ -54,7 +49,7 @@ function SmartAssistant() {
                     <div className="w-[90%] bg-[#f7f9fd] p-3 h-full rounded-[10px] border border-1 border-[#e8edf6]">
                         <input type="text" className="w-full h-full focus:outline-hidden" placeholder="اكتب سؤال" />
                     </div>
-                    <div className="w-[10%] min-w-[70px] bg-[#2459db] rounded-[10px] shadow-md flex justify-center">
+                    <div className="w-[10%] bg-[#2459db] rounded-[10px] shadow-md flex justify-center">
                         <div className="w-[10%] bg-[#2459db] rounded-[10px] shadow-md flex justify-center">
                             <button className="text-[white] self-center w-[10%] bg-[#2459db] rounded-[10px] shadow-md flex justify-center" type="button" onClick={handleSend}>ارسال</button>
                         </div>
@@ -63,7 +58,7 @@ function SmartAssistant() {
 
             </div>
 
-            <div className="w-[35%] flex flex-col gap-6 max-sm:ml-4 max-lg:w-full">
+            <div className="w-[35%] flex flex-col gap-6 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px] max-sm:ml-4">
 
                 <div className="bg-white p-4 flex flex-col gap-4 rounded-[13px] shadow-md pb-32">
                     <div>
