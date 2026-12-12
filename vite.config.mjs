@@ -51,7 +51,6 @@ export default defineConfig({
         });
       },
       generateBundle() {
-        // GitHub Pages serves static files, so emit the same response for each URL.
         for (const [fileName, data] of mockResponses) {
           this.emitFile({ type: "asset", fileName, source: JSON.stringify(data) });
         }
@@ -88,7 +87,6 @@ export default defineConfig({
       },
       writeBundle({ dir }) {
         if (siteBase === "/") return;
-        // Pages serves files directly, so each React route needs an entry for refreshes.
         const aliases = getHtmlFiles().map(file => file.slice(0, -5).toLowerCase());
         for (const route of [...legacyPaths.values(), ...aliases, "/login", "/register"]) {
           const folder = join(dir, route);

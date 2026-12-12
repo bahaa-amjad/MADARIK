@@ -15,7 +15,6 @@ const subjectsUrl = baseUrl + "react/subjects";
 const searchUrl = baseUrl + "curriculum-search.html";
 const featureKey = "m-features-v1";
 
-// أسماء المواد كما تظهر في صفحة موادي.
 const savedDefaults = { subjects: [
     "رياضيات",
     "فيزياء",
@@ -90,7 +89,6 @@ function bookmarkExportText(bookmarks) {
 
 function downloadBookmarks(bookmarks) {
     const text = bookmarkExportText(bookmarks);
-    // المتصفح ينشئ الملف في الذاكرة ثم يتيح تنزيله برابط مؤقت.
     const file = new Blob([text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
@@ -237,7 +235,6 @@ function isSameBookmark(saved, item) {
         return saved && saved.id === item.id;
     }
 
-    // بعض العناصر القديمة ما إلها رقم، فنقارن بياناتها المحفوظة.
     return JSON.stringify(saved) === JSON.stringify(item);
 }
 

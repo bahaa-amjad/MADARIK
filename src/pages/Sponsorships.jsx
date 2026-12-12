@@ -98,9 +98,7 @@ function Sponsorships() {
           ))}
         </div>
 
-        {/* القسم الثاني */}
         <div dir="rtl" className="m-4 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap">
-          {/* المربع الأول */}
           <section className="flex w-full min-w-0 flex-col gap-2 rounded-[15px] bg-[white] p-3 sm:min-w-[280px] sm:flex-[2] sm:w-auto">
             <div className="w-full">
               <section className="compact-disclosure">
@@ -134,19 +132,16 @@ function Sponsorships() {
             </div>
           </section>
 
-          {/* المربع الثاني */}
           <section className="compact-disclosure flex w-full min-w-0 flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4 sm:min-w-[250px] sm:flex-1 sm:w-auto">
             <h2 className="font-bold ">هدفي في هذا القسم</h2>
             <div className="mt-2">
               <p className="text-sm text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
 
-            {/*  الهدف الاسبوعي  */}
             <div className="flex flex-col gap-1 p-1">
               <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
               <input id="goal" type="text" placeholder="مثال:أراجع 3 مواد ..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
             </div>
 
-            {/* ملاحظاتي */}
             <div className="flex flex-col gap-1">
               <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
               <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
@@ -157,7 +152,6 @@ function Sponsorships() {
           </section>
         </div>
 
-        {/* المربع الاخير بالصفحة */}
         <section className="m-[18px] flex h-auto min-h-[80px] items-center justify-between gap-6 rounded-[15px] bg-[linear-gradient(to_right,#142847,#1D46AD,#2459DB)] p-[25px]">
           <div className="min-w-0 flex-1">
             <h3 className="block p-[5px] text-[25px] font-bold text-white">ندعم التعليم، ونحافظ على تجربة هادئة للطالب 🎓</h3>
