@@ -2,11 +2,8 @@ import { useState } from "react";
 import { usePageMock } from "../hooks/usePageMock.js";
 import { showNoResults } from "../../show-no-results.js";
 import { getStudentInitials } from "../../student-name.js";
-import {
-    authenticateAdmin,
-    clearAdminAuthentication,
-    isAdminAuthenticated,
-} from "../auth/adminAuth.js";
+import { Link } from "react-router";
+import { useAuth } from "../auth/AuthProvider.jsx";
 
 const profileMockDefaults = {
     defaults: {
@@ -329,62 +326,25 @@ function ProfilePage({ mockData }) {
                         <AcademicSettings darkMode={darkMode} onThemeChange={changeTheme} goal={profile.goal} />
                     </div>
                 </div>
-                <div className="mt-4"><AdminLogin /></div>
+                <div className="mt-4"><ProfileAccount /></div>
             </div>
         </main>
     );
 }
 
-function AdminLogin() {
-    const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated);
-    const [name, setName] = useState("");
-    const [password, setPassword] = useState("");
-    const [message, setMessage] = useState("");
+function ProfileAccount() {
+    const { user, isAdmin, loading } = useAuth();
 
-    function login(event) {
-        event.preventDefault();
-        if (authenticateAdmin(name.trim(), password)) {
-            setIsAdmin(true);
-            setMessage("تم تسجيل الدخول كمسؤول.");
-            return;
-        }
-        setMessage("اسم المستخدم أو كلمة المرور غير صحيحة.");
-    }
-
-    function logout() {
-        clearAdminAuthentication();
-        setIsAdmin(false);
-        setMessage("تم تسجيل الخروج.");
-    }
+    if (loading) return null;
 
     return (
-        <section className={card + " mb-4"} aria-labelledby="admin-login-title">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 id="admin-login-title" className="text-lg font-extrabold">تسجيل دخول الإدارة</h2>
-                    <p className="mt-1 text-sm text-[color:var(--profile-muted)]">الدخول التجريبي للوحة الإدارة على هذا المتصفح.</p>
-                </div>
-                {isAdmin && <a href={import.meta.env.BASE_URL + "react/admin-dashboard"} className={primary}>فتح لوحة الإدارة</a>}
+        <section className={card + " mb-4 flex flex-wrap items-center justify-between gap-3"} aria-labelledby="profile-account-title">
+            <div>
+                <h2 id="profile-account-title" className="text-lg font-extrabold">حساب مدارك</h2>
+                {user && <p className="mt-1 break-all text-sm" dir="ltr">{user.email}</p>}
             </div>
-            {isAdmin ? (
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <p role="status" className="text-sm font-bold text-[color:var(--profile-accent)]">{message || "تم تسجيل الدخول كمسؤول."}</p>
-                    <button type="button" className={secondary} onClick={logout}>تسجيل الخروج</button>
-                </div>
-            ) : (
-                <form onSubmit={login} className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <label className="block text-sm font-bold" htmlFor="admin-name">اسم المستخدم
-                        <input id="admin-name" className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} placeholder="اكتب اسم المستخدم" autoComplete="username" required />
-                    </label>
-                    <label className="block text-sm font-bold" htmlFor="admin-password">كلمة المرور
-                        <input id="admin-password" className={fieldClass} type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="اكتب كلمة المرور" autoComplete="current-password" required />
-                    </label>
-                    <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
-                        <p role="status" className="text-sm font-bold text-[color:var(--profile-accent)]">{message}</p>
-                        <button type="submit" className={primary}>تسجيل الدخول</button>
-                    </div>
-                </form>
-            )}
+            {!user && <Link to="/login" className={primary}>تسجيل الدخول</Link>}
+            {isAdmin && <Link to="/react/admin-dashboard" className={primary}>فتح لوحة الإدارة</Link>}
         </section>
     );
 }

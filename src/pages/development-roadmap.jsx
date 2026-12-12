@@ -1,51 +1,36 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import useMockData from "../hooks/useMockData.js";
 import { readPageControls } from "../services/pageControls.js";
+import { primaryButtonClasses } from "../styles/tailwindClasses.js";
+import RoadmapStats from "../components/roadmap/RoadmapStats.jsx";
+import ProposalList from "../components/roadmap/ProposalList.jsx";
+import ProposalForm from "../components/roadmap/ProposalForm.jsx";
+import DevelopmentStages from "../components/roadmap/DevelopmentStages.jsx";
 
-const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
-const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
-const infoButtonClasses = "rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]";
+const buttonClasses = primaryButtonClasses + " px-3 text-sm";
+
+function isRoadmapData(data) {
+  return Array.isArray(data?.features)
+    && Number.isFinite(data.released)
+    && Number.isFinite(data.inDevelopment);
+}
 
 export default function DevelopmentRoadmap() {
-  const { roadmapVoting, roadmapSuggestions } = readPageControls();
+  const { roadmapVoting, roadmapSuggestions, pinnedProposal } = readPageControls();
   const [featureName, setFeatureName] = useState("");
-  const [features, setFeatures] = useState([]);
-  const [initialData, setInitialData] = useState(null);
-  const [error, setError] = useState("");
+  const [editedFeatures, setEditedFeatures] = useState(null);
+  const { data: initialData, error } = useMockData(
+    "roadmap.txt", isRoadmapData, "تعذّر تحميل المقترحات."
+  );
+
+  const features = editedFeatures ?? initialData?.features ?? [];
   const canEdit = initialData !== null;
-
-  useEffect(() => {
-    let active = true;
-
-    fetch(import.meta.env.BASE_URL + "mock/roadmap.txt")
-      .then((response) => {
-        if (!response.ok) throw new Error("تعذّر تحميل المقترحات.");
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data?.features) || !Number.isFinite(data.released) || !Number.isFinite(data.inDevelopment)) {
-          throw new Error("تعذّر تحميل المقترحات.");
-        }
-        if (active) {
-          setFeatures(data.features);
-          setInitialData(data);
-        }
-      })
-      .catch(() => {
-        if (active) setError("تعذّر تحميل المقترحات.");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
 
   function vote(index) {
     const updatedFeatures = [...features];
     const feature = features[index];
     updatedFeatures[index] = { ...feature, votes: feature.votes + 1 };
-    setFeatures(updatedFeatures);
+    setEditedFeatures(updatedFeatures);
   }
 
   function addFeature(e) {
@@ -54,7 +39,7 @@ export default function DevelopmentRoadmap() {
     if (!roadmapSuggestions || !canEdit || name === "") {
       return;
     }
-    setFeatures([...features, { name, votes: 0 }]);
+    setEditedFeatures([...features, { name, votes: 0 }]);
     setFeatureName("");
   }
 
@@ -70,81 +55,14 @@ export default function DevelopmentRoadmap() {
         <p className="mt-2 text-sm leading-relaxed text-[#52647A]">{roadmapVoting ? "استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية." : "استعرض المقترحات والميزات التي تدعم رحلتك التعليمية."}</p>
       </header>
 
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[
-          { label: "ميزات أُطلقت", count: initialData?.released, id: "released-count" },
-          { label: "قيد التطوير", count: initialData?.inDevelopment, id: "development-count" },
-          { label: "المقترحات", count: features.length, id: "proposal-count" },
-          { label: "إجمالي الأصوات", count: totalVotes, id: "vote-count" },
-        ].map(({ label, count, id }) => (
-          <div key={id} className={panelClasses}>
-            <p className="text-sm text-[#52647A]">{label}</p>
-            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{canEdit ? count : "—"}</p>
-          </div>
-        ))}
-      </div>
+      <RoadmapStats initialData={initialData} features={features} canEdit={canEdit} />
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-        <section className={panelClasses + " min-w-0 lg:col-span-2"}>
-          <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
-          <p className="mb-3 text-sm text-[#52647A]">{roadmapVoting ? "اختَر الفكرة اللي بتفيدك وصوّت إلها." : "التصويت على المقترحات متوقف حاليًا."}</p>
-          {!canEdit && (
-            <p role={error ? "alert" : "status"} className="mb-3 text-sm text-[#52647A]">
-              {error || "جاري تحميل المقترحات..."}
-            </p>
-          )}
-          <div id="features" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {features.map((feature, index) => (
-              <article key={index} className="flex flex-col gap-3 rounded-lg border border-[#D2DCEA] p-3">
-                <div>
-                  <h3 className="break-words font-bold text-[#142847]">{feature.name}</h3>
-                  {feature.description && <p className="mt-1 text-sm text-[#52647A]">{feature.description}</p>}
-                  <p className="mt-2 text-sm font-medium text-[#2459DB]">عدد الأصوات: {feature.votes}</p>
-                </div>
-                <div className="mt-auto flex flex-wrap gap-2">
-                  {roadmapVoting && (
-                    <button type="button" onClick={() => vote(index)} className={buttonClasses}>
-                      صوّت لهذه الميزة
-                    </button>
-                  )}
-                  <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-                    عرض التفاصيل
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ProposalList features={features} pinnedProposal={pinnedProposal} roadmapVoting={roadmapVoting} canEdit={canEdit} error={error} vote={vote} showComingSoon={showComingSoon} buttonClasses={buttonClasses} />
 
         <div className="grid gap-4">
-          {roadmapSuggestions && (
-            <form onSubmit={addFeature} className={panelClasses}>
-              <h2 className="mb-3 text-lg font-bold text-[#142847]">اقترح ميزة جديدة</h2>
-              <label htmlFor="feature-name" className="mb-1 block text-sm">اسم الميزة</label>
-              <input
-                className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]"
-                id="feature-name"
-                placeholder="مثال: تذكير قبل الامتحان"
-                value={featureName}
-                onChange={(e) => setFeatureName(e.target.value)}
-                required
-              />
-              <button type="submit" disabled={!canEdit} className={buttonClasses + " w-full disabled:opacity-50"}>إضافة الميزة</button>
-            </form>
-          )}
-
-          <section className={panelClasses}>
-            <h2 className="mb-3 text-lg font-bold text-[#142847]">حالات التطوير</h2>
-            <ul className="mb-3 grid grid-cols-2 gap-2 text-sm">
-              <li>مقترحة <span className="block text-[#52647A]">وصلت كفكرة جديدة</span></li>
-              <li className="text-[#2459DB]">قيد التصويت <span className="block text-[#52647A]">الطلاب بصوّتوا عليها</span></li>
-              <li className="text-[#92400E]">قيد التطوير <span className="block text-[#52647A]">التيم عم يشتغل عليها</span></li>
-              <li className="text-[#166534]">تم الإطلاق <span className="block text-[#52647A]">صارت متاحة بالموقع</span></li>
-            </ul>
-            <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-              شرح مراحل التطوير
-            </button>
-          </section>
+          {roadmapSuggestions && <ProposalForm featureName={featureName} setFeatureName={setFeatureName} addFeature={addFeature} canEdit={canEdit} buttonClasses={buttonClasses} />}
+          <DevelopmentStages showComingSoon={showComingSoon} />
         </div>
       </div>
     </main>
