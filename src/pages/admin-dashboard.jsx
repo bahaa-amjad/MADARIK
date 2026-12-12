@@ -1,13 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import useMockData from "../hooks/useMockData.js";
 import { Link } from "react-router";
 import { readPageControls, savePageControls } from "../services/pageControls.js";
+import { panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
 
 const pendingStatus = "بانتظار المراجعة";
 const fieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 text-[#1E293B] placeholder:text-[#52647A]";
-const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 font-medium text-white hover:bg-[#1D46AD]";
+const buttonClasses = primaryButtonClasses + " px-3";
+
+function isAdminContent(data) {
+  return Array.isArray(data?.items) && Number.isFinite(data.questionCount);
+}
+
+function hasProposals(data) {
+  return Array.isArray(data?.features);
+}
 
 function PageSwitch({ name, label, description, settings, onToggle }) {
   const enabled = settings[name];
+  const switchClasses = enabled
+    ? "shrink-0 rounded-lg border border-[#2459DB] bg-[#EAF1FF] px-3 py-2 text-sm font-bold text-[#2459DB]"
+    : "shrink-0 rounded-lg border border-[#D2DCEA] bg-[#F5F7FB] px-3 py-2 text-sm font-bold text-[#52647A]";
 
   return (
     <div className="flex items-center justify-between gap-3 border-t border-[#D2DCEA] py-3">
@@ -15,16 +28,7 @@ function PageSwitch({ name, label, description, settings, onToggle }) {
         <p id={name + "-label"} className="font-bold text-[#142847]">{label}</p>
         <p className="mt-1 text-sm text-[#52647A]">{description}</p>
       </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={enabled}
-        aria-labelledby={name + "-label"}
-        onClick={() => onToggle(name)}
-        className={enabled
-          ? "shrink-0 rounded-lg border border-[#2459DB] bg-[#EAF1FF] px-3 py-2 text-sm font-bold text-[#2459DB]"
-          : "shrink-0 rounded-lg border border-[#D2DCEA] bg-[#F5F7FB] px-3 py-2 text-sm font-bold text-[#52647A]"}
-      >
+      <button type="button" role="switch" aria-checked={enabled} aria-labelledby={name + "-label"} onClick={() => onToggle(name)} className={switchClasses}>
         {enabled ? "مفعّل" : "موقوف"}
       </button>
     </div>
@@ -35,66 +39,23 @@ export default function AdminDashboard() {
   const [settings, setSettings] = useState(readPageControls);
   const [settingsMessage, setSettingsMessage] = useState("");
   const [announcement, setAnnouncement] = useState(settings.scholarshipAnnouncement);
-  const [proposalNames, setProposalNames] = useState(null);
-  const [proposalError, setProposalError] = useState("");
   const [subject, setSubject] = useState("الرياضيات");
   const [question, setQuestion] = useState("");
   const [topic, setTopic] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [feedback, setFeedback] = useState("");
-  const [items, setItems] = useState([]);
-  const [initialData, setInitialData] = useState(null);
-  const [error, setError] = useState("");
+  const [editedItems, setEditedItems] = useState(null);
+  const { data: initialData, error } = useMockData(
+    "admin-content.txt", isAdminContent, "تعذّر تحميل محتوى لوحة الإدارة."
+  );
+  const { data: roadmap, error: proposalError } = useMockData(
+    "roadmap.txt", hasProposals, "تعذّر تحميل المقترحات."
+  );
+
+  const items = editedItems ?? initialData?.items ?? [];
+  const proposalNames = roadmap ? roadmap.features.map((feature) => feature.name) : null;
   const canEdit = initialData !== null;
-
-  useEffect(() => {
-    let active = true;
-
-    fetch(import.meta.env.BASE_URL + "mock/admin-content.txt")
-      .then((response) => {
-        if (!response.ok) throw new Error("تعذّر تحميل محتوى لوحة الإدارة.");
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data?.items) || !Number.isFinite(data.questionCount)) {
-          throw new Error("تعذّر تحميل محتوى لوحة الإدارة.");
-        }
-        if (active) {
-          setItems(data.items);
-          setInitialData(data);
-        }
-      })
-      .catch(() => {
-        if (active) setError("تعذّر تحميل محتوى لوحة الإدارة.");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-
-    fetch(import.meta.env.BASE_URL + "mock/roadmap.txt")
-      .then((response) => {
-        if (!response.ok) throw new Error("تعذّر تحميل المقترحات.");
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data?.features)) throw new Error("تعذّر تحميل المقترحات.");
-        if (active) setProposalNames(data.features.map((feature) => feature.name));
-      })
-      .catch(() => {
-        if (active) setProposalError("تعذّر تحميل المقترحات.");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   const questionCount = canEdit ? initialData.questionCount + items.length - initialData.items.length : 0;
   const pendingCount = items.filter((item) => item.status === pendingStatus).length;
   const visibleItems = items.filter((item) => {
@@ -142,7 +103,7 @@ export default function AdminDashboard() {
       topic: topic.trim(),
     };
 
-    setItems([...items, newQuestion]);
+    setEditedItems([...items, newQuestion]);
     setSearch("");
     setStatusFilter(pendingStatus);
     setQuestion("");
@@ -151,7 +112,7 @@ export default function AdminDashboard() {
   }
 
   function publishItem(itemToPublish) {
-    setItems(items.map((item) =>
+    setEditedItems(items.map((item) =>
       item.id === itemToPublish.id ? { ...item, status: "منشور" } : item
     ));
     setFeedback("تم النشر: " + itemToPublish.name);
@@ -194,11 +155,7 @@ export default function AdminDashboard() {
             <PageSwitch name="roadmapSuggestions" label="استقبال مقترحات جديدة" description="إظهار نموذج إضافة ميزة جديدة." settings={settings} onToggle={toggleSetting} />
             <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
               <label htmlFor="pinned-proposal" className="font-bold">تثبيت مقترح</label>
-              <select id="pinned-proposal" className={fieldClasses}
-                value={proposalNames?.includes(settings.pinnedProposal) ? settings.pinnedProposal : ""}
-                onChange={(event) => updateSetting("pinnedProposal", event.target.value)}
-                disabled={proposalNames === null}
-              >
+              <select id="pinned-proposal" className={fieldClasses} value={proposalNames?.includes(settings.pinnedProposal) ? settings.pinnedProposal : ""} onChange={(event) => updateSetting("pinnedProposal", event.target.value)} disabled={proposalNames === null}>
                 <option value="">بدون تثبيت</option>
                 {proposalNames?.map((name) => <option key={name} value={name}>{name}</option>)}
               </select>
@@ -219,7 +176,7 @@ export default function AdminDashboard() {
               { label: "منشور في القائمة", count: items.filter((item) => item.status === "منشور").length, id: "published-count" },
               { label: "عناصر المحتوى المعروضة", count: items.length, id: "content-count" },
             ].map(({ label, count, id }) => (
-              <div key={id} className="rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+              <div key={id} className={panelClasses}>
                 <p className="text-sm text-[#52647A]">{label}</p>
                 <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{canEdit ? count : "—"}</p>
               </div>
@@ -229,7 +186,7 @@ export default function AdminDashboard() {
           <p role="status" className="mb-3 text-sm font-medium text-[#142847]">{feedback}</p>
 
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-            <section className="min-w-0 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm lg:col-span-2">
+            <section className={"min-w-0 " + panelClasses + " lg:col-span-2"}>
               <h2 className="mb-1 text-lg font-bold text-[#142847]">إدارة المحتوى</h2>
               <p className="mb-3 text-sm text-[#52647A]">عيّنة تجريبية من المواد والأسئلة والملخصات والمناهج.</p>
               <div className="mb-3 grid gap-3 sm:grid-cols-2">
@@ -298,7 +255,7 @@ export default function AdminDashboard() {
             </section>
 
             <div className="grid gap-4">
-              <form onSubmit={addQuestion} className="grid gap-3 rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm">
+              <form onSubmit={addQuestion} className={"grid gap-3 " + panelClasses}>
                 <h2 className="text-lg font-bold text-[#142847]">إضافة سؤال جديد</h2>
                 <label htmlFor="subject" className="text-sm">المادة</label>
                 <select id="subject" className={fieldClasses} value={subject} onChange={(e) => setSubject(e.target.value)}>

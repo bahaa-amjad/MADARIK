@@ -1,44 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import useMockData from "../hooks/useMockData.js";
 import { readPageControls } from "../services/pageControls.js";
+import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
 
-const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
-const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
-const infoButtonClasses = "rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]";
+const buttonClasses = primaryButtonClasses + " px-3 text-sm";
+
+function isRoadmapData(data) {
+  return Array.isArray(data?.features)
+    && Number.isFinite(data.released)
+    && Number.isFinite(data.inDevelopment);
+}
 
 export default function DevelopmentRoadmap() {
   const { roadmapVoting, roadmapSuggestions, pinnedProposal } = readPageControls();
   const [featureName, setFeatureName] = useState("");
-  const [features, setFeatures] = useState([]);
-  const [initialData, setInitialData] = useState(null);
-  const [error, setError] = useState("");
+  const [editedFeatures, setEditedFeatures] = useState(null);
+  const { data: initialData, error } = useMockData(
+    "roadmap.txt", isRoadmapData, "تعذّر تحميل المقترحات."
+  );
+
+  const features = editedFeatures ?? initialData?.features ?? [];
   const canEdit = initialData !== null;
-
-  useEffect(() => {
-    let active = true;
-
-    fetch(import.meta.env.BASE_URL + "mock/roadmap.txt")
-      .then((response) => {
-        if (!response.ok) throw new Error("تعذّر تحميل المقترحات.");
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data?.features) || !Number.isFinite(data.released) || !Number.isFinite(data.inDevelopment)) {
-          throw new Error("تعذّر تحميل المقترحات.");
-        }
-        if (active) {
-          setFeatures(data.features);
-          setInitialData(data);
-        }
-      })
-      .catch(() => {
-        if (active) setError("تعذّر تحميل المقترحات.");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
 
   const pinnedIndex = features.findIndex((feature) => feature.name === pinnedProposal);
@@ -52,7 +34,7 @@ export default function DevelopmentRoadmap() {
     const updatedFeatures = [...features];
     const feature = features[index];
     updatedFeatures[index] = { ...feature, votes: feature.votes + 1 };
-    setFeatures(updatedFeatures);
+    setEditedFeatures(updatedFeatures);
   }
 
   function addFeature(e) {
@@ -61,7 +43,7 @@ export default function DevelopmentRoadmap() {
     if (!roadmapSuggestions || !canEdit || name === "") {
       return;
     }
-    setFeatures([...features, { name, votes: 0 }]);
+    setEditedFeatures([...features, { name, votes: 0 }]);
     setFeatureName("");
   }
 
@@ -129,14 +111,7 @@ export default function DevelopmentRoadmap() {
             <form onSubmit={addFeature} className={panelClasses}>
               <h2 className="mb-3 text-lg font-bold text-[#142847]">اقترح ميزة جديدة</h2>
               <label htmlFor="feature-name" className="mb-1 block text-sm">اسم الميزة</label>
-              <input
-                className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]"
-                id="feature-name"
-                placeholder="مثال: تذكير قبل الامتحان"
-                value={featureName}
-                onChange={(e) => setFeatureName(e.target.value)}
-                required
-              />
+              <input className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]" id="feature-name" placeholder="مثال: تذكير قبل الامتحان" value={featureName} onChange={(e) => setFeatureName(e.target.value)} required />
               <button type="submit" disabled={!canEdit} className={buttonClasses + " w-full disabled:opacity-50"}>إضافة الميزة</button>
             </form>
           )}

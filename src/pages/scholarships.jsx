@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import useMockData from "../hooks/useMockData.js";
 import { readPageControls } from "../services/pageControls.js";
 import useToggle from "../hooks/useToggle.js";
+import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
 
 const weenUrl = "https://ween.ps/search?universityId=338a3b90-6827-42e7-9073-7c2b8036012b";
 const scholarshipsUrl = "https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/";
@@ -16,8 +18,7 @@ const scholarships = [
 
 const filterFieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-[#F5F7FB] px-3 py-2 text-[#52647A]";
 const favoriteStorageKey = "madarik-najah-favorite-programs";
-const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
-const buttonClasses = "inline-block rounded-lg bg-[#2459DB] px-4 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
+const buttonClasses = "inline-block " + primaryButtonClasses + " px-4 text-sm";
 const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1D46AD]";
 
 export default function Scholarships() {
@@ -26,8 +27,9 @@ export default function Scholarships() {
   const { isOpen: showPrograms, toggle: togglePrograms } = useToggle();
   const { isOpen: showFilters, toggle: toggleFilters } = useToggle(true);
   const [search, setSearch] = useState("");
-  const [programData, setProgramData] = useState(null);
-  const [programError, setProgramError] = useState("");
+  const { data: programData, error: programError } = useMockData(
+    "scholarship-programs.txt", Array.isArray, "تعذّر تحميل التخصصات."
+  );
   const [favoriteIds, setFavoriteIds] = useState(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem(favoriteStorageKey) ?? "[]");
@@ -36,26 +38,6 @@ export default function Scholarships() {
       return [];
     }
   });
-
-  useEffect(() => {
-    let active = true;
-    fetch(import.meta.env.BASE_URL + "mock/scholarship-programs.txt")
-      .then((response) => {
-        if (!response.ok) throw new Error("تعذّر تحميل التخصصات.");
-        return response.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) throw new Error("تعذّر تحميل التخصصات.");
-        if (active) setProgramData(data);
-      })
-      .catch(() => {
-        if (active) setProgramError("تعذّر تحميل التخصصات.");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const programs = programData ?? [];
   const loadingPrograms = programData === null && !programError;
@@ -142,7 +124,7 @@ export default function Scholarships() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={linkClasses}>المصدر الرسمي لمنح جامعة النجاح</a>
-          <button type="button" onClick={showComingSoon} className="rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]">
+          <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
             التقديم عبر مدارك
           </button>
         </div>
@@ -183,14 +165,7 @@ export default function Scholarships() {
                       <a href={"https://ween.ps/universities/anu/" + encodeURIComponent(program.slug)} target="_blank" rel="noopener noreferrer" className="font-medium text-[#2459DB] underline hover:text-[#1D46AD]">
                         {program.name}
                       </a>
-                      <button
-                        type="button"
-                        aria-label={"المفضلة: " + program.name}
-                        aria-pressed={isFavorite}
-                        title={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
-                        onClick={() => toggleFavorite(program.id)}
-                        className="shrink-0 rounded-lg border border-[#D2DCEA] bg-white px-2 text-xl text-[#2459DB] hover:bg-[#E8EDF6]"
-                      >
+                      <button type="button" aria-label={"المفضلة: " + program.name} aria-pressed={isFavorite} title={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"} onClick={() => toggleFavorite(program.id)} className="shrink-0 rounded-lg border border-[#D2DCEA] bg-white px-2 text-xl text-[#2459DB] hover:bg-[#E8EDF6]">
                         <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
                       </button>
                     </div>
@@ -216,13 +191,7 @@ export default function Scholarships() {
           <aside aria-labelledby="filter-title" className={panelClasses}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 id="filter-title" className="text-lg font-bold text-[#142847]">خيارات البحث</h2>
-              <button
-                type="button"
-                aria-expanded={showFilters}
-                aria-controls="filter-options"
-                onClick={toggleFilters}
-                className={buttonClasses}
-              >
+              <button type="button" aria-expanded={showFilters} aria-controls="filter-options" onClick={toggleFilters} className={buttonClasses}>
                 {showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}
               </button>
             </div>
