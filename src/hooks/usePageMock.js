@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-// كل صفحة تطلب ملف JSON الخاص بها من مجلد public/mock.
 export function usePageMock(page, fallback) {
     const [data, setData] = useState(null);
 
