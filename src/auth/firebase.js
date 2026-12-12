@@ -17,6 +17,10 @@ const customConfig = {
 
 const firebaseConfig = Object.values(customConfig).some(Boolean) ? customConfig : madarikConfig;
 
+const madarikAdminUid = "utWJdx6x4cTJACjfqM3JVThbXUK2";
+export const adminUid = import.meta.env.VITE_FIREBASE_ADMIN_UID?.trim() ||
+  (firebaseConfig.projectId === madarikConfig.projectId ? madarikAdminUid : "");
+
 export const auth = Object.values(firebaseConfig).every(Boolean)
   ? getAuth(initializeApp(firebaseConfig))
   : null;

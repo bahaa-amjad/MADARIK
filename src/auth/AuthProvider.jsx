@@ -1,8 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebase.js";
-
-const adminUid = import.meta.env.VITE_FIREBASE_ADMIN_UID?.trim();
+import { adminUid, auth } from "./firebase.js";
 
 /** @typedef {{ user: import("firebase/auth").User | null, isAdmin: boolean, loading: boolean }} AuthSession */
 /** @type {AuthSession} */
