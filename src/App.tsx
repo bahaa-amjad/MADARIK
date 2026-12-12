@@ -1,8 +1,4 @@
 import {
-  useEffect,
-  useState,
-} from "react";
-import {
   BrowserRouter,
   Route,
   Routes,
@@ -10,10 +6,9 @@ import {
   Navigate,
   Link,
 } from "react-router";
-import {
-  isAdminAuthenticated,
-  subscribeToAdminAuth,
-} from "./auth/adminAuth.js";
+import AuthProvider, { useAuth } from "./auth/AuthProvider.jsx";
+import AuthPage from "./pages/AuthPage.jsx";
+import SignOutButton from "./components/auth/SignOutButton.jsx";
 import Subjects from "./pages/Subjects";
 import SmartAssistant from "./pages/SmartAssistant";
 import Challenges from "./pages/Challenges";
@@ -36,9 +31,13 @@ import CurriculumSearch from "./pages/CurriculumSearch.jsx";
 
 function PageRoutes() {
   const { pathname, search, hash } = useLocation();
-  const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated);
-
-  useEffect(() => subscribeToAdminAuth(setIsAdmin), []);
+  const { user, isAdmin, loading } = useAuth();
+  const accountClasses = "shrink-0 rounded-lg border border-white/25 px-2 py-2 text-xs font-bold hover:bg-white/10 sm:px-3";
+  const accountAction = loading ? null : user ? (
+    <SignOutButton className={accountClasses} />
+  ) : (
+    <Link to="/login" className={accountClasses}>تسجيل الدخول</Link>
+  );
 
   return (
     <>
@@ -47,6 +46,7 @@ function PageRoutes() {
           pathname={pathname}
           basePath={import.meta.env.BASE_URL.slice(0, -1)}
           isAdmin={isAdmin}
+          accountAction={accountAction}
           renderLink={(
             path: string,
             label: string,
@@ -76,6 +76,8 @@ function PageRoutes() {
         />
       </div>
       <Routes>
+        <Route path="/login" element={<AuthPage key="login" />} />
+        <Route path="/register" element={<AuthPage key="register" register />} />
         <Route path="/react/scholarships" element={<Scholarships />} />
         <Route path="/react/saved-items" element={<SavedItemsPage />} />
         <Route path="/react/madarik-aniqadh" element={<RescuePage />} />
@@ -83,11 +85,7 @@ function PageRoutes() {
         <Route
           path="/react/admin-dashboard"
           element={
-            isAdmin ? (
-              <AdminDashboard />
-            ) : (
-              <Navigate to="/react/personal-profile" replace />
-            )
+            <AdminRoute />
           }
         />
         <Route path="/react/level-analysis" element={<LevelAnalysis />} />
@@ -135,10 +133,30 @@ function PageRoutes() {
   );
 }
 
+function AdminRoute() {
+  const { user, isAdmin, loading } = useAuth();
+
+  if (loading) return <main dir="rtl" className="madarik-page"><p role="status">جاري التحقق من الصلاحية…</p></main>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (!isAdmin) {
+    return (
+      <main dir="rtl" className="madarik-page">
+        <h1>لوحة الإدارة</h1>
+        <p className="mt-2">حسابك ما عنده صلاحية إدارة.</p>
+        <Link to="/" className="mt-4 inline-block text-[#2459DB] underline">العودة للرئيسية</Link>
+      </main>
+    );
+  }
+
+  return <AdminDashboard />;
+}
+
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <PageRoutes />
+      <AuthProvider>
+        <PageRoutes />
+      </AuthProvider>
     </BrowserRouter>
   );
 }

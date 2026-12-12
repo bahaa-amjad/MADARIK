@@ -1,7 +1,11 @@
 import { useState } from "react";
 import useMockData from "../hooks/useMockData.js";
 import { readPageControls } from "../services/pageControls.js";
-import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
+import { primaryButtonClasses } from "../styles/tailwindClasses.js";
+import RoadmapStats from "../components/roadmap/RoadmapStats.jsx";
+import ProposalList from "../components/roadmap/ProposalList.jsx";
+import ProposalForm from "../components/roadmap/ProposalForm.jsx";
+import DevelopmentStages from "../components/roadmap/DevelopmentStages.jsx";
 
 const buttonClasses = primaryButtonClasses + " px-3 text-sm";
 
@@ -21,14 +25,6 @@ export default function DevelopmentRoadmap() {
 
   const features = editedFeatures ?? initialData?.features ?? [];
   const canEdit = initialData !== null;
-  const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
-
-  const pinnedIndex = features.findIndex((feature) => feature.name === pinnedProposal);
-  const orderedFeatures = features.map((feature, index) => ({ feature, index }));
-  if (pinnedIndex > 0) {
-    const [pinned] = orderedFeatures.splice(pinnedIndex, 1);
-    orderedFeatures.unshift(pinned);
-  }
 
   function vote(index) {
     const updatedFeatures = [...features];
@@ -59,75 +55,14 @@ export default function DevelopmentRoadmap() {
         <p className="mt-2 text-sm leading-relaxed text-[#52647A]">{roadmapVoting ? "استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية." : "استعرض المقترحات والميزات التي تدعم رحلتك التعليمية."}</p>
       </header>
 
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[
-          { label: "ميزات أُطلقت", count: initialData?.released, id: "released-count" },
-          { label: "قيد التطوير", count: initialData?.inDevelopment, id: "development-count" },
-          { label: "المقترحات", count: features.length, id: "proposal-count" },
-          { label: "إجمالي الأصوات", count: totalVotes, id: "vote-count" },
-        ].map(({ label, count, id }) => (
-          <div key={id} className={panelClasses}>
-            <p className="text-sm text-[#52647A]">{label}</p>
-            <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{canEdit ? count : "—"}</p>
-          </div>
-        ))}
-      </div>
+      <RoadmapStats initialData={initialData} features={features} canEdit={canEdit} />
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-        <section className={panelClasses + " min-w-0 lg:col-span-2"}>
-          <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
-          <p className="mb-3 text-sm text-[#52647A]">{roadmapVoting ? "اختَر الفكرة اللي بتفيدك وصوّت إلها." : "التصويت على المقترحات متوقف حاليًا."}</p>
-          {!canEdit && (
-            <p role={error ? "alert" : "status"} className="mb-3 text-sm text-[#52647A]">
-              {error || "جاري تحميل المقترحات..."}
-            </p>
-          )}
-          <div id="features" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {orderedFeatures.map(({ feature, index }) => (
-              <article key={index} className="flex flex-col gap-3 rounded-lg border border-[#D2DCEA] p-3">
-                <div>
-                  {index === pinnedIndex && <span className="mb-1 inline-block rounded-md bg-[#EAF1FF] px-2 py-1 text-xs font-bold text-[#2459DB]">مثبّت</span>}
-                  <h3 className="break-words font-bold text-[#142847]">{feature.name}</h3>
-                  {feature.description && <p className="mt-1 text-sm text-[#52647A]">{feature.description}</p>}
-                  <p className="mt-2 text-sm font-medium text-[#2459DB]">عدد الأصوات: {feature.votes}</p>
-                </div>
-                <div className="mt-auto flex flex-wrap gap-2">
-                  {roadmapVoting && (
-                    <button type="button" onClick={() => vote(index)} className={buttonClasses}>
-                      صوّت لهذه الميزة
-                    </button>
-                  )}
-                  <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-                    عرض التفاصيل
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ProposalList features={features} pinnedProposal={pinnedProposal} roadmapVoting={roadmapVoting} canEdit={canEdit} error={error} vote={vote} showComingSoon={showComingSoon} buttonClasses={buttonClasses} />
 
         <div className="grid gap-4">
-          {roadmapSuggestions && (
-            <form onSubmit={addFeature} className={panelClasses}>
-              <h2 className="mb-3 text-lg font-bold text-[#142847]">اقترح ميزة جديدة</h2>
-              <label htmlFor="feature-name" className="mb-1 block text-sm">اسم الميزة</label>
-              <input className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]" id="feature-name" placeholder="مثال: تذكير قبل الامتحان" value={featureName} onChange={(e) => setFeatureName(e.target.value)} required />
-              <button type="submit" disabled={!canEdit} className={buttonClasses + " w-full disabled:opacity-50"}>إضافة الميزة</button>
-            </form>
-          )}
-
-          <section className={panelClasses}>
-            <h2 className="mb-3 text-lg font-bold text-[#142847]">حالات التطوير</h2>
-            <ul className="mb-3 grid grid-cols-2 gap-2 text-sm">
-              <li>مقترحة <span className="block text-[#52647A]">وصلت كفكرة جديدة</span></li>
-              <li className="text-[#2459DB]">قيد التصويت <span className="block text-[#52647A]">الطلاب بصوّتوا عليها</span></li>
-              <li className="text-[#92400E]">قيد التطوير <span className="block text-[#52647A]">التيم عم يشتغل عليها</span></li>
-              <li className="text-[#166534]">تم الإطلاق <span className="block text-[#52647A]">صارت متاحة بالموقع</span></li>
-            </ul>
-            <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-              شرح مراحل التطوير
-            </button>
-          </section>
+          {roadmapSuggestions && <ProposalForm featureName={featureName} setFeatureName={setFeatureName} addFeature={addFeature} canEdit={canEdit} buttonClasses={buttonClasses} />}
+          <DevelopmentStages showComingSoon={showComingSoon} />
         </div>
       </div>
     </main>

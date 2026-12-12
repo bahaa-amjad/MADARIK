@@ -90,7 +90,7 @@ export default defineConfig({
         if (siteBase === "/") return;
         // Pages serves files directly, so each React route needs an entry for refreshes.
         const aliases = getHtmlFiles().map(file => file.slice(0, -5).toLowerCase());
-        for (const route of [...legacyPaths.values(), ...aliases]) {
+        for (const route of [...legacyPaths.values(), ...aliases, "/login", "/register"]) {
           const folder = join(dir, route);
           mkdirSync(folder, { recursive: true });
           copyFileSync(join(dir, "index.html"), join(folder, "index.html"));
