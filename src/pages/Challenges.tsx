@@ -60,8 +60,8 @@ function Challenges() {
 
   return (
     <main className="mt-40 mr-10 ml-10 flex flex-col gap-4 pb-6 max-sm:mt-40  max-sm:mr-2 max-md:ml-2 max-md:mr-4 max-lg:ml-4 max-lg:mr-4">
-        <div className="flex flex-row gap-4 h-full w-full max-sm:flex-col max-md:flex-col max-lg:flex-col max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
-            <div className="w-[50%] bg-white p-4 flex flex-row gap-2 rounded-[13px] shadow-md max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px] ">
+        <div className="flex flex-row gap-4 h-full w-full max-sm:flex-col max-md:flex-col max-lg:flex-col max-lg:w-full">
+            <div className="w-[50%] bg-white p-4 flex flex-row gap-2 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="h-[50px] w-[50px] bg-[#e8edf6] rounded-[15px] flex items-center justify-center ">
                     <div className="scale-[160%]">🎖️</div>
 
@@ -73,21 +73,21 @@ function Challenges() {
 
                 </div>
             </div>
-            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="flex flex-col items-center justify-center gap-2 ">
                     <p className="font-bold text-[20px]">0</p>
                     <p className="text-[12px] text-[#7b899e]">تحديات انضممت لها</p>
                 </div>
 
             </div>
-            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="flex flex-col items-center justify-center gap-2">
                     <p className="font-bold text-[20px]">0</p>
                     <p className="text-[12px] text-[#7b899e]">شارات مكتسبة</p>
                 </div>
 
             </div>
-            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="flex flex-col items-center justify-center gap-2">
                     <p className="font-bold text-[20px]">6</p>
                     <p className="text-[12px] text-[#7b899e]">تحديات متاحة</p>
@@ -96,8 +96,8 @@ function Challenges() {
 
         </div>
 
-        <div className="flex flex-row gap-4 h-full w-full max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
-            <div className="w-[60%] bg-white h-full rounded-[13px] shadow-md p-4 flex flex-col gap-2">
+        <div className="flex flex-row gap-4 h-full w-full max-lg:w-full max-md:flex-col">
+            <div className="w-[60%] bg-white h-full rounded-[13px] shadow-md p-4 flex flex-col gap-2 max-md:w-full">
                 <div className="flex flex-row gap justify-between">
                     <div className="flex flex-col gap-4 h-full w-full ">
                         <p className="font-bold">خطوات استخدام الصفحة</p>
@@ -148,7 +148,7 @@ function Challenges() {
 
         </div>
 
-            <div className="w-[50%] bg-white h-full rounded-[13px] shadow-md p-4 flex flex-col gap-4 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+            <div className="w-[50%] bg-white h-full rounded-[13px] pb-[137px] shadow-md p-4 flex flex-col gap-4 max-lg:w-full">
                 <div>
                     <h4 className="font-bold h-full w-full text-[12px]">هدفي في هذا القسم</h4>
                 </div>
@@ -170,8 +170,8 @@ function Challenges() {
             </div>
         </div>
 
-        <div className="flex flex-col gap-4 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]" >
-            <div className="grid grid-cols-2 gap-4">
+        <div className="flex flex-col gap-4 max-lg:w-full" >
+            <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 {challenges.map((challenge, index) => {
                     
                     if (filter === "joined" && !challenge.joined) {
