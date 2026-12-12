@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import useToggle from "../hooks/useToggle.js";
-import HeaderNavigation from "../components/header/HeaderNavigation.jsx";
-import HeaderTools from "../components/header/HeaderTools.jsx";
+import useToggle from "../../hooks/useToggle.js";
+import HeaderNavigation from "./HeaderNavigation.jsx";
+import HeaderTools from "./HeaderTools.jsx";
 
 const pages = [
   { path: "/Home.html", label: "الرئيسية" },

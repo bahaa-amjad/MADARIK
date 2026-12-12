@@ -1,7 +1,7 @@
-import SignOutButton from "../components/auth/SignOutButton.jsx";
-import PageControls from "../components/admin/PageControls.jsx";
-import ContentReview from "../components/admin/ContentReview.jsx";
-import { primaryButtonClasses } from "../styles/tailwindClasses.js";
+import SignOutButton from "../../auth/SignOutButton.jsx";
+import PageControls from "./PageControls.jsx";
+import ContentReview from "./ContentReview.jsx";
+import { primaryButtonClasses } from "../../styles/tailwindClasses.js";
 
 const fieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 text-[#1E293B] placeholder:text-[#52647A]";
 const buttonClasses = primaryButtonClasses + " px-3";

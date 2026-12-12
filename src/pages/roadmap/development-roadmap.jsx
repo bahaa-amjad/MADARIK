@@ -1,11 +1,11 @@
 import { useState } from "react";
-import useMockData from "../hooks/useMockData.js";
-import { readPageControls } from "../services/pageControls.js";
-import { primaryButtonClasses } from "../styles/tailwindClasses.js";
-import RoadmapStats from "../components/roadmap/RoadmapStats.jsx";
-import ProposalList from "../components/roadmap/ProposalList.jsx";
-import ProposalForm from "../components/roadmap/ProposalForm.jsx";
-import DevelopmentStages from "../components/roadmap/DevelopmentStages.jsx";
+import useMockData from "../../hooks/useMockData.js";
+import { readPageControls } from "../../services/pageControls.js";
+import { primaryButtonClasses } from "../../styles/tailwindClasses.js";
+import RoadmapStats from "./RoadmapStats.jsx";
+import ProposalList from "./ProposalList.jsx";
+import ProposalForm from "./ProposalForm.jsx";
+import DevelopmentStages from "./DevelopmentStages.jsx";
 
 const buttonClasses = primaryButtonClasses + " px-3 text-sm";
 

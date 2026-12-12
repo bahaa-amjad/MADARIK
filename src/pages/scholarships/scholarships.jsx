@@ -1,8 +1,8 @@
-import { readPageControls } from "../services/pageControls.js";
-import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
-import FeaturedScholarship from "../components/scholarships/FeaturedScholarship.jsx";
-import UniversityPrograms from "../components/scholarships/UniversityPrograms.jsx";
-import ScholarshipFilters from "../components/scholarships/ScholarshipFilters.jsx";
+import { readPageControls } from "../../services/pageControls.js";
+import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../../styles/tailwindClasses.js";
+import FeaturedScholarship from "./FeaturedScholarship.jsx";
+import UniversityPrograms from "./UniversityPrograms.jsx";
+import ScholarshipFilters from "./ScholarshipFilters.jsx";
 
 const scholarshipsUrl = "https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/";
 
