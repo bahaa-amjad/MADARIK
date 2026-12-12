@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { readPageControls } from "../services/pageControls.js";
 import useToggle from "../hooks/useToggle.js";
 
 const weenUrl = "https://ween.ps/search?universityId=338a3b90-6827-42e7-9073-7c2b8036012b";
@@ -270,6 +271,7 @@ const buttonClasses = "inline-block rounded-lg bg-[#2459DB] px-4 py-2 text-sm fo
 const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1D46AD]";
 
 export default function Scholarships() {
+  const { scholarshipFilters } = readPageControls();
   const { isOpen: showTerms, toggle: toggleTerms } = useToggle();
   const { isOpen: showPrograms, toggle: togglePrograms } = useToggle();
   const { isOpen: showFilters, toggle: toggleFilters } = useToggle(true);
@@ -365,7 +367,7 @@ export default function Scholarships() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-4">
+      <div className={"grid grid-cols-1 items-start gap-4" + (scholarshipFilters ? " lg:grid-cols-4" : "")}>
         <section aria-labelledby="programs-title" className={panelClasses + " min-w-0 lg:col-span-3"}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -423,76 +425,78 @@ export default function Scholarships() {
           </div>
         </section>
 
-        <aside aria-labelledby="filter-title" className={panelClasses}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="filter-title" className="text-lg font-bold text-[#142847]">خيارات البحث</h2>
-            <button
-              type="button"
-              aria-expanded={showFilters}
-              aria-controls="filter-options"
-              onClick={toggleFilters}
-              className={buttonClasses}
-            >
-              {showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}
-            </button>
-          </div>
+        {scholarshipFilters && (
+          <aside aria-labelledby="filter-title" className={panelClasses}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="filter-title" className="text-lg font-bold text-[#142847]">خيارات البحث</h2>
+              <button
+                type="button"
+                aria-expanded={showFilters}
+                aria-controls="filter-options"
+                onClick={toggleFilters}
+                className={buttonClasses}
+              >
+                {showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}
+              </button>
+            </div>
 
-          <div id="filter-options" hidden={!showFilters}>
-            <p id="filter-description" className="mb-3 mt-1 text-sm text-[#52647A]">الفلاتر قيد الإعداد.</p>
+            <div id="filter-options" hidden={!showFilters}>
+              <p id="filter-description" className="mb-3 mt-1 text-sm text-[#52647A]">الفلاتر قيد الإعداد.</p>
 
-            <fieldset aria-describedby="filter-description" className="grid gap-3 text-sm text-[#52647A]">
-              <legend className="sr-only">فلاتر التخصصات الجامعية</legend>
-              <button type="button" onClick={showFilterAlert} className={filterFieldClasses}>مسح الخيارات</button>
+              <fieldset aria-describedby="filter-description" className="grid gap-3 text-sm text-[#52647A]">
+                <legend className="sr-only">فلاتر التخصصات الجامعية</legend>
+                <button type="button" onClick={showFilterAlert} className={filterFieldClasses}>مسح الخيارات</button>
 
-              <label className="grid gap-1">
-                المعدل
-                <input type="number" placeholder="أدخل معدلك" value="" onChange={showFilterAlert} className={filterFieldClasses} />
-              </label>
-
-              {[
-                { label: "الفرع", placeholder: "اختر الفرع", options: ["الأدبي", "العلمي", "الصناعي"] },
-                { label: "المنطقة", placeholder: "اختر المنطقة", options: ["الضفة الغربية", "قطاع غزة"] },
-                { label: "المدينة", placeholder: "اختر المدينة", options: ["نابلس", "رام الله", "الخليل", "جنين", "غزة"] },
-                { label: "الجامعة", placeholder: "اختر الجامعة", options: ["جامعة النجاح الوطنية"] },
-                { label: "الدرجة العلمية", placeholder: "اختر الدرجة العلمية", options: ["دبلوم", "بكالوريوس", "ماجستير", "دكتوراه"] },
-              ].map(({ label, placeholder, options }) => (
-                <label key={label} className="grid gap-1">
-                  {label}
-                  <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
-                    <option value="" disabled>{placeholder}</option>
-                    {options.map((option) => <option key={option}>{option}</option>)}
-                  </select>
+                <label className="grid gap-1">
+                  المعدل
+                  <input type="number" placeholder="أدخل معدلك" value="" onChange={showFilterAlert} className={filterFieldClasses} />
                 </label>
-              ))}
 
-              <label className="grid gap-1">
-                الرسوم الدراسية
-                <input type="range" min="0" max="10000" value="10000" onChange={showFilterAlert} className="w-full accent-[#2459DB]" />
-                <span>حتى 10,000 دينار</span>
-              </label>
-
-              <label className="grid gap-1">
-                التصنيف
-                <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
-                  <option value="" disabled>اختر التصنيف الرئيسي</option>
-                  {["الصحة", "الهندسة", "العلوم", "التكنولوجيا", "العلوم الإنسانية"].map((category) => (
-                    <option key={category}>{category}</option>
-                  ))}
-                </select>
-              </label>
-
-              <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
-                <p className="font-medium">خيارات إضافية</p>
-                {["برامج جديدة", "برامج مميزة", "للإناث فقط"].map((label) => (
-                  <label key={label} className="flex items-center gap-2">
-                    <input type="checkbox" checked={false} onChange={showFilterAlert} />
+                {[
+                  { label: "الفرع", placeholder: "اختر الفرع", options: ["الأدبي", "العلمي", "الصناعي"] },
+                  { label: "المنطقة", placeholder: "اختر المنطقة", options: ["الضفة الغربية", "قطاع غزة"] },
+                  { label: "المدينة", placeholder: "اختر المدينة", options: ["نابلس", "رام الله", "الخليل", "جنين", "غزة"] },
+                  { label: "الجامعة", placeholder: "اختر الجامعة", options: ["جامعة النجاح الوطنية"] },
+                  { label: "الدرجة العلمية", placeholder: "اختر الدرجة العلمية", options: ["دبلوم", "بكالوريوس", "ماجستير", "دكتوراه"] },
+                ].map(({ label, placeholder, options }) => (
+                  <label key={label} className="grid gap-1">
                     {label}
+                    <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
+                      <option value="" disabled>{placeholder}</option>
+                      {options.map((option) => <option key={option}>{option}</option>)}
+                    </select>
                   </label>
                 ))}
-              </div>
-            </fieldset>
-          </div>
-        </aside>
+
+                <label className="grid gap-1">
+                  الرسوم الدراسية
+                  <input type="range" min="0" max="10000" value="10000" onChange={showFilterAlert} className="w-full accent-[#2459DB]" />
+                  <span>حتى 10,000 دينار</span>
+                </label>
+
+                <label className="grid gap-1">
+                  التصنيف
+                  <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
+                    <option value="" disabled>اختر التصنيف الرئيسي</option>
+                    {["الصحة", "الهندسة", "العلوم", "التكنولوجيا", "العلوم الإنسانية"].map((category) => (
+                      <option key={category}>{category}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
+                  <p className="font-medium">خيارات إضافية</p>
+                  {["برامج جديدة", "برامج مميزة", "للإناث فقط"].map((label) => (
+                    <label key={label} className="flex items-center gap-2">
+                      <input type="checkbox" checked={false} onChange={showFilterAlert} />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          </aside>
+        )}
       </div>
 
       <a href={import.meta.env.BASE_URL + "Home.html"} className={linkClasses + " mt-5 inline-block"}>العودة إلى الصفحة الرئيسية</a>

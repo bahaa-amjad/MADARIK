@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { readPageControls } from "../services/pageControls.js";
 
 const panelClasses = "rounded-xl border border-[#D2DCEA] bg-white p-4 shadow-sm";
 const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 text-sm font-medium text-white hover:bg-[#1D46AD]";
 const infoButtonClasses = "rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]";
 
 export default function DevelopmentRoadmap() {
+  const { roadmapVoting, roadmapSuggestions } = readPageControls();
   const [featureName, setFeatureName] = useState("");
   const [features, setFeatures] = useState([]);
   const [initialData, setInitialData] = useState(null);
@@ -49,7 +51,7 @@ export default function DevelopmentRoadmap() {
   function addFeature(e) {
     e.preventDefault();
     const name = featureName.trim();
-    if (!canEdit || name === "") {
+    if (!roadmapSuggestions || !canEdit || name === "") {
       return;
     }
     setFeatures([...features, { name, votes: 0 }]);
@@ -65,7 +67,7 @@ export default function DevelopmentRoadmap() {
       <header className="mb-5">
         <p className="text-sm font-bold text-[#2459DB]">شاركنا أفكارك</p>
         <h1 className="mt-1">خارطة تطوير مَدارك</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#52647A]">استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية.</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#52647A]">{roadmapVoting ? "استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية." : "استعرض المقترحات والميزات التي تدعم رحلتك التعليمية."}</p>
       </header>
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -85,7 +87,7 @@ export default function DevelopmentRoadmap() {
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
         <section className={panelClasses + " min-w-0 lg:col-span-2"}>
           <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
-          <p className="mb-3 text-sm text-[#52647A]">أمثلة على أفكار ممكن تتطوّر مستقبلاً. اختَر الفكرة اللي بتفيدك وصوّت إلها.</p>
+          <p className="mb-3 text-sm text-[#52647A]">{roadmapVoting ? "اختَر الفكرة اللي بتفيدك وصوّت إلها." : "التصويت على المقترحات متوقف حاليًا."}</p>
           {!canEdit && (
             <p role={error ? "alert" : "status"} className="mb-3 text-sm text-[#52647A]">
               {error || "جاري تحميل المقترحات..."}
@@ -100,9 +102,11 @@ export default function DevelopmentRoadmap() {
                   <p className="mt-2 text-sm font-medium text-[#2459DB]">عدد الأصوات: {feature.votes}</p>
                 </div>
                 <div className="mt-auto flex flex-wrap gap-2">
-                  <button type="button" onClick={() => vote(index)} className={buttonClasses}>
-                    صوّت لهذه الميزة
-                  </button>
+                  {roadmapVoting && (
+                    <button type="button" onClick={() => vote(index)} className={buttonClasses}>
+                      صوّت لهذه الميزة
+                    </button>
+                  )}
                   <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
                     عرض التفاصيل
                   </button>
@@ -113,19 +117,21 @@ export default function DevelopmentRoadmap() {
         </section>
 
         <div className="grid gap-4">
-          <form onSubmit={addFeature} className={panelClasses}>
-            <h2 className="mb-3 text-lg font-bold text-[#142847]">اقترح ميزة جديدة</h2>
-            <label htmlFor="feature-name" className="mb-1 block text-sm">اسم الميزة</label>
-            <input
-              className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]"
-              id="feature-name"
-              placeholder="مثال: تذكير قبل الامتحان"
-              value={featureName}
-              onChange={(e) => setFeatureName(e.target.value)}
-              required
-            />
-            <button type="submit" disabled={!canEdit} className={buttonClasses + " w-full disabled:opacity-50"}>إضافة الميزة</button>
-          </form>
+          {roadmapSuggestions && (
+            <form onSubmit={addFeature} className={panelClasses}>
+              <h2 className="mb-3 text-lg font-bold text-[#142847]">اقترح ميزة جديدة</h2>
+              <label htmlFor="feature-name" className="mb-1 block text-sm">اسم الميزة</label>
+              <input
+                className="mb-3 w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 placeholder:text-[#52647A]"
+                id="feature-name"
+                placeholder="مثال: تذكير قبل الامتحان"
+                value={featureName}
+                onChange={(e) => setFeatureName(e.target.value)}
+                required
+              />
+              <button type="submit" disabled={!canEdit} className={buttonClasses + " w-full disabled:opacity-50"}>إضافة الميزة</button>
+            </form>
+          )}
 
           <section className={panelClasses}>
             <h2 className="mb-3 text-lg font-bold text-[#142847]">حالات التطوير</h2>
