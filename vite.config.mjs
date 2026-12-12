@@ -2,6 +2,15 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { readdirSync, readFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
+import { roadmapData } from "./src/mock/roadmap.mjs";
+import { adminData } from "./src/mock/admin-content.mjs";
+import { scholarshipPrograms } from "./src/mock/scholarship-programs.mjs";
+
+const mockResponses = new Map([
+  ["mock/roadmap.txt", roadmapData],
+  ["mock/admin-content.txt", adminData],
+  ["mock/scholarship-programs.txt", scholarshipPrograms],
+]);
 
 let siteBase = "/";
 
@@ -26,6 +35,28 @@ function getHtmlFiles() {
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: "madarik-mock-api",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const url = new URL(req.url, "http://localhost");
+          const base = server.config.base;
+          const fileName = url.pathname.slice(base.length);
+          if (req.method !== "GET" || !url.pathname.startsWith(base) || !mockResponses.has(fileName)) {
+            return next();
+          }
+
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(JSON.stringify(mockResponses.get(fileName)));
+        });
+      },
+      generateBundle() {
+        // GitHub Pages serves static files, so emit the same response for each URL.
+        for (const [fileName, data] of mockResponses) {
+          this.emitFile({ type: "asset", fileName, source: JSON.stringify(data) });
+        }
+      },
+    },
     {
       name: "madarik-html-pages",
       configResolved(config) {

@@ -48,7 +48,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     let active = true;
 
-    fetch(import.meta.env.BASE_URL + "mock/admin-content.json")
+    fetch(import.meta.env.BASE_URL + "mock/admin-content.txt")
       .then((response) => {
         if (!response.ok) throw new Error("تعذّر تحميل محتوى لوحة الإدارة.");
         return response.json();

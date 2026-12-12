@@ -16,7 +16,7 @@ export default function DevelopmentRoadmap() {
   useEffect(() => {
     let active = true;
 
-    fetch(import.meta.env.BASE_URL + "mock/roadmap.json")
+    fetch(import.meta.env.BASE_URL + "mock/roadmap.txt")
       .then((response) => {
         if (!response.ok) throw new Error("تعذّر تحميل المقترحات.");
         return response.json();

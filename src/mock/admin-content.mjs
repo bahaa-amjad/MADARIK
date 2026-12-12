@@ -1,4 +1,4 @@
-{
+export const adminData = {
   "questionCount": 248,
   "items": [
     {
@@ -73,4 +73,4 @@
       "status": "مفعل"
     }
   ]
-}
+};
