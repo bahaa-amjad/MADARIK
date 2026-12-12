@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+
 type Challenge = {
   icon: string;
   name: string;
@@ -21,6 +22,7 @@ function Challenges() {
   
   const [filter, setFilter] = useState("all");
 
+ 
   function toggleJoin(index: number): void {
     const newList = [...challenges];
     const c = newList[index];
@@ -28,6 +30,7 @@ function Challenges() {
     setChallenges(newList);
   }
 
+  
   function filterClass(name: string): string {
     const classes = "pt-[8px] pb-[8px] pr-[13px] pl-[13px] rounded-[10px] font-bold border border-1 border-[#e8edf6]";
     if (filter === name) {
@@ -56,40 +59,35 @@ function Challenges() {
   }
 
   return (
-    <main dir="rtl" className="madarik-page flex flex-col gap-4">
-        <header className="mb-1">
-          <p className="text-sm font-bold text-[#2459DB]">التعلّم بالممارسة</p>
-          <h1 className="mt-1">التحديات</h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#52647A]">اختر نشاطًا دراسيًا، وتابع خطواتك وشاراتك المكتسبة.</p>
-        </header>
-        <div className="challenge-summary flex w-full flex-row flex-wrap gap-4">
-            <div className="min-w-[min(100%,280px)] flex-[2] rounded-[13px] bg-white p-4 shadow-md flex flex-row items-center gap-3">
+    <main className="mt-40 mr-10 ml-10 flex flex-col gap-4 pb-6 max-sm:mt-40  max-sm:mr-2 max-md:ml-2 max-md:mr-4 max-lg:ml-4 max-lg:mr-4">
+        <div className="flex flex-row gap-4 h-full w-full max-sm:flex-col max-md:flex-col max-lg:flex-col max-lg:w-full">
+            <div className="w-[50%] bg-white p-4 flex flex-row gap-2 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="h-[50px] w-[50px] bg-[#e8edf6] rounded-[15px] flex items-center justify-center ">
                     <div className="scale-[160%]">🎖️</div>
 
                 </div>
                 <div className="flex flex-col gap-2 ">
                     <p className="text-[15px] font-bold ">تحديات يمكن قياسها</p>
-                    <p className="text-[#7b899e] text-[12px] "> شاهد مسار الشارات وتقدّمك، واختر نشاطًا دراسيًا يدعم تحديًا واحدًا على الأقل.</p>
-                    <p className="text-[#2459db] text-[12px] font-bold ">المكافآت هنا رقمية وتجريبية.</p>
+                    <p className="text-[#7b899e] text-[11px] "> شاهد مسار الشارات وتقدّمك، واختر نشاطًا دراسيًا يدعم تحديًا واحدًا على الأقل.</p>
+                    <p className="text-[#2459db] text-[12px] font-bold ">المكافآت هنا رقمية وتجريبية..</p>
 
                 </div>
             </div>
-            <div className="min-w-[145px] flex-1 rounded-[13px] bg-white p-4 shadow-md">
+            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="flex flex-col items-center justify-center gap-2 ">
                     <p className="font-bold text-[20px]">0</p>
                     <p className="text-[12px] text-[#7b899e]">تحديات انضممت لها</p>
                 </div>
 
             </div>
-            <div className="min-w-[145px] flex-1 rounded-[13px] bg-white p-4 shadow-md">
+            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="flex flex-col items-center justify-center gap-2">
                     <p className="font-bold text-[20px]">0</p>
                     <p className="text-[12px] text-[#7b899e]">شارات مكتسبة</p>
                 </div>
 
             </div>
-            <div className="min-w-[145px] flex-1 rounded-[13px] bg-white p-4 shadow-md">
+            <div className="w-[16.6%] bg-white p-8 rounded-[13px] shadow-md max-lg:w-full">
                 <div className="flex flex-col items-center justify-center gap-2">
                     <p className="font-bold text-[20px]">6</p>
                     <p className="text-[12px] text-[#7b899e]">تحديات متاحة</p>
@@ -98,26 +96,32 @@ function Challenges() {
 
         </div>
 
-        <div className="challenge-workspace flex w-full flex-row items-stretch gap-4 max-lg:flex-col">
-            <div className="min-w-0 flex-[1.2] rounded-[13px] bg-white p-4 shadow-md flex flex-col gap-3">
-                <section className="compact-disclosure">
-                    <h2 className="flex flex-wrap items-center justify-between gap-2 font-bold ">
-                        <span>خطوات استخدام الصفحة</span>
-                        <span dir="rtl" className="step-counter"><bdi>{doneSteps}</bdi> من <bdi>3</bdi> خطوات</span>
-                    </h2>
-                    <div className="mt-2 space-y-2">
-                        <p className="text-sm text-slate-600">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
-                        <label className="flex cursor-pointer items-center gap-2 rounded-[13px] border border-[#e8edf6] bg-[#f7f9fd] p-3 text-sm">
-                            <input type="checkbox" id="sss" checked={step1} onChange={() => setStep1(!step1)} /> انضم لتحدٍ دراسي
-                        </label>
-                        <label className="flex cursor-pointer items-center gap-2 rounded-[13px] border border-[#e8edf6] bg-[#f7f9fd] p-3 text-sm">
-                            <input type="checkbox" id="ssa" checked={step2} onChange={() => setStep2(!step2)} /> أنجز نشاطًا فعليًا يخدم التحدي
-                        </label>
-                        <label className="flex cursor-pointer items-center gap-2 rounded-[13px] border border-[#e8edf6] bg-[#f7f9fd] p-3 text-sm">
-                            <input type="checkbox" id="saa" checked={step3} onChange={() => setStep3(!step3)} /> تحقق من تقدّم الشارات
-                        </label>
+        <div className="flex flex-row gap-4 h-full w-full max-lg:w-full max-md:flex-col">
+            <div className="w-[60%] bg-white h-full rounded-[13px] shadow-md p-4 flex flex-col gap-2 max-md:w-full">
+                <div className="flex flex-row gap justify-between">
+                    <div className="flex flex-col gap-4 h-full w-full ">
+                        <p className="font-bold">خطوات استخدام الصفحة</p>
+                        <p className="text-[#7b899e] text-[12px]">خطوات شخصية اختيارية تساعدك تتقن استخدام هذا القسم، ولا تمنح نقاطًا تلقائيًا.</p>
                     </div>
-                </section>
+                    <div className=" ">
+                        <p className="text-[13px] w-16 bg-[#f1f4f8] text-[#8692a7]  pr-4 pl-4 rounded-[7px]">{doneSteps} / 3 خطوة</p>
+                    </div>
+                </div>
+            <div>
+
+            </div>
+                <div className="bg-[#f7f9fd] p-3 border border-1 border-[#e8edf6] rounded-[13px] flex flex-row gap-2">
+                    <input type="checkbox" id="sss" checked={step1} onChange={() => setStep1(!step1)} />
+                    <label htmlFor="sss" className={step1 ? "text-[13px] line-through" : "text-[13px]"}>انضم لتحدٍ دراسي</label>
+                </div>
+                <div className="bg-[#f7f9fd] p-3 border border-1 border-[#e8edf6] rounded-[13px] flex flex-row gap-2">
+                    <input type="checkbox" id="ssa" checked={step2} onChange={() => setStep2(!step2)} />
+                    <label htmlFor="ssa" className={step2 ? "text-[13px] line-through" : "text-[13px]"}>أنجز نشاطًا فعليًا يخدم التحدي</label>
+                </div>
+                <div className="bg-[#f7f9fd] p-3 border border-1 border-[#e8edf6] rounded-[13px] flex flex-row gap-2">
+                    <input type="checkbox" id="saa" checked={step3} onChange={() => setStep3(!step3)} />
+                    <label htmlFor="saa" className={step3 ? "text-[13px] line-through" : "text-[13px]"}>تحقق من تقدّم الشارات</label>
+                </div>
 
             <div className="flex flex-row gap-2">
                 <button className="bg-[#eaf1ff] text-[#2459db] pt-[8px] pb-[8px] pr-[13px] pl-[13px] rounded-[10px] font-bold" onClick={showNotAvailable}>
@@ -144,36 +148,42 @@ function Challenges() {
 
         </div>
 
-            <section className="compact-disclosure min-w-0 flex-1 rounded-[13px] bg-white p-4 shadow-md">
-                <h2 className="font-bold ">هدفي في هذا القسم</h2>
-                <div className="mt-2 flex flex-col gap-3">
-                    <p className="text-sm text-[#52647a]">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
+            <div className="w-[50%] bg-white h-full rounded-[13px] pb-[137px] shadow-md p-4 flex flex-col gap-4 max-lg:w-full">
+                <div>
+                    <h4 className="font-bold h-full w-full text-[12px]">هدفي في هذا القسم</h4>
+                </div>
+                <div>
+                    <h6 className="font-bold h-full w-full text-[10px] text-[#7b899e]">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</h6>
+                </div>
                 <div className="flex flex-col gap-1">
-                    <label htmlFor="saw" className="font-bold h-full w-full text-[12px] text-[#7b899e]">هدفي هذا الاسبوع</label>
+                    <label htmlFor="saw" className="font-bold h-full w-full text-[10px] text-[#7b899e]">هدفي هذا الاسبوع</label>
                     <input className="bg-[#f7f9fd] p-2 rounded-[13px] border border-1 border-[#e8edf6]" type="text" id="saw" placeholder="اكتب نص" onKeyDown={(e) => { if (e.key === "Enter") showAdded(); }} />
                 </div>
                 <div className="flex flex-col gap-1">
-                    <label htmlFor="saw" className="font-bold h-full w-full text-[12px] text-[#7b899e]">ملاحظاتي</label>
+                    <label htmlFor="saw" className="font-bold h-full w-full text-[10px] text-[#7b899e]">ملاحظاتي</label>
                     <textarea className="bg-[#f7f9fd] p-2 rounded-[13px] border border-1 border-[#e8edf6]" name="ss" id="" placeholder="دون" onKeyDown={(e) => { if (e.key === "Enter") showAdded(); }}></textarea>
                 </div>
-                <p className="text-sm text-[#52647a]">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
+                <div>
+                    <p className="font-bold h-full w-full text-[10px] text-[#7b899e]">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
                 </div>
-            </section>
+
+            </div>
         </div>
 
-        <div className="flex w-full flex-col gap-4">
-            <div className="challenge-grid grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="flex flex-col gap-4 max-lg:w-full" >
+            <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 {challenges.map((challenge, index) => {
-
+                    
                     if (filter === "joined" && !challenge.joined) {
                         return null;
                     }
+                    
                     if (filter === "completed") {
                         return null;
                     }
 
                     return (
-                        <div key={challenge.name} className="challenge-card h-full min-w-0 bg-white flex gap-3 flex-col p-4 rounded-[13px] shadow-md">
+                        <div key={challenge.name} className="h-full bg-white flex gap-4 flex-col p-4 rounded-[13px] shadow-md">
                             <div className="flex flex-row justify-between">
                                 <div className="h-[50px] w-[50px] bg-[#e8edf6] rounded-[15px] flex items-center justify-center">
                                     <div className="scale-[160%]">{challenge.icon}</div>
@@ -189,7 +199,7 @@ function Challenges() {
                             </div>
                             <div className="flex flex-row justify-between">
                                 <div>
-                                    <p dir="rtl" className="text-sm text-[#52647a]"><bdi>0</bdi> من <bdi>{challenge.goal.split("/")[0]}</bdi></p>
+                                    <p className="text-[12px] text-[#8692a7]">{challenge.goal}</p>
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-[14px]">0%</h4>
