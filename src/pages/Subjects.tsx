@@ -95,7 +95,7 @@ function Subjects() {
   return (
     <main className="mt-40 mr-10 ml-10 max-sm:mt-40  max-sm:ml-4 max-sm:mr-4 max-md:ml-4 max-md:mr-4 max-lg:ml-4 max-lg:mr-4">
       <div className="flex flex-col">
-        <div className="bg-[white] shadow-md rounded-[13px] w-full h-full flex max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+        <div className="bg-[white] shadow-md rounded-[13px] w-full h-full flex max-lg:w-full">
           <div className="flex flex-row justify-between items-center p-4 w-full max-sm:flex-col flex-col">
 
               <p className="block  text-xs relative">
@@ -117,8 +117,8 @@ function Subjects() {
         </div>
       </div>
 
-      <div className="w-full mt-4 flex flex-row justify-between gap-4 h-full max-sm:w-[560px] max-md:ml-4 max-md:w-[720px] max-lg:w-[960px] ">
-        <div className="bg-[white] w-[25%]  rounded-[13px] shadow-md pb-4">
+      <div className="w-full mt-4 flex flex-row justify-between gap-4 h-full max-md:ml-4 max-lg:w-full max-sm:flex-wrap">
+        <div className="bg-[white] w-[25%]  rounded-[13px] shadow-md pb-4 max-sm:w-[46%]">
           <div className="flex flex-col pr-4 pt-4">
             <div>
               <h2 className="w-full text-[25px] font-bold text-[#2459db]">
@@ -130,7 +130,7 @@ function Subjects() {
             </div>
           </div>
         </div>
-        <div className="bg-[white] w-[25%] rounded-[13px] shadow-md">
+        <div className="bg-[white] w-[25%] rounded-[13px] shadow-md max-sm:w-[46%]">
           <div className="flex flex-col pr-4 pt-4">
             <div>
               <h2 className="w-full text-[25px] font-bold text-[#2459db]">
@@ -142,7 +142,7 @@ function Subjects() {
             </div>
           </div>
         </div>
-        <div className="bg-[white] w-[25%] rounded-[13px] shadow-md">
+        <div className="bg-[white] w-[25%] rounded-[13px] shadow-md max-sm:w-[46%]">
           <div className="flex flex-col pr-4 pt-4">
             <div>
               <h2 className="w-full text-[25px] font-bold text-[#2459db]">
@@ -154,7 +154,7 @@ function Subjects() {
             </div>
           </div>
         </div>
-        <div className="bg-[white] w-[25%] rounded-[13px] shadow-md">
+        <div className="bg-[white] w-[25%] rounded-[13px] shadow-md max-sm:w-[46%]">
           <div className="flex flex-col pr-4 pt-4">
             <div>
               <h2 className=" text-[25px] font-bold text-[#2459db]">
@@ -171,8 +171,8 @@ function Subjects() {
         </div>
       </div>
 
-      <div className="bg-[#f7f9fd] shadow-md rounded-[13px] h-[95px] flex flex-row justify-between items-center p-4 w-full mt-4 max-sm:w-[560px] max-sm:w-[560px]:ml-4 max-md:w-[720px] max-lg:w-[960px]">
-        <div  className="w-full flex-col justify-center p-4">
+      <div className="bg-[#f7f9fd] shadow-md rounded-[13px] h-[95px] flex flex-row justify-between items-center p-4 w-full mt-4 max-lg:w-full">
+        <div  className="w-full flex-col justify-center p-4 overflow-hidden">
           <div>
             <p className="text-[11px] font-bold text-[#2459db]">أكمل من حيث توقفت</p>
           </div>
@@ -189,7 +189,7 @@ function Subjects() {
         </div>
       </div>
 
-      <div className="w-full mt-4 h-full flex flex-row justify-between gap-4 h-[90px] max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+      <div className="w-full mt-4 h-full flex flex-row justify-between gap-4 h-[90px] max-lg:w-full">
         <div className="bg-[white] w-[50%] rounded-[13px] shadow-md flex flex-row justify-between  p-4">
           <div className="flex flex-col justify-around">
             <h3 className="font-bold">📅 أقرب الامتحانات</h3>
@@ -210,7 +210,7 @@ function Subjects() {
         </div>
       </div>
 
-      <div className="bg-[white] shadow-md rounded-[13px] w-full h-full flex mt-4 p-[21px] max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+      <div className="bg-[white] shadow-md rounded-[13px] w-full h-full flex mt-4 p-[21px] max-lg:w-full">
         <div className="flex flex-col  w-full">
           <div className="flex flex-row justify-between w-full">
             <div>
@@ -218,7 +218,7 @@ function Subjects() {
               <p className="text-[11px] text-[#7b899e] mb-8">الأزرق لإنجاز الدروس، والأخضر لإتقان الإجابات. «لا بيانات» يعني لم تسجل إجابات في المادة.</p>
             </div>
             <div>
-              <span className="border-[1px] pt-[8px] pb-[8px] pl-[13px] pr-[13px] rounded-[9px] text-[12px] font-bold border-[#e8edf6] cursor-pointer" onClick={showNotAvailable}>تحليل المستوى الكامل ←</span>
+              <span className="border-[1px] pt-[8px] pb-[8px] pl-[13px] pr-[13px] rounded-[9px] text-[12px] font-bold border-[#e8edf6] cursor-pointer whitespace-nowrap" onClick={showNotAvailable}>تحليل المستوى الكامل ←</span>
             </div>
 
          </div>
@@ -377,7 +377,7 @@ function Subjects() {
 
         </div>
 
-      <div className="w-full h-[45px] flex mt-4 p-[10px] max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
+      <div className="w-full h-[45px] flex mt-4 p-[10px] max-lg:w-full">
         <div className="flex flex-row justify-between w-full">
           <div className="flex flex-col">
             <h3 className="text-[18px] font-bold">
@@ -394,7 +394,7 @@ function Subjects() {
 
       </div>
 
-      <div className="w-full h-full flex mt-4 p-[10px] flex flex-row gap-2 max-sm:w-[560px] ">
+      <div className="w-full h-full flex mt-4 p-[10px] flex flex-row gap-2 max-sm:w-full">
         <button className="bg-white w-[70px] h-[35px] text-[11px] text-center rounded-[99px] border-[1px] border-[#e8edf6] text-[#7b899e]" onClick={showNotAvailable}>
           كل المواد
         </button>
@@ -409,8 +409,8 @@ function Subjects() {
         </button>
       </div>
 
-      <div className="w-full flex mt-4 p-[10px] flex-col gap-4 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px]">
-        <div className="grid grid-cols-2 gap-4">
+      <div className="w-full flex mt-4 p-[10px] flex-col gap-4 max-lg:w-full">
+        <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
           {subjects.map((subject, index) => (
             <div key={subject.name} className="bg-white h-full shadow-md rounded-[16px] p-4 flex flex-col gap-2 border border-[#f4f7fd] hover:border-[blue]">
               <div className="flex flex-row justify-between"> {}

@@ -9,7 +9,7 @@ function SmartAssistant() {
   return (
     <main className="mt-40 mr-10 ml-10 max-sm:mt-40  max-sm:mr-4 max-md:ml-4 max-md:mr-4 max-lg:ml-4 max-lg:mr-4">
         <div className="flex flex-row justify-between gap-6 max-sm:flex-col max-md:flex-col max-lg:flex-col">
-            <div className="w-[65%] bg-white  flex flex-col p-4 gap-4 shadow-md rounded-[13px] max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px] max-sm:ml-4 ">
+            <div className="w-[65%] bg-white  flex flex-col p-4 gap-4 shadow-md rounded-[13px] max-sm:ml-4 max-lg:w-full">
                 <div className="w-full bg-white h-full flex flex-row ">
                     <div className="h-full w-full flex flex-row flex-1 gap-2">
                         <img src={assistantImg} alt="Ai-ASSITANT" className="rounded-[13px]" />
@@ -49,7 +49,7 @@ function SmartAssistant() {
                     <div className="w-[90%] bg-[#f7f9fd] p-3 h-full rounded-[10px] border border-1 border-[#e8edf6]">
                         <input type="text" className="w-full h-full focus:outline-hidden" placeholder="اكتب سؤال" />
                     </div>
-                    <div className="w-[10%] bg-[#2459db] rounded-[10px] shadow-md flex justify-center">
+                    <div className="w-[10%] min-w-[70px] bg-[#2459db] rounded-[10px] shadow-md flex justify-center">
                         <div className="w-[10%] bg-[#2459db] rounded-[10px] shadow-md flex justify-center">
                             <button className="text-[white] self-center w-[10%] bg-[#2459db] rounded-[10px] shadow-md flex justify-center" type="button" onClick={handleSend}>ارسال</button>
                         </div>
@@ -58,7 +58,7 @@ function SmartAssistant() {
 
             </div>
 
-            <div className="w-[35%] flex flex-col gap-6 max-sm:w-[560px] max-md:w-[720px] max-lg:w-[960px] max-sm:ml-4">
+            <div className="w-[35%] flex flex-col gap-6 max-sm:ml-4 max-lg:w-full">
 
                 <div className="bg-white p-4 flex flex-col gap-4 rounded-[13px] shadow-md pb-32">
                     <div>
