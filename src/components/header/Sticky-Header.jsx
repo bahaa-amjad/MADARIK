@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import useToggle from "../hooks/useToggle.js";
-import HeaderNavigation from "../components/header/HeaderNavigation.jsx";
-import HeaderTools from "../components/header/HeaderTools.jsx";
+import useToggle from "../../hooks/useToggle.js";
+import HeaderNavigation from "./HeaderNavigation.jsx";
+import HeaderTools from "./HeaderTools.jsx";
 
 const pages = [
   { path: "/Home.html", label: "الرئيسية" },
@@ -24,21 +24,13 @@ const pages = [
 
 const headerClasses = "fixed inset-x-0 top-0 z-30 max-h-[90dvh] overflow-x-hidden overflow-y-auto border-b border-white/10 bg-[#142847] px-4 py-3 text-white shadow-lg shadow-[#142847]/10 md:px-6 md:py-3 lg:max-h-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white";
 
-function renderDocumentLink(path, label, classes, current) {
-  return (
-    <a key={path} href={path} className={classes} aria-current={current ? "page" : undefined}>
-      {label}
-    </a>
-  );
-}
-
-/** @param {{basePath?: string, pathname?: string, isAdmin?: boolean, accountAction?: import("react").ReactNode, renderLink?: (path: string, label: string, classes: string, current: boolean) => import("react").ReactNode}} props */
+/** @param {{basePath?: string, pathname?: string, isAdmin?: boolean, accountAction?: import("react").ReactNode, renderLink: (path: string, label: string, classes: string, current: boolean) => import("react").ReactNode}} props */
 export default function Header({
   basePath = "",
   pathname = window.location.pathname.slice(basePath.length),
   isAdmin = false,
   accountAction = null,
-  renderLink = (path, label, classes, current) => renderDocumentLink(basePath + path, label, classes, current),
+  renderLink,
 }) {
   const header = useRef(null);
   const menuButton = useRef(null);

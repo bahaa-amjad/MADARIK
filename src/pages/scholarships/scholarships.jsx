@@ -1,8 +1,9 @@
-import { readPageControls } from "../services/pageControls.js";
-import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
-import FeaturedScholarship from "../components/scholarships/FeaturedScholarship.jsx";
-import UniversityPrograms from "../components/scholarships/UniversityPrograms.jsx";
-import ScholarshipFilters from "../components/scholarships/ScholarshipFilters.jsx";
+import { readPageControls } from "../../services/pageControls.js";
+import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../../styles/tailwindClasses.js";
+import FeaturedScholarship from "./FeaturedScholarship.jsx";
+import UniversityPrograms from "./UniversityPrograms.jsx";
+import ScholarshipFilters from "./ScholarshipFilters.jsx";
+import showComingSoon from "../showComingSoon.js";
 
 const scholarshipsUrl = "https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/";
 
@@ -20,10 +21,6 @@ const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1
 
 export default function Scholarships() {
   const { scholarshipFilters, scholarshipAnnouncement } = readPageControls();
-
-  function showComingSoon() {
-    window.alert("للأسف الشديد لسا ما ضفت اشي حاول مجدداً 😂");
-  }
 
   return (
     <main dir="rtl" className="madarik-page">

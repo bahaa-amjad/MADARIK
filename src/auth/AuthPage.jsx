@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { Link, Navigate } from "react-router";
-import { auth } from "../auth/firebase.js";
-import { useAuth } from "../auth/AuthProvider.jsx";
+import { auth } from "./firebase.js";
+import { useAuth } from "./AuthProvider.jsx";
 import { panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
 
 const inputClasses = "mt-1 block w-full rounded-lg border border-[#D2DCEA] px-3 py-2";
@@ -21,20 +21,19 @@ const messages = {
 
 export default function AuthPage({ register = false }) {
   const { user, isAdmin, loading } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const title = register ? "إنشاء حساب" : "تسجيل الدخول";
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
 
     try {
       const authenticate = register ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
-      await authenticate(auth, email.trim(), password);
+      await authenticate(auth, form.get("email").trim(), form.get("password"));
     } catch (error) {
       setError(messages[error.code] || "تعذّر إكمال العملية. جرّب مرة ثانية.");
       setBusy(false);
@@ -51,10 +50,10 @@ export default function AuthPage({ register = false }) {
         {!auth && <p role="alert" className="mt-3 text-sm text-[#B91C1C]">تسجيل الدخول بحاجة لإعداد Firebase.</p>}
         <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
           <label className="text-sm font-bold">البريد الإلكتروني
-            <input className={inputClasses} type="email" autoComplete="username" dir="ltr" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            <input className={inputClasses} type="email" name="email" autoComplete="username" dir="ltr" required />
           </label>
           <label className="text-sm font-bold">كلمة المرور
-            <input className={inputClasses} type="password" autoComplete={register ? "new-password" : "current-password"} minLength={register ? 6 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <input className={inputClasses} type="password" name="password" autoComplete={register ? "new-password" : "current-password"} minLength={register ? 6 : undefined} required />
           </label>
           {error && <p role="alert" className="text-sm text-[#B91C1C]">{error}</p>}
           <button type="submit" className={primaryButtonClasses + " px-4 disabled:opacity-50"} disabled={!auth || busy}>{busy ? "جاري التحقق…" : title}</button>

@@ -1,6 +1,6 @@
 import { panelClasses } from "../../styles/tailwindClasses.js";
 
-export default function RoadmapStats({ initialData, features, canEdit }) {
+export default function RoadmapStats({ initialData, features }) {
   const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
 
   return (
@@ -13,7 +13,7 @@ export default function RoadmapStats({ initialData, features, canEdit }) {
       ].map(({ label, count, id }) => (
         <div key={id} className={panelClasses}>
           <p className="text-sm text-[#52647A]">{label}</p>
-          <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{canEdit ? count : "—"}</p>
+          <p id={id} className="mt-1 text-2xl font-bold text-[#142847]">{initialData ? count : "—"}</p>
         </div>
       ))}
     </div>

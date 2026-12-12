@@ -22,7 +22,6 @@ export default function UniversityPrograms({ buttonClasses, linkClasses }) {
   });
 
   const programs = programData ?? [];
-  const loadingPrograms = programData === null && !programError;
   const matchingPrograms = programs.filter((program) => program.name.includes(search.trim()));
   const visiblePrograms = [
     ...matchingPrograms.filter((program) => favoriteIds.includes(program.id)),
@@ -60,7 +59,7 @@ export default function UniversityPrograms({ buttonClasses, linkClasses }) {
           <p className="my-3 text-sm text-[#52647A]" role="status">النتائج: {visiblePrograms.length} من {programs.length} · المفضلة: {favoriteIds.length}</p>
         ) : (
           <p className="my-3 text-sm text-[#52647A]" role={programError ? "alert" : "status"}>
-            {loadingPrograms ? "جاري تحميل التخصصات..." : programError}
+            {programError || "جاري تحميل التخصصات..."}
           </p>
         )}
 

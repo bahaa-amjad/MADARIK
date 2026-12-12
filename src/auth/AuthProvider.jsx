@@ -18,7 +18,7 @@ export default function AuthProvider({ children }) {
     if (!auth) return;
 
     return onAuthStateChanged(auth, (user) => {
-      setSession({ user, isAdmin: Boolean(user && adminUid && user.uid === adminUid), loading: false });
+      setSession({ user, isAdmin: user?.uid === adminUid, loading: false });
     });
   }, []);
 
