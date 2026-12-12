@@ -3,15 +3,18 @@ import useMockData from "../../hooks/useMockData.js";
 import { Link } from "react-router";
 import { readPageControls, savePageControls } from "../../services/pageControls.js";
 
+const fieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 text-[#1E293B] placeholder:text-[#52647A]";
+
 function hasProposals(data) {
   return Array.isArray(data?.features);
 }
 
 function PageSwitch({ name, label, description, settings, onToggle }) {
   const enabled = settings[name];
-  const switchClasses = enabled
-    ? "shrink-0 rounded-lg border border-[#2459DB] bg-[#EAF1FF] px-3 py-2 text-sm font-bold text-[#2459DB]"
-    : "shrink-0 rounded-lg border border-[#D2DCEA] bg-[#F5F7FB] px-3 py-2 text-sm font-bold text-[#52647A]";
+  const switchColors = enabled
+    ? "border-[#2459DB] bg-[#EAF1FF] text-[#2459DB]"
+    : "border-[#D2DCEA] bg-[#F5F7FB] text-[#52647A]";
+  const switchClasses = "shrink-0 rounded-lg border px-3 py-2 text-sm font-bold " + switchColors;
 
   return (
     <div className="flex items-center justify-between gap-3 border-t border-[#D2DCEA] py-3">
@@ -26,7 +29,7 @@ function PageSwitch({ name, label, description, settings, onToggle }) {
   );
 }
 
-export default function PageControls({ fieldClasses, buttonClasses }) {
+export default function PageControls({ buttonClasses }) {
   const [settings, setSettings] = useState(readPageControls);
   const [settingsMessage, setSettingsMessage] = useState("");
   const [announcement, setAnnouncement] = useState(settings.scholarshipAnnouncement);

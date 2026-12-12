@@ -43,10 +43,6 @@ export default function DevelopmentRoadmap() {
     setFeatureName("");
   }
 
-  function showComingSoon() {
-    window.alert("للأسف الشديد لسا ما ضفت اشي حاول مجدداً 😂");
-  }
-
   return (
     <main dir="rtl" className="madarik-page">
       <header className="mb-5">
@@ -55,14 +51,14 @@ export default function DevelopmentRoadmap() {
         <p className="mt-2 text-sm leading-relaxed text-[#52647A]">{roadmapVoting ? "استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية." : "استعرض المقترحات والميزات التي تدعم رحلتك التعليمية."}</p>
       </header>
 
-      <RoadmapStats initialData={initialData} features={features} canEdit={canEdit} />
+      <RoadmapStats initialData={initialData} features={features} />
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-        <ProposalList features={features} pinnedProposal={pinnedProposal} roadmapVoting={roadmapVoting} canEdit={canEdit} error={error} vote={vote} showComingSoon={showComingSoon} buttonClasses={buttonClasses} />
+        <ProposalList features={features} pinnedProposal={pinnedProposal} roadmapVoting={roadmapVoting} canEdit={canEdit} error={error} vote={vote} buttonClasses={buttonClasses} />
 
         <div className="grid gap-4">
           {roadmapSuggestions && <ProposalForm featureName={featureName} setFeatureName={setFeatureName} addFeature={addFeature} canEdit={canEdit} buttonClasses={buttonClasses} />}
-          <DevelopmentStages showComingSoon={showComingSoon} />
+          <DevelopmentStages />
         </div>
       </div>
     </main>

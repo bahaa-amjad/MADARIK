@@ -1,6 +1,7 @@
 import { infoButtonClasses, panelClasses } from "../../styles/tailwindClasses.js";
+import showComingSoon from "../showComingSoon.js";
 
-export default function ProposalList({ features, pinnedProposal, roadmapVoting, canEdit, error, vote, showComingSoon, buttonClasses }) {
+export default function ProposalList({ features, pinnedProposal, roadmapVoting, canEdit, error, vote, buttonClasses }) {
   const pinnedIndex = features.findIndex((feature) => feature.name === pinnedProposal);
   const orderedFeatures = features.map((feature, index) => ({ feature, index }));
   if (pinnedIndex > 0) {

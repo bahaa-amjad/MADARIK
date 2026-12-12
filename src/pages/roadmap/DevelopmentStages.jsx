@@ -1,6 +1,7 @@
 import { infoButtonClasses, panelClasses } from "../../styles/tailwindClasses.js";
+import showComingSoon from "../showComingSoon.js";
 
-export default function DevelopmentStages({ showComingSoon }) {
+export default function DevelopmentStages() {
   return (
     <section className={panelClasses}>
       <h2 className="mb-3 text-lg font-bold text-[#142847]">حالات التطوير</h2>

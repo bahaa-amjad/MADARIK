@@ -1,9 +1,7 @@
 import SignOutButton from "../../auth/SignOutButton.jsx";
 import PageControls from "./PageControls.jsx";
-import ContentReview from "./ContentReview.jsx";
 import { primaryButtonClasses } from "../../styles/tailwindClasses.js";
 
-const fieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-white px-3 py-2 text-[#1E293B] placeholder:text-[#52647A]";
 const buttonClasses = primaryButtonClasses + " px-3";
 
 export default function AdminDashboard() {
@@ -14,10 +12,9 @@ export default function AdminDashboard() {
           <h1>لوحة إدارة مدارك</h1>
           <SignOutButton className={buttonClasses + " text-sm"} />
         </div>
-        <p className="mt-1 text-sm text-[#52647A]">تحكّم بالخيارات الظاهرة للطلاب، وراجع المحتوى عند الحاجة.</p>
+        <p className="mt-1 text-sm text-[#52647A]">تحكّم بالخيارات الظاهرة للطلاب.</p>
       </header>
-      <PageControls fieldClasses={fieldClasses} buttonClasses={buttonClasses} />
-      <ContentReview fieldClasses={fieldClasses} buttonClasses={buttonClasses} />
+      <PageControls buttonClasses={buttonClasses} />
     </main>
   );
 }

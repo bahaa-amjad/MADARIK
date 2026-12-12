@@ -3,6 +3,18 @@ import { panelClasses } from "../../styles/tailwindClasses.js";
 
 const filterFieldClasses = "w-full rounded-lg border border-[#D2DCEA] bg-[#F5F7FB] px-3 py-2 text-[#52647A]";
 
+function FilterSelect({ label, placeholder, options, onChange }) {
+  return (
+    <label className="grid gap-1">
+      {label}
+      <select value="" onChange={onChange} className={filterFieldClasses}>
+        <option value="" disabled>{placeholder}</option>
+        {options.map((option) => <option key={option}>{option}</option>)}
+      </select>
+    </label>
+  );
+}
+
 export default function ScholarshipFilters({ buttonClasses }) {
   const { isOpen: showFilters, toggle: toggleFilters } = useToggle(true);
 
@@ -37,14 +49,8 @@ export default function ScholarshipFilters({ buttonClasses }) {
             { label: "المدينة", placeholder: "اختر المدينة", options: ["نابلس", "رام الله", "الخليل", "جنين", "غزة"] },
             { label: "الجامعة", placeholder: "اختر الجامعة", options: ["جامعة النجاح الوطنية"] },
             { label: "الدرجة العلمية", placeholder: "اختر الدرجة العلمية", options: ["دبلوم", "بكالوريوس", "ماجستير", "دكتوراه"] },
-          ].map(({ label, placeholder, options }) => (
-            <label key={label} className="grid gap-1">
-              {label}
-              <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
-                <option value="" disabled>{placeholder}</option>
-                {options.map((option) => <option key={option}>{option}</option>)}
-              </select>
-            </label>
+          ].map((filter) => (
+            <FilterSelect key={filter.label} {...filter} onChange={showFilterAlert} />
           ))}
 
           <label className="grid gap-1">
@@ -53,15 +59,7 @@ export default function ScholarshipFilters({ buttonClasses }) {
             <span>حتى 10,000 دينار</span>
           </label>
 
-          <label className="grid gap-1">
-            التصنيف
-            <select value="" onChange={showFilterAlert} className={filterFieldClasses}>
-              <option value="" disabled>اختر التصنيف الرئيسي</option>
-              {["الصحة", "الهندسة", "العلوم", "التكنولوجيا", "العلوم الإنسانية"].map((category) => (
-                <option key={category}>{category}</option>
-              ))}
-            </select>
-          </label>
+          <FilterSelect label="التصنيف" placeholder="اختر التصنيف الرئيسي" options={["الصحة", "الهندسة", "العلوم", "التكنولوجيا", "العلوم الإنسانية"]} onChange={showFilterAlert} />
 
           <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
             <p className="font-medium">خيارات إضافية</p>
