@@ -20,7 +20,7 @@ const messages = {
 };
 
 export default function AuthPage({ register = false }) {
-  const { user, loading } = useAuth();
+  const { user, isAdmin, loading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -42,7 +42,7 @@ export default function AuthPage({ register = false }) {
   }
 
   if (loading) return <main dir="rtl" className="madarik-page"><p role="status">جاري التحقق من تسجيل الدخول…</p></main>;
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={isAdmin ? "/react/admin-dashboard" : "/"} replace />;
 
   return (
     <main dir="rtl" className="madarik-page">
