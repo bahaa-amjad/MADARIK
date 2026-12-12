@@ -1,4 +1,4 @@
-{
+export const roadmapData = {
   "released": 12,
   "inDevelopment": 4,
   "features": [
@@ -43,4 +43,4 @@
       "description": "مكان تحفظ فيه الأسئلة اللي بدك ترجع تحلّها."
     }
   ]
-}
+};
