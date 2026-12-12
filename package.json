@@ -29,11 +29,13 @@
     "react-router": "^8.5.3"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "^0.28.2",
     "gh-pages": "^6.3.0",
+    "tailwindcss": "4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   }

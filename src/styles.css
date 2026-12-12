@@ -1,3 +1,7 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../index.html";
+
 * {
   box-sizing: border-box;
 }
