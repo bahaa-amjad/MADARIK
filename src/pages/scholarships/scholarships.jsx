@@ -44,9 +44,7 @@ export default function Scholarships() {
           {scholarships.map((scholarship) => (
             <article key={scholarship.name} className={panelClasses}>
               <h3 className="font-bold text-[#142847]">
-                <a href={scholarshipsUrl + "#heading--" + scholarship.section} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#2459DB]">
-                  {scholarship.name}
-                </a>
+                <a href={scholarshipsUrl + "#heading--" + scholarship.section} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#2459DB]">{scholarship.name}</a>
               </h3>
               <p className="mt-2 text-sm text-[#52647A]">{scholarship.description}</p>
             </article>
@@ -54,9 +52,7 @@ export default function Scholarships() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={linkClasses}>المصدر الرسمي لمنح جامعة النجاح</a>
-          <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-            التقديم عبر مدارك
-          </button>
+          <button type="button" onClick={showComingSoon} className={infoButtonClasses}>التقديم عبر مدارك</button>
         </div>
       </section>
 

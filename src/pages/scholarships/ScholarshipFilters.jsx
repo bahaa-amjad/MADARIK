@@ -7,10 +7,7 @@ function FilterSelect({ label, placeholder, options, onChange }) {
   return (
     <label className="grid gap-1">
       {label}
-      <select value="" onChange={onChange} className={filterFieldClasses}>
-        <option value="" disabled>{placeholder}</option>
-        {options.map((option) => <option key={option}>{option}</option>)}
-      </select>
+      <select value="" onChange={onChange} className={filterFieldClasses}><option value="" disabled>{placeholder}</option>{options.map((option) => <option key={option}>{option}</option>)}</select>
     </label>
   );
 }
@@ -26,9 +23,7 @@ export default function ScholarshipFilters({ buttonClasses }) {
     <aside aria-labelledby="filter-title" className={panelClasses}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="filter-title" className="text-lg font-bold text-[#142847]">خيارات البحث</h2>
-        <button type="button" aria-expanded={showFilters} aria-controls="filter-options" onClick={toggleFilters} className={buttonClasses}>
-          {showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}
-        </button>
+        <button type="button" aria-expanded={showFilters} aria-controls="filter-options" onClick={toggleFilters} className={buttonClasses}>{showFilters ? "إخفاء خيارات البحث" : "عرض خيارات البحث"}</button>
       </div>
 
       <div id="filter-options" hidden={!showFilters}>

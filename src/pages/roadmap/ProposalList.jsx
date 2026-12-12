@@ -14,9 +14,7 @@ export default function ProposalList({ features, pinnedProposal, roadmapVoting, 
       <h2 className="mb-3 text-lg font-bold text-[#142847]">الميزات المقترحة</h2>
       <p className="mb-3 text-sm text-[#52647A]">{roadmapVoting ? "اختَر الفكرة اللي بتفيدك وصوّت إلها." : "التصويت على المقترحات متوقف حاليًا."}</p>
       {!canEdit && (
-        <p role={error ? "alert" : "status"} className="mb-3 text-sm text-[#52647A]">
-          {error || "جاري تحميل المقترحات..."}
-        </p>
+        <p role={error ? "alert" : "status"} className="mb-3 text-sm text-[#52647A]">{error || "جاري تحميل المقترحات..."}</p>
       )}
       <div id="features" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {orderedFeatures.map(({ feature, index }) => (
@@ -29,13 +27,9 @@ export default function ProposalList({ features, pinnedProposal, roadmapVoting, 
             </div>
             <div className="mt-auto flex flex-wrap gap-2">
               {roadmapVoting && (
-                <button type="button" onClick={() => vote(index)} className={buttonClasses}>
-                  صوّت لهذه الميزة
-                </button>
+                <button type="button" onClick={() => vote(index)} className={buttonClasses}>صوّت لهذه الميزة</button>
               )}
-              <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-                عرض التفاصيل
-              </button>
+              <button type="button" onClick={showComingSoon} className={infoButtonClasses}>عرض التفاصيل</button>
             </div>
           </article>
         ))}
