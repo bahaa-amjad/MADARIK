@@ -467,7 +467,7 @@ function Subjects() {
 
               <div className="flex flex-row gap-3 ">
                 <div>
-                  <button className="bg-[#eaf1ff] text-[12px] text-[#2459db] font-bold rounded-[9px] pt-2 pl-2 pr-2 pb-2" onClick={showNotAvailable}>تابع الدرس</button>
+                  <button className="bg-[#eaf1ff] text-[12px] text-[#2459db] font-bold rounded-[9px] pt-2 pl-2 pr-2 pb-2" onClick={showNotAvailable}>تابع الدرس.</button>
                 </div>
                 <div>
                   <button className="border-1 border-[#e8edf6] text-[12px] rounded-[9px] pt-2 pl-2 pr-2 pb-2" onClick={showNotAvailable}>الهدف والامتحان</button>

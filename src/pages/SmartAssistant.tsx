@@ -19,7 +19,7 @@ function SmartAssistant() {
                         </div>
                     </div>
                     <div>
-                        <span className="h-full w-full flex-1 rounded-[9px] bg-[#ffbfbf] text-[#920b0b] font-bold pr-2 pl-2 pt-1 pb-1 text-[12px]">غير متاح حاليا !</span>
+                        <span className="h-full w-full flex-1 rounded-[9px] bg-[#ffbfbf] text-[#920b0b] font-bold pr-2 pl-2 pt-1 pb-1 text-[12px]">غير متاح حاليا .!</span>
                     </div>
 
                 </div>

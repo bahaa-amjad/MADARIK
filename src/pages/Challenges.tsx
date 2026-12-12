@@ -69,7 +69,7 @@ function Challenges() {
                 <div className="flex flex-col gap-2 ">
                     <p className="text-[15px] font-bold ">تحديات يمكن قياسها</p>
                     <p className="text-[#7b899e] text-[11px] "> شاهد مسار الشارات وتقدّمك، واختر نشاطًا دراسيًا يدعم تحديًا واحدًا على الأقل.</p>
-                    <p className="text-[#2459db] text-[12px] font-bold ">المكافآت هنا رقمية وتجريبية.</p>
+                    <p className="text-[#2459db] text-[12px] font-bold ">المكافآت هنا رقمية وتجريبية..</p>
 
                 </div>
             </div>
