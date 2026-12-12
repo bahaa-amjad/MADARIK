@@ -1,7 +1,6 @@
 import assistantImg from "../../image/Untitled-9.png";
 
 function SmartAssistant() {
-  // لما يكبس ارسال
   function handleSend(): void {
     alert("الخدمة غير متاحة حاليا");
   }

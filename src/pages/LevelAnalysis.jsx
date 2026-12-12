@@ -88,9 +88,7 @@ function LevelAnalysis() {
           ))}
         </div>
 
-        {/* القسم الثاني */}
         <div dir="rtl" className="m-4 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap">
-          {/* المربع الأول */}
           <section className="flex w-full min-w-0 flex-col gap-2 rounded-[15px] bg-[white] p-3 sm:min-w-[280px] sm:flex-[2] sm:w-auto">
             <div className="w-full">
               <section className="compact-disclosure">
@@ -121,19 +119,16 @@ function LevelAnalysis() {
             </div>
           </section>
 
-          {/* المربع الثاني */}
           <section className="compact-disclosure flex w-full min-w-0 flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4 sm:min-w-[250px] sm:flex-1 sm:w-auto">
             <h2 className="font-bold ">هدفي في هذا القسم</h2>
             <div className="mt-2">
               <p className="text-sm text-gray-600">سجّل هدفًا واضحًا أو ملاحظة خاصة بك. سيُحفظ على هذا الجهاز.</p>
 
-            {/*  الهدف الاسبوعي  */}
             <div className="flex flex-col gap-1 p-1">
               <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
               <input id="goal" type="text" placeholder="مثال : أراجع 3 مواد" className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
             </div>
 
-            {/* ملاحظاتي */}
             <div className="flex flex-col gap-1">
               <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
               <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
@@ -144,7 +139,6 @@ function LevelAnalysis() {
           </section>
         </div>
 
-        {/* الانجازات المحققه */}
         <div dir="rtl" className="m-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {achievementMetrics.map((metric) => (
             <section key={metric.label} className="flex items-center gap-3 rounded-[15px] border border-gray-200 bg-white p-4">
@@ -157,9 +151,7 @@ function LevelAnalysis() {
           ))}
         </div>
 
-        {/* الأداء والنشاط */}
         <div dir="rtl" className="m-4 grid grid-cols-1 items-start gap-5 md:grid-cols-3">
-          {/* الأداء حسب المادة */}
           <section className="rounded-[15px] border border-gray-200 bg-white p-5 md:col-span-2">
             <div className="mb-5 flex items-center justify-between">
               <strong>الأداء حسب المادة</strong>
@@ -185,7 +177,6 @@ function LevelAnalysis() {
           </section>
 
           <div className="flex flex-col gap-5">
-            {/* توزيع النشاط */}
             <section className="rounded-[15px] border border-gray-200 bg-white p-5">
               <strong className="mb-4 block">توزيع النشاط</strong>
 
@@ -203,7 +194,6 @@ function LevelAnalysis() {
               ))}
             </section>
 
-            {/* اقتراح المتابعة */}
             <section className="flex flex-col rounded-[15px] border border-emerald-200 bg-[#E6F8EF] p-5">
               <strong className="mb-1 text-emerald-700">اقتراح المتابعة</strong>
               <p className="mb-4 text-[12px] text-gray-500">ابدأ بحل سؤال تدريبي من إحدى المواد لتظهر دقة إجاباتك هنا.</p>
@@ -212,7 +202,6 @@ function LevelAnalysis() {
           </div>
         </div>
 
-        {/* المربع الاخير بالصفحة */}
         <section className="m-4 flex min-w-[280px] flex-[2] flex-col gap-2 rounded-[15px] bg-[white] p-3">
           <div className="w-full">
             <div className="flex items-center gap-2">
@@ -226,7 +215,6 @@ function LevelAnalysis() {
           </div>
         </section>
 
-        {/* تقدمي في مختبر مَدارك */}
         <section className="m-4 flex flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4">
           <div className="m-1 mb-5 flex items-center justify-between">
             <strong className="text-[16px]">تقدمي في مختبر مَدارك</strong>
@@ -252,7 +240,6 @@ function LevelAnalysis() {
           <p className="text-[12px] text-gray-500">نتائج المختبر منفصلة عن دقة الامتحانات الرسمية داخل تحليل المستوى؛ بعض الأدوات تقيس المشاركة لا صحة الإجابة.</p>
         </section>
 
-        {/* 🛟 مَدارك إنقاذ — الفجوات الأساسية */}
         <section className="m-4 flex flex-col gap-3 rounded-[10px] border border-gray-200 bg-white p-4">
           <div className="flex items-center justify-between">
             <h3 className="text-[16px] font-bold">🛟 مَدارك إنقاذ — الفجوات الأساسية</h3>

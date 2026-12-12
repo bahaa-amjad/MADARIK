@@ -8,7 +8,6 @@ import islamicImg from "../../image/Untitled-7.png";
 import techImg from "../../image/Untitled-8.png";
 import { useState } from "react";
 
-// شكل كل مادة
 type Subject = {
   name: string;
   image: string;
@@ -16,7 +15,6 @@ type Subject = {
 };
 
 function Subjects() {
-  // المواد اللي ظاهرة بالصفحة
   const [subjects, setSubjects] = useState<Subject[]>([
     { name: "رياضيات", image: mathImg, pinned: false },
     { name: "الفيزياء", image: physicsImg, pinned: false },
@@ -28,32 +26,27 @@ function Subjects() {
     { name: "تكنولجيا", image: techImg, pinned: false },
   ]);
 
-  // المواد اللي كبسنا عليها اخفاء
   const [hiddenSubjects, setHiddenSubjects] = useState<Subject[]>([]);
 
   function showNotAvailable(): void {
     alert("الخدمة غير متاحة حاليا");
   }
 
-  // تثبيت: بنطلع المادة أول وحدة، واذا كانت مثبتة بنلغي التثبيت
   function pinSubject(index: number): void {
     const newList = [...subjects];
     const subject = newList[index];
 
-    // اذا مثبتة: بنلغي التثبيت وبتضل بمكانها
     if (subject.pinned) {
       newList[index] = { name: subject.name, image: subject.image, pinned: false };
       setSubjects(newList);
       return;
     }
 
-    // اذا مش مثبتة: بنشيلها من مكانها وبنحطها أول وحدة
     newList.splice(index, 1);
     newList.unshift({ name: subject.name, image: subject.image, pinned: true });
     setSubjects(newList);
   }
 
-  // سهم فوق: بنبدل المادة مع اللي قبلها
   function moveUp(index: number): void {
     if (index === 0) {
       return;
@@ -65,7 +58,6 @@ function Subjects() {
     setSubjects(newList);
   }
 
-  // سهم تحت: بنبدل المادة مع اللي بعدها
   function moveDown(index: number): void {
     if (index === subjects.length - 1) {
       return;
@@ -77,7 +69,6 @@ function Subjects() {
     setSubjects(newList);
   }
 
-  // اخفاء: بنشيل المادة من القائمة وبنحطها بالمخفية
   function hideSubject(index: number): void {
     const newList = [...subjects];
     const subject = newList[index];
@@ -86,7 +77,6 @@ function Subjects() {
     setHiddenSubjects([...hiddenSubjects, subject]);
   }
 
-  // اظهار المخفية: بنرجع المواد المخفية لآخر القائمة
   function showHidden(): void {
     setSubjects([...subjects, ...hiddenSubjects]);
     setHiddenSubjects([]);
@@ -368,9 +358,9 @@ function Subjects() {
         <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
           {subjects.map((subject, index) => (
             <div key={subject.name} className="bg-white h-full shadow-md rounded-[16px] p-4 flex flex-col gap-2 border border-[#f4f7fd] hover:border-[blue]">
-              <div className="flex flex-row justify-between"> {/* الكبير */}
-                <div> {/* فريم الصورة والكتابة */}
-                  <div className="flex flex-row gap-2"> {/* الصورة */}
+              <div className="flex flex-row justify-between">{" "}
+                <div>{" "}
+                  <div className="flex flex-row gap-2">{" "}
                     <img className="rounded-[16px] w-12" src={subject.image} alt={subject.name} />
                     <div className="flex flex-col gap-1">
                       <h3 className="text-[15px] font-bold ">{subject.name}</h3>

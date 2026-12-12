@@ -83,16 +83,13 @@ function Home() {
 
   return (
     <main ref={page} id="home" dir="rtl" aria-labelledby="home-title" className="home-page">
-      {/* هان الشغل لمحمد جرادات */}
       <div className="space-y-6 sm:space-y-8">
-        {/* الشغل على المربع الثاني */}
         <header className="rounded-3xl bg-[#142847] p-5 text-white shadow-lg shadow-[#142847]/10 sm:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="min-w-0 flex-1">
               <span className="inline-flex rounded-full bg-white/10 px-3 py-1.5 text-sm font-bold text-[#EAF1FF]">منصتك للتعلّم والدراسة</span>
               <h1 id="home-title" className="mt-4 text-3xl font-black leading-tight text-balance sm:text-4xl">أهلًا بك في مَدارك</h1>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/85">كل درس تقطعه يقرّبك من هدفك. ابدأ بمادتك، رتّب خطتك، وتابع تقدّمك بخطوات واضحة.</p>
-              {/* صفحة موادي */}
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link to="/react/subjects" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 text-base font-bold text-[#142847] transition hover:bg-[#EAF1FF] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white">اذهب إلى موادي</Link>
                 <Link to="/react/my-study-plan" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/35 bg-white/10 px-5 py-3 text-base font-bold text-white transition hover:bg-white/20 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white">افتح خطتي الدراسية</Link>
@@ -108,8 +105,6 @@ function Home() {
           </div>
         </header>
 
-        {/* المخطط اليومي */}
-        {/* المساعد الذكي الخخ */}
         <section aria-labelledby="quick-access-title" className="rounded-3xl border border-[#D2DCEA] bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -123,8 +118,6 @@ function Home() {
           </div>
         </section>
 
-        {/* الشغل على المربع الخامس */}
-        {/* الانجازات المحققه */}
         <section aria-labelledby="progress-title" className="rounded-3xl border border-[#D2DCEA] bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-4">
             <p className="text-sm font-bold text-[#2459DB]">خطوة بخطوة</p>
@@ -146,7 +139,6 @@ function Home() {
           <p className="mt-4 rounded-xl bg-[#EAF1FF] px-4 py-3 text-sm leading-relaxed text-[#142847]">أنجزت 0 مهمة، وسجّلت 0 إجابة، ودرست 0 دقيقة تركيز.</p>
         </section>
 
-        {/* الشغل على المربع الثالث */}
         <section aria-labelledby="rescue-title" className="flex flex-col justify-between gap-5 rounded-3xl border border-[#D2DCEA] bg-white p-5 shadow-sm sm:p-6 md:flex-row md:items-center">
           <div className="max-w-3xl">
             <p className="text-sm font-bold text-[#2459DB]">دعم الطلاب المتراكمين</p>
@@ -156,8 +148,6 @@ function Home() {
           <Link to="/react/madarik-aniqadh" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-[#2459DB] px-5 py-3 text-base font-bold text-white transition hover:bg-[#1D46AD] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2459DB]">ابدأ مسار الإنقاذ <span className="mr-2" aria-hidden="true">←</span></Link>
         </section>
 
-        {/* الشغل على المربع الاول */}
-        {/* المربع الرابع */}
         <section aria-labelledby="coming-soon-title" className="rounded-3xl border border-[#D2DCEA] bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-5">
             <p className="text-sm font-bold text-[#2459DB]">ميزات نعمل عليها</p>
@@ -188,8 +178,6 @@ function Home() {
         </section>
 
         <p className="pb-2 text-center text-sm text-[#52647A]">الصفحة الرئيسية لموقع مَدارِك — أهلًا وسهلًا بك</p>
-        {/*هاي نهاي محددة الصفحة كاملة*/}
-        {/*ما حدا يكتب كود بعد هذا السطر*/}
       </div>
     </main>
   );

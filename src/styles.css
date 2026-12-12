@@ -513,7 +513,6 @@ main.madarik-page > header {
   }
 }
 
-/* Shared typography and step-counter rules for all nav pages */
 main :is(h1, h2, h3, h4, h5, h6, p, span, strong, small, label, button, a, input, select, textarea, td, th) {
   font-family: "Noto Sans Arabic", Arial, sans-serif;
 }
