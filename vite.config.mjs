@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { readdirSync, readFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { roadmapData } from "./src/mock/roadmap.mjs";
@@ -35,6 +36,7 @@ function getHtmlFiles() {
 export default defineConfig({
   plugins: [
     react(),
+    tailwindcss(),
     {
       name: "madarik-mock-api",
       configureServer(server) {
