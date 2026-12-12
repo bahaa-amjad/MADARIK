@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
+import { showUnavailableAction } from "../../show-no-results.js";
 
 const subjects = [
   "رياضيات",
@@ -64,11 +65,11 @@ const searchIndex = [
   { title: "تطبيقات الحاسوب", subject: "تكنولوجيا المعلومات", kind: "unit", detail: "وحدة من فروع المادة" },
   { title: "المشروعات التقنية", subject: "تكنولوجيا المعلومات", kind: "unit", detail: "وحدة من فروع المادة" },
 
-  { title: "مَدارك إنقاذ", subject: "جميع المواد", kind: "tool", detail: "تشخيص الفاقد والتراكم وخطة الطوارئ" },
+  { title: "مَدارك إنقاذ", subject: "جميع المواد", kind: "tool", detail: "تشخيص الفاقد والتراكم وخطة الطوارئ", route: "react/madarik-aniqadh" },
   { title: "منتدى الطلاب", subject: "مجتمع مَدارك", kind: "tool", detail: "نقاشات دراسية وأسئلة وتعليقات ومحفوظات" },
   { title: "تبادل الكتب والملخصات", subject: "مجتمع مَدارك", kind: "tool", detail: "مبادرة مشاركة الكتب والملخصات وطلبات الاحتياج" },
   { title: "اصطد الخطأ", subject: "مختبر مَدارك", kind: "studio", detail: "حدد أول خطوة خاطئة في حل مفصّل" },
-  { title: "مختبر مَدارك", subject: "مختبر مَدارك", kind: "studio", detail: "جرّب القوة والكتلة والدوال مباشرة" },
+  { title: "مختبر مَدارك", subject: "مختبر مَدارك", kind: "studio", detail: "جرّب القوة والكتلة والدوال مباشرة", route: "react/madarik-lab" },
 ];
 
 function normalizeTerm(value) {
@@ -112,7 +113,30 @@ function SearchFilters({ filter, onFilter }) {
   );
 }
 
-function SearchResults({ results, onSelect }) {
+const resultClass = "mb-[9px] flex w-full cursor-pointer items-center gap-[9px] rounded-[13px] border border-[#dce4ef] bg-white p-[11px] text-right transition hover:-translate-y-px hover:border-[#7fa8ee] hover:bg-[#EAF1FF] sm:gap-3 sm:p-3.5";
+
+function ResultRow({ item }) {
+  const content = (
+    <>
+      <span className="grid size-[42px] shrink-0 place-items-center rounded-xl bg-[#EAF1FF] text-xl text-[#2459DB]" aria-hidden="true">
+        {item.kind === "unit" ? "▤" : "⌕"}
+      </span>
+      <span className="min-w-0 flex-1">
+        <strong className="block wrap-break-word font-bold sm:text-lg">{item.title}</strong>
+        <span className="mt-1 block text-sm text-slate-600">{item.subject} · {item.detail}</span>
+      </span>
+      <span className="hidden shrink-0 text-xs text-slate-600 sm:inline">{kindNames[item.kind]}</span>
+      <span className="shrink-0 text-xs font-bold text-[#2459DB]">عرض ←</span>
+    </>
+  );
+
+  if (item.route) {
+    return <a href={import.meta.env.BASE_URL + item.route} className={resultClass}>{content}</a>;
+  }
+  return <button type="button" className={resultClass} onClick={showUnavailableAction}>{content}</button>;
+}
+
+function SearchResults({ results }) {
   return (
     <>
       <div className="flex items-center justify-between border-t border-[#e7edf5] pt-3.5 pb-2.5">
@@ -127,52 +151,9 @@ function SearchResults({ results, onSelect }) {
           </p>
         </div>
       ) : (
-        results.map((item, index) => (
-          <button
-            type="button"
-            className="mb-[9px] flex w-full cursor-pointer items-center gap-[9px] rounded-[13px] border border-[#dce4ef] bg-white p-[11px] text-right transition hover:-translate-y-px hover:border-[#7fa8ee] hover:bg-[#EAF1FF] sm:gap-3 sm:p-3.5"
-            key={item.subject + "-" + item.title + "-" + index}
-            onClick={() => onSelect(item)}
-          >
-            <span className="grid size-[42px] shrink-0 place-items-center rounded-[11px] bg-[#EAF1FF] text-[19px] text-[#2459DB]" aria-hidden="true">
-              {item.kind === "unit" ? "▤" : "⌕"}
-            </span>
-            <span className="min-w-0 flex-1">
-              <strong className="block [overflow-wrap:anywhere] text-base font-bold sm:text-lg">{item.title}</strong>
-              <span className="mt-1 block text-sm leading-relaxed text-slate-600">{item.subject} · {item.detail}</span>
-            </span>
-            <span className="hidden shrink-0 rounded-[7px] bg-[#f1f4f8] px-[9px] py-1.5 text-[12px] text-slate-500 sm:inline">
-              {kindNames[item.kind]}
-            </span>
-            <span className="shrink-0 text-[12px] font-extrabold text-[#2459DB]">عرض ←</span>
-          </button>
-        ))
+        results.map((item, index) => <ResultRow key={item.subject + "-" + item.title + "-" + index} item={item} />)
       )}
     </>
-  );
-}
-
-function ResultDialog({ result, onClose }) {
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#142847]/60 p-[18px]"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") onClose();
-      }}
-    >
-      <div role="dialog" aria-labelledby="curriculum-result-title" className="w-full max-w-[420px] rounded-[17px] bg-white p-[23px] shadow-xl">
-        <div className={eyebrowClass}>{kindNames[result.kind]}</div>
-        <h2 id="curriculum-result-title" className="mb-[9px] text-[19px] font-bold">{result.title}</h2>
-        <p className="text-xs leading-[1.9] text-slate-500">المادة: {result.subject}</p>
-        <p className="text-xs leading-[1.9] text-slate-500">{result.detail}</p>
-        <button type="button" autoFocus onClick={onClose} className="mt-3 cursor-pointer rounded-[9px] bg-[#EAF1FF] px-4 py-2.5 text-[12px] font-extrabold text-[#2459DB] hover:bg-blue-100">
-          إغلاق
-        </button>
-      </div>
-    </div>
   );
 }
 
@@ -185,27 +166,12 @@ export default function CurriculumSearch() {
   useEffect(() => {
     setQuery(incomingQuery);
   }, [incomingQuery]);
-  const [selectedResult, setSelectedResult] = useState(null);
-
-  const results = useMemo(() => {
-    const normalizedQuery = normalizeTerm(query);
-
-    return searchIndex
-      .filter((item) => {
-        const matchesSubject =
-          filter === "all" || item.subject === filter;
-
-        const searchableText = normalizeTerm(
-          item.title + " " + item.subject + " " + item.detail
-        );
-
-        const matchesQuery =
-          !normalizedQuery || searchableText.includes(normalizedQuery);
-
-        return matchesSubject && matchesQuery;
-      })
-      .slice(0, 45);
-  }, [query, filter]);
+  const normalizedQuery = normalizeTerm(query);
+  const results = searchIndex.filter((item) => {
+    const matchesSubject = filter === "all" || item.subject === filter;
+    const text = normalizeTerm(item.title + " " + item.subject + " " + item.detail);
+    return matchesSubject && text.includes(normalizedQuery);
+  }).slice(0, 45);
 
   function clearSearch() {
     setQuery("");
@@ -242,11 +208,9 @@ export default function CurriculumSearch() {
             نتائج من العناوين المفهرسة فقط؛ لا يوجد بحث بالذكاء الاصطناعي أو في محتويات الملفات بعد.
           </p>
           <SearchFilters filter={filter} onFilter={setFilter} />
-          <SearchResults results={results} onSelect={setSelectedResult} />
+          <SearchResults results={results} />
         </section>
       </div>
-
-      {selectedResult && <ResultDialog result={selectedResult} onClose={() => setSelectedResult(null)} />}
     </main>
   );
 }

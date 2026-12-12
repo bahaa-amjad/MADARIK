@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { showUnavailableAction } from "../../show-no-results.js";
 
 const cardClass = "rounded-xl border border-[#D2DCEA] bg-white p-4 min-[701px]:p-[22px]";
 const badgeClass = "shrink-0 rounded-full bg-[#EAF1FF] px-3 py-1.5 text-xs text-[#2459DB]";
@@ -114,15 +115,23 @@ function SemesterGoal() {
   );
 }
 
-export default function MyStudyPlan() {
-  const [courses, setCourses] = useState([
-    { id: 1, name: "مقدمة في البرمجة", code: "CS101", hours: 3, progress: 80, icon: "💻" },
-    { id: 2, name: "تطوير تطبيقات الويب", code: "CS202", hours: 3, progress: 65, icon: "🌐" },
-    { id: 3, name: "قواعد البيانات", code: "CS203", hours: 3, progress: 50, icon: "🗄️" },
-    { id: 4, name: "الرياضيات", code: "MATH101", hours: 3, progress: 75, icon: "📐" },
-    { id: 5, name: "اللغة الإنجليزية", code: "ENG101", hours: 3, progress: 90, icon: "📖" }
-  ]);
+const courses = [
+  { id: 1, name: "مقدمة في البرمجة", code: "CS101", hours: 3, progress: 80, icon: "💻" },
+  { id: 2, name: "تطوير تطبيقات الويب", code: "CS202", hours: 3, progress: 65, icon: "🌐" },
+  { id: 3, name: "قواعد البيانات", code: "CS203", hours: 3, progress: 50, icon: "🗄️" },
+  { id: 4, name: "الرياضيات", code: "MATH101", hours: 3, progress: 75, icon: "📐" },
+  { id: 5, name: "اللغة الإنجليزية", code: "ENG101", hours: 3, progress: 90, icon: "📖" }
+];
 
+const days = [
+  { day: "الأحد", subjects: ["برمجة", "رياضيات"] },
+  { day: "الإثنين", subjects: ["قواعد بيانات"] },
+  { day: "الثلاثاء", subjects: ["React", "إنجليزي"] },
+  { day: "الأربعاء", subjects: ["برمجة"] },
+  { day: "الخميس", subjects: ["رياضيات", "React"] }
+];
+
+export default function MyStudyPlan() {
   const [tasks, setTasks] = useState([
     { id: 1, name: "حل واجب البرمجة", done: true },
     { id: 2, name: "مراجعة محاضرة React", done: false },
@@ -138,29 +147,6 @@ export default function MyStudyPlan() {
     ));
   }
 
-  function addCourse() {
-    const name = prompt("أدخل اسم المادة:");
-
-    if (name && name.trim()) {
-      setCourses([...courses, {
-        id: Date.now(),
-        name: name.trim(),
-        code: "NEW",
-        hours: 3,
-        progress: 0,
-        icon: "📘"
-      }]);
-    }
-  }
-
-  const days = [
-    { day: "الأحد", subjects: ["برمجة", "رياضيات"] },
-    { day: "الإثنين", subjects: ["قواعد بيانات"] },
-    { day: "الثلاثاء", subjects: ["React", "إنجليزي"] },
-    { day: "الأربعاء", subjects: ["برمجة"] },
-    { day: "الخميس", subjects: ["رياضيات", "React"] }
-  ];
-
   return (
     <div className="min-h-screen bg-[#E8EDF6] text-[#1E293B]" dir="rtl">
       <main id="study-plan" className="madarik-page scroll-mt-36">
@@ -174,7 +160,7 @@ export default function MyStudyPlan() {
 
         <PlanStats courses={courses} completed={completed} taskCount={tasks.length} />
 
-        <button type="button" onClick={addCourse} className="mb-5 cursor-pointer rounded-lg bg-[#2459DB] px-5 py-[11px] text-white hover:bg-[#1D46AD]">
+        <button type="button" onClick={showUnavailableAction} className="mb-5 cursor-pointer rounded-lg bg-[#2459DB] px-5 py-[11px] text-white hover:bg-[#1D46AD]">
           + إضافة مادة جديدة
         </button>
 

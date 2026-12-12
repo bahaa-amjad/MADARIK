@@ -1,16 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { showUnavailableAction } from "../../show-no-results.js";
 
 const STORAGE_KEY = "m-studio-v1";
 
 const studioCatalog = [
-  { id: "hunter", title: "اصطد الخطأ", emoji: "🐞", subtitle: "حدد أول خطوة خاطئة في حل مفصّل.", tag: "تحليل الأخطاء", time: "3 دقائق" },
-  { id: "scienceLab", title: "مختبر مَدارك", emoji: "🔬", subtitle: "جرّب القوة والكتلة والدوال مباشرة.", tag: "تعلّم بالتجربة", time: "5 دقائق" },
-  { id: "teach", title: "أنت الأستاذ", emoji: "🎓", subtitle: "اشرح لطالب افتراضي وصحّح سوء فهمه.", tag: "التعليم بالشرح", time: "4 دقائق" },
-  { id: "grader", title: "أنت المصحّح", emoji: "📝", subtitle: "وزّع علامات الحل وقارنها بسلم نموذجي.", tag: "التقييم", time: "3 دقائق" },
-  { id: "radar", title: "رادار اليقين", emoji: "🎯", subtitle: "قارن بين صحة إجابتك ومدى ثقتك بها.", tag: "الثقة المعرفية", time: "3 دقائق" },
-  { id: "creator", title: "اصنع السؤال", emoji: "✍️", subtitle: "اكتب سؤالًا بأربعة خيارات واختبره محليًا.", tag: "صناعة المحتوى", time: "5 دقائق" },
-  { id: "decision", title: "مسار القرار", emoji: "🧭", subtitle: "اختر مسار تجربة تتغير بياناتها بقراراتك.", tag: "حل المشكلات", time: "4 دقائق" }
+  { id: "hunter", title: "اصطد الخطأ", emoji: "🐞", subtitle: "حدد أول خطوة خاطئة في حل مفصّل.", tag: "تحليل الأخطاء" },
+  { id: "scienceLab", title: "مختبر مَدارك", emoji: "🔬", subtitle: "جرّب القوة والكتلة والدوال مباشرة.", tag: "تعلّم بالتجربة" },
+  { id: "teach", title: "أنت الأستاذ", emoji: "🎓", subtitle: "اشرح لطالب افتراضي وصحّح سوء فهمه.", tag: "التعليم بالشرح" },
+  { id: "grader", title: "أنت المصحّح", emoji: "📝", subtitle: "وزّع علامات الحل وقارنها بسلم نموذجي.", tag: "التقييم" },
+  { id: "radar", title: "رادار اليقين", emoji: "🎯", subtitle: "قارن بين صحة إجابتك ومدى ثقتك بها.", tag: "الثقة المعرفية" },
+  { id: "creator", title: "اصنع السؤال", emoji: "✍️", subtitle: "اكتب سؤالًا بأربعة خيارات واختبره محليًا.", tag: "صناعة المحتوى" },
+  { id: "decision", title: "مسار القرار", emoji: "🧭", subtitle: "اختر مسار تجربة تتغير بياناتها بقراراتك.", tag: "حل المشكلات" }
 ];
 
 function readStudioData() {
@@ -25,7 +24,7 @@ function readStudioData() {
   }
 }
 
-function LabBanner({ onStart }) {
+function LabBanner() {
   const actionClass = "rounded-[10px] px-4 py-2.5 text-[12px] font-extrabold";
 
   return (
@@ -35,11 +34,10 @@ function LabBanner({ onStart }) {
         <span className="text-[12px] font-black tracking-[3px] text-[#9de9ed]">MA D A R E K • STUDIO</span>
         <h2 className="my-2 text-[21px] font-black sm:text-[26px]">تعلّم بطريقة ما جرّبتها قبل ✨</h2>
         <p className="max-w-[610px] text-xs leading-loose text-[#d9e8ff]">
-          سبع تجارب للتفكير، والتفسير، واتخاذ القرار.
-          إجاباتك ونتائجك محفوظة في متصفحك.
+          تعرّف على سبع أفكار للتدريب على التفكير والتفسير واتخاذ القرار.
         </p>
         <div className="mt-4 flex flex-wrap gap-2.5">
-          <button type="button" onClick={onStart} className={actionClass + " cursor-pointer border border-transparent bg-white text-[#2459DB] hover:bg-[#EAF1FF]"}>
+          <button type="button" onClick={showUnavailableAction} className={actionClass + " cursor-pointer border border-transparent bg-white text-[#2459DB] hover:bg-[#EAF1FF]"}>
             ابدأ اصطد الخطأ ←
           </button>
           <a href={import.meta.env.BASE_URL + "level-analysis.html"} className={actionClass + " border border-white/40 bg-white/10 hover:bg-white/20"}>
@@ -76,14 +74,14 @@ function LabStats({ completed, total, questions }) {
   );
 }
 
-function LabTools({ countFor, onSelect }) {
+function LabTools({ logs }) {
   return (
     <section className="grid gap-4 sm:grid-cols-2 min-[1051px]:grid-cols-3">
       {studioCatalog.map((tool) => (
         <button
           key={tool.id}
           type="button"
-          onClick={() => onSelect(tool)}
+          onClick={showUnavailableAction}
           className="flex min-h-[190px] w-full cursor-pointer flex-col items-start gap-3 rounded-[18px] border border-[#d9e1ed] bg-white p-5 text-right shadow-sm transition hover:-translate-y-1 hover:border-[#76a0ee] focus-visible:outline-3 focus-visible:outline-[#91b1ff] sm:min-h-[220px]"
         >
           <span className="grid size-[53px] place-items-center rounded-[15px] bg-[#EAF1FF] text-[26px]" aria-hidden="true">{tool.emoji}</span>
@@ -91,7 +89,7 @@ function LabTools({ countFor, onSelect }) {
           <span className="text-sm leading-relaxed text-slate-600">{tool.subtitle}</span>
           <span className="mt-auto flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#e5eaf1] pt-3 text-sm font-semibold text-[#2459DB]">
             <span>{tool.tag}</span>
-            <span>{countFor(tool.id)} تجربة <span aria-hidden="true">←</span></span>
+            <span>{logs.filter((entry) => entry && entry.kind === tool.id).length} تجربة <span aria-hidden="true">←</span></span>
           </span>
         </button>
       ))}
@@ -99,83 +97,9 @@ function LabTools({ countFor, onSelect }) {
   );
 }
 
-function LabDialog({ tool, onClose, onLog }) {
-  const actionClass = "cursor-pointer rounded-[9px] px-4 py-[11px] text-[12px] font-extrabold";
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#142847]/60 p-[18px]"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") onClose();
-      }}
-    >
-      <div role="dialog" aria-labelledby="lab-dialog-title" className="w-full max-w-[430px] rounded-[18px] bg-white p-6 shadow-xl">
-        <div className="mb-[17px] flex items-center justify-between">
-          <span className="grid size-[52px] place-items-center rounded-[15px] bg-[#EAF1FF] text-[27px]" aria-hidden="true">{tool.emoji}</span>
-          <button type="button" autoFocus aria-label="إغلاق" onClick={onClose} className="size-[34px] cursor-pointer rounded-[9px] border border-[#dce3ed] text-xl text-slate-500 hover:bg-slate-50">
-            ×
-          </button>
-        </div>
-        <span className="text-xs font-bold text-[#2459DB]">{tool.tag}</span>
-        <h2 id="lab-dialog-title" className="my-[7px] text-xl font-bold">{tool.title}</h2>
-        <p className="text-xs leading-loose text-slate-500">{tool.subtitle}</p>
-        <p className="text-xs leading-loose text-slate-500">الوقت المتوقع: {tool.time}</p>
-        <div className="mt-5 flex gap-[9px]">
-          <button type="button" onClick={onLog} className={actionClass + " flex-1 bg-[#2459DB] text-white hover:bg-[#1D46AD]"}>
-            تسجيل تجربة
-          </button>
-          <button type="button" onClick={onClose} className={actionClass + " border border-[#dce3ed] text-slate-500 hover:bg-slate-50"}>
-            إغلاق
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function KnowledgeLab() {
-  const [studioData, setStudioData] = useState(readStudioData);
-  const [searchParams] = useSearchParams();
-  const [selectedTool, setSelectedTool] = useState(() =>
-    studioCatalog.find((tool) => tool.id === searchParams.get("view")) || null
-  );
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(studioData));
-  }, [studioData]);
-
-  const completed = new Set(studioData.logs.map(item => item.kind)).size;
-  const total = studioData.logs.length;
-
-  function studioCount(id) {
-    return studioData.logs.filter(item => item.kind === id).length;
-  }
-
-  function logStudio(kind) {
-    setStudioData(previous => ({
-      ...previous,
-      logs: [
-        {
-          id: Date.now(),
-          kind,
-          score: 0,
-          max: 0,
-          detail: "",
-          subject: "رياضيات",
-          when: new Date().toISOString()
-        },
-        ...previous.logs
-      ].slice(0, 250)
-    }));
-  }
-
-  function recordSelectedTool() {
-    logStudio(selectedTool.id);
-    setSelectedTool(null);
-  }
+  const { logs, questions } = readStudioData();
+  const completed = studioCatalog.filter((tool) => logs.some((entry) => entry && entry.kind === tool.id)).length;
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#E8EDF6] font-[Noto_Sans_Arabic,Arial,sans-serif] text-[#142847]">
@@ -188,9 +112,9 @@ export default function KnowledgeLab() {
           </p>
         </header>
 
-        <LabBanner onStart={() => setSelectedTool(studioCatalog[0])} />
-        <LabStats completed={completed} total={total} questions={studioData.questions.length} />
-        <LabTools countFor={studioCount} onSelect={setSelectedTool} />
+        <LabBanner />
+        <LabStats completed={completed} total={logs.length} questions={questions.length} />
+        <LabTools logs={logs} />
 
         <div className="mt-5 rounded-[13px] border border-[#d5e2f5] bg-[#EAF1FF] px-4 py-[13px] text-[12px] leading-loose text-[#52657e]">
           هذه أمثلة تعليمية صُممت لاختبار فكرة كل ميزة.
@@ -198,7 +122,6 @@ export default function KnowledgeLab() {
         </div>
       </main>
 
-      {selectedTool && <LabDialog tool={selectedTool} onClose={() => setSelectedTool(null)} onLog={recordSelectedTool} />}
     </div>
   );
 }
