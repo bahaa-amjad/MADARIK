@@ -34,6 +34,9 @@ function PageSwitch({ name, label, description, settings, onToggle }) {
 export default function AdminDashboard() {
   const [settings, setSettings] = useState(readPageControls);
   const [settingsMessage, setSettingsMessage] = useState("");
+  const [announcement, setAnnouncement] = useState(settings.scholarshipAnnouncement);
+  const [proposalNames, setProposalNames] = useState(null);
+  const [proposalError, setProposalError] = useState("");
   const [subject, setSubject] = useState("الرياضيات");
   const [question, setQuestion] = useState("");
   const [topic, setTopic] = useState("");
@@ -71,6 +74,27 @@ export default function AdminDashboard() {
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+
+    fetch(import.meta.env.BASE_URL + "mock/roadmap.txt")
+      .then((response) => {
+        if (!response.ok) throw new Error("تعذّر تحميل المقترحات.");
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data?.features)) throw new Error("تعذّر تحميل المقترحات.");
+        if (active) setProposalNames(data.features.map((feature) => feature.name));
+      })
+      .catch(() => {
+        if (active) setProposalError("تعذّر تحميل المقترحات.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const questionCount = canEdit ? initialData.questionCount + items.length - initialData.items.length : 0;
   const pendingCount = items.filter((item) => item.status === pendingStatus).length;
   const visibleItems = items.filter((item) => {
@@ -79,8 +103,8 @@ export default function AdminDashboard() {
     return matchesStatus && itemText.includes(search.trim().toLowerCase());
   });
 
-  function toggleSetting(name) {
-    const updated = { ...settings, [name]: !settings[name] };
+  function updateSetting(name, value) {
+    const updated = { ...settings, [name]: value };
     if (savePageControls(updated)) {
       setSettings(updated);
       setSettingsMessage("تم حفظ إعدادات الصفحة.");
@@ -89,7 +113,16 @@ export default function AdminDashboard() {
     }
   }
 
-  const enabledCount = Object.values(settings).filter(Boolean).length;
+  function toggleSetting(name) {
+    updateSetting(name, !settings[name]);
+  }
+
+  function saveAnnouncement(event) {
+    event.preventDefault();
+    updateSetting("scholarshipAnnouncement", announcement.trim());
+  }
+
+  const enabledCount = [settings.scholarshipFilters, settings.roadmapVoting, settings.roadmapSuggestions].filter(Boolean).length;
 
   function addQuestion(e) {
     e.preventDefault();
@@ -145,6 +178,12 @@ export default function AdminDashboard() {
               <Link to="/react/scholarships" className="text-sm font-medium text-[#2459DB] underline">فتح الصفحة</Link>
             </div>
             <PageSwitch name="scholarshipFilters" label="خيارات البحث الإضافية" description="إظهار لوحة الفلاتر بجانب قائمة التخصصات." settings={settings} onToggle={toggleSetting} />
+            <form onSubmit={saveAnnouncement} className="grid gap-2 border-t border-[#D2DCEA] pt-3">
+              <label htmlFor="scholarship-announcement" className="font-bold">إعلان فوق المنح</label>
+              <textarea id="scholarship-announcement" className={fieldClasses} rows={3} maxLength={240} value={announcement} onChange={(event) => setAnnouncement(event.target.value)} placeholder="اكتب نص الإعلان" />
+              <p className="text-sm text-[#52647A]">لحذف الإعلان، امسح النص واضغط حفظ.</p>
+              <button type="submit" className={buttonClasses + " justify-self-start"}>حفظ الإعلان</button>
+            </form>
           </section>
           <section className="rounded-xl border border-[#D2DCEA] p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -153,6 +192,18 @@ export default function AdminDashboard() {
             </div>
             <PageSwitch name="roadmapVoting" label="التصويت على المقترحات" description="إظهار زر التصويت في بطاقات الميزات." settings={settings} onToggle={toggleSetting} />
             <PageSwitch name="roadmapSuggestions" label="استقبال مقترحات جديدة" description="إظهار نموذج إضافة ميزة جديدة." settings={settings} onToggle={toggleSetting} />
+            <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
+              <label htmlFor="pinned-proposal" className="font-bold">تثبيت مقترح</label>
+              <select id="pinned-proposal" className={fieldClasses}
+                value={proposalNames?.includes(settings.pinnedProposal) ? settings.pinnedProposal : ""}
+                onChange={(event) => updateSetting("pinnedProposal", event.target.value)}
+                disabled={proposalNames === null}
+              >
+                <option value="">بدون تثبيت</option>
+                {proposalNames?.map((name) => <option key={name} value={name}>{name}</option>)}
+              </select>
+              <p className="text-sm text-[#52647A]">{proposalError || (proposalNames ? "اختَر مقترحًا من القائمة ليظهر أولًا." : "جاري تحميل المقترحات...")}</p>
+            </div>
           </section>
         </div>
         <p role="status" className="px-5 pb-3 text-sm text-[#52647A]">{settingsMessage}</p>

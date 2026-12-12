@@ -21,7 +21,7 @@ const buttonClasses = "inline-block rounded-lg bg-[#2459DB] px-4 py-2 text-sm fo
 const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1D46AD]";
 
 export default function Scholarships() {
-  const { scholarshipFilters } = readPageControls();
+  const { scholarshipFilters, scholarshipAnnouncement } = readPageControls();
   const { isOpen: showTerms, toggle: toggleTerms } = useToggle();
   const { isOpen: showPrograms, toggle: togglePrograms } = useToggle();
   const { isOpen: showFilters, toggle: toggleFilters } = useToggle(true);
@@ -91,6 +91,13 @@ export default function Scholarships() {
         <h1 className="text-3xl font-extrabold text-[#142847]">المنح الدراسية</h1>
         <p className="mt-2 text-base leading-relaxed text-[#52647A]">استكشف المنح الدراسية، وشروطها، والجامعات والتخصصات المتاحة.</p>
       </header>
+      {scholarshipAnnouncement && (
+        <section aria-label="إعلان المنح" className="mb-5 rounded-xl border border-[#D2DCEA] bg-[#EAF1FF] p-4">
+          <h2 className="font-bold text-[#142847]">إعلان المنح</h2>
+          <p className="mt-1 whitespace-pre-wrap break-words text-[#142847]">{scholarshipAnnouncement}</p>
+        </section>
+      )}
+
       <section aria-labelledby="najah-title" className="mb-5 rounded-xl bg-[#142847] p-5 text-white shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

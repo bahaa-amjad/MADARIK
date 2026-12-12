@@ -4,6 +4,8 @@ const defaults = {
   scholarshipFilters: true,
   roadmapVoting: true,
   roadmapSuggestions: true,
+  scholarshipAnnouncement: "",
+  pinnedProposal: "",
 };
 
 export function readPageControls() {
@@ -13,6 +15,8 @@ export function readPageControls() {
       scholarshipFilters: saved?.scholarshipFilters !== false,
       roadmapVoting: saved?.roadmapVoting !== false,
       roadmapSuggestions: saved?.roadmapSuggestions !== false,
+      scholarshipAnnouncement: typeof saved?.scholarshipAnnouncement === "string" ? saved.scholarshipAnnouncement : "",
+      pinnedProposal: typeof saved?.pinnedProposal === "string" ? saved.pinnedProposal : "",
     };
   } catch {
     return { ...defaults };

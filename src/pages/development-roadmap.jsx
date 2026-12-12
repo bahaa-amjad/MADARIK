@@ -6,7 +6,7 @@ const buttonClasses = "rounded-lg bg-[#2459DB] px-3 py-2 text-sm font-medium tex
 const infoButtonClasses = "rounded-lg bg-[#EAF1FF] px-3 py-2 text-sm font-medium text-[#2459DB] hover:text-[#1D46AD]";
 
 export default function DevelopmentRoadmap() {
-  const { roadmapVoting, roadmapSuggestions } = readPageControls();
+  const { roadmapVoting, roadmapSuggestions, pinnedProposal } = readPageControls();
   const [featureName, setFeatureName] = useState("");
   const [features, setFeatures] = useState([]);
   const [initialData, setInitialData] = useState(null);
@@ -40,6 +40,13 @@ export default function DevelopmentRoadmap() {
   }, []);
 
   const totalVotes = features.reduce((total, feature) => total + feature.votes, 0);
+
+  const pinnedIndex = features.findIndex((feature) => feature.name === pinnedProposal);
+  const orderedFeatures = features.map((feature, index) => ({ feature, index }));
+  if (pinnedIndex > 0) {
+    const [pinned] = orderedFeatures.splice(pinnedIndex, 1);
+    orderedFeatures.unshift(pinned);
+  }
 
   function vote(index) {
     const updatedFeatures = [...features];
@@ -94,9 +101,10 @@ export default function DevelopmentRoadmap() {
             </p>
           )}
           <div id="features" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {features.map((feature, index) => (
+            {orderedFeatures.map(({ feature, index }) => (
               <article key={index} className="flex flex-col gap-3 rounded-lg border border-[#D2DCEA] p-3">
                 <div>
+                  {index === pinnedIndex && <span className="mb-1 inline-block rounded-md bg-[#EAF1FF] px-2 py-1 text-xs font-bold text-[#2459DB]">مثبّت</span>}
                   <h3 className="break-words font-bold text-[#142847]">{feature.name}</h3>
                   {feature.description && <p className="mt-1 text-sm text-[#52647A]">{feature.description}</p>}
                   <p className="mt-2 text-sm font-medium text-[#2459DB]">عدد الأصوات: {feature.votes}</p>
