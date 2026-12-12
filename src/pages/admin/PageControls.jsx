@@ -22,9 +22,7 @@ function PageSwitch({ name, label, description, settings, onToggle }) {
         <p id={name + "-label"} className="font-bold text-[#142847]">{label}</p>
         <p className="mt-1 text-sm text-[#52647A]">{description}</p>
       </div>
-      <button type="button" role="switch" aria-checked={enabled} aria-labelledby={name + "-label"} onClick={() => onToggle(name)} className={switchClasses}>
-        {enabled ? "مفعّل" : "موقوف"}
-      </button>
+      <button type="button" role="switch" aria-checked={enabled} aria-labelledby={name + "-label"} onClick={() => onToggle(name)} className={switchClasses}>{enabled ? "مفعّل" : "موقوف"}</button>
     </div>
   );
 }
@@ -92,10 +90,7 @@ export default function PageControls({ buttonClasses }) {
           <PageSwitch name="roadmapSuggestions" label="استقبال مقترحات جديدة" description="إظهار نموذج إضافة ميزة جديدة." settings={settings} onToggle={toggleSetting} />
           <div className="grid gap-2 border-t border-[#D2DCEA] pt-3">
             <label htmlFor="pinned-proposal" className="font-bold">تثبيت مقترح</label>
-            <select id="pinned-proposal" className={fieldClasses} value={proposalNames?.includes(settings.pinnedProposal) ? settings.pinnedProposal : ""} onChange={(event) => updateSetting("pinnedProposal", event.target.value)} disabled={proposalNames === null}>
-              <option value="">بدون تثبيت</option>
-              {proposalNames?.map((name) => <option key={name} value={name}>{name}</option>)}
-            </select>
+            <select id="pinned-proposal" className={fieldClasses} value={proposalNames?.includes(settings.pinnedProposal) ? settings.pinnedProposal : ""} onChange={(event) => updateSetting("pinnedProposal", event.target.value)} disabled={proposalNames === null}><option value="">بدون تثبيت</option>{proposalNames?.map((name) => <option key={name} value={name}>{name}</option>)}</select>
             <p className="text-sm text-[#52647A]">{proposalError || (proposalNames ? "اختَر مقترحًا من القائمة ليظهر أولًا." : "جاري تحميل المقترحات...")}</p>
           </div>
         </section>

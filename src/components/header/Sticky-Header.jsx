@@ -24,12 +24,11 @@ const pages = [
 
 const headerClasses = "fixed inset-x-0 top-0 z-30 max-h-[90dvh] overflow-x-hidden overflow-y-auto border-b border-white/10 bg-[#142847] px-4 py-3 text-white shadow-lg shadow-[#142847]/10 md:px-6 md:py-3 lg:max-h-40 lg:px-8 [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-white";
 
-/** @param {{basePath?: string, pathname?: string, isAdmin?: boolean, accountAction?: import("react").ReactNode, renderLink: (path: string, label: string, classes: string, current: boolean) => import("react").ReactNode}} props */
 export default function Header({
   basePath = "",
   pathname = window.location.pathname.slice(basePath.length),
   isAdmin = false,
-  accountAction = null,
+  accountAction,
   renderLink,
 }) {
   const header = useRef(null);
@@ -68,9 +67,7 @@ export default function Header({
           <span className="hidden lg:inline">لوحتي الدراسية</span>
         </div>
 
-        <button type="button" ref={menuButton} aria-controls="madarik-navigation" aria-expanded={menuOpen} onClick={toggleMenu} className="min-h-11 shrink-0 rounded-xl border border-white/25 px-4 text-sm font-bold transition-colors hover:bg-white/10 lg:hidden">
-          {menuOpen ? "إغلاق القائمة" : "القائمة"}
-        </button>
+        <button type="button" ref={menuButton} aria-controls="madarik-navigation" aria-expanded={menuOpen} onClick={toggleMenu} className="min-h-11 shrink-0 rounded-xl border border-white/25 px-4 text-sm font-bold transition-colors hover:bg-white/10 lg:hidden">{menuOpen ? "إغلاق القائمة" : "القائمة"}</button>
         <div className="flex shrink-0 items-center gap-2">
           <HeaderTools basePath={basePath} closeMenu={closeMenu} />
           {accountAction}

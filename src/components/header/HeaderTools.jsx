@@ -31,15 +31,11 @@ export default function HeaderTools({ basePath, closeMenu }) {
       </div>
 
       <div>
-        <a href={basePath + "/notifications.html"} aria-label="الإشعارات" className={headerIconClasses}>
-          <i data-lucide="bell" className="w-4 h-4" aria-hidden="true"></i>
-        </a>
+        <a href={basePath + "/notifications.html"} aria-label="الإشعارات" className={headerIconClasses}><i data-lucide="bell" className="w-4 h-4" aria-hidden="true"></i></a>
       </div>
 
       <div>
-        <a href={basePath + "/react/personal-profile"} aria-label="الملف الشخصي" className={headerIconClasses}>
-          <i data-lucide="user-round" className="w-4 h-4" aria-hidden="true"></i>
-        </a>
+        <a href={basePath + "/react/personal-profile"} aria-label="الملف الشخصي" className={headerIconClasses}><i data-lucide="user-round" className="w-4 h-4" aria-hidden="true"></i></a>
       </div>
     </div>
   );

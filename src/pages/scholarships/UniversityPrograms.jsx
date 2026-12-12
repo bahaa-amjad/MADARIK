@@ -47,9 +47,7 @@ export default function UniversityPrograms({ buttonClasses, linkClasses }) {
           <h2 id="programs-title" className="text-xl font-bold text-[#142847]">التخصصات الجامعية</h2>
           <p className="mt-1 text-sm text-[#52647A]">{programData ? programs.length + " برنامجًا في دليل وين" : "دليل وين لتخصصات الجامعة"}</p>
         </div>
-        <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={togglePrograms} className={buttonClasses}>
-          {showPrograms ? "إخفاء التخصصات" : "عرض التخصصات"}
-        </button>
+        <button type="button" aria-expanded={showPrograms} aria-controls="program-list" onClick={togglePrograms} className={buttonClasses}>{showPrograms ? "إخفاء التخصصات" : "عرض التخصصات"}</button>
       </div>
 
       <div id="program-list" hidden={!showPrograms} className="mt-4 border-t border-[#D2DCEA] pt-4">
@@ -58,9 +56,7 @@ export default function UniversityPrograms({ buttonClasses, linkClasses }) {
         {programData ? (
           <p className="my-3 text-sm text-[#52647A]" role="status">النتائج: {visiblePrograms.length} من {programs.length} · المفضلة: {favoriteIds.length}</p>
         ) : (
-          <p className="my-3 text-sm text-[#52647A]" role={programError ? "alert" : "status"}>
-            {programError || "جاري تحميل التخصصات..."}
-          </p>
+          <p className="my-3 text-sm text-[#52647A]" role={programError ? "alert" : "status"}>{programError || "جاري تحميل التخصصات..."}</p>
         )}
 
         {programData && visiblePrograms.length === 0 && <p className="mb-3 text-sm text-[#52647A]">ما في تخصصات مطابقة للبحث.</p>}
@@ -72,12 +68,8 @@ export default function UniversityPrograms({ buttonClasses, linkClasses }) {
             return (
               <li key={program.id} className="rounded-lg bg-[#EAF1FF] p-3">
                 <div className="flex items-start justify-between gap-2">
-                  <a href={"https://ween.ps/universities/anu/" + encodeURIComponent(program.slug)} target="_blank" rel="noopener noreferrer" className="font-medium text-[#2459DB] underline hover:text-[#1D46AD]">
-                    {program.name}
-                  </a>
-                  <button type="button" aria-label={"المفضلة: " + program.name} aria-pressed={isFavorite} title={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"} onClick={() => toggleFavorite(program.id)} className="shrink-0 rounded-lg border border-[#D2DCEA] bg-white px-2 text-xl text-[#2459DB] hover:bg-[#E8EDF6]">
-                    <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
-                  </button>
+                  <a href={"https://ween.ps/universities/anu/" + encodeURIComponent(program.slug)} target="_blank" rel="noopener noreferrer" className="font-medium text-[#2459DB] underline hover:text-[#1D46AD]">{program.name}</a>
+                  <button type="button" aria-label={"المفضلة: " + program.name} aria-pressed={isFavorite} title={isFavorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"} onClick={() => toggleFavorite(program.id)} className="shrink-0 rounded-lg border border-[#D2DCEA] bg-white px-2 text-xl text-[#2459DB] hover:bg-[#E8EDF6]"><span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span></button>
                 </div>
                 <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#52647A]">
                   <div>

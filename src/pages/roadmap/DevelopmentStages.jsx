@@ -11,9 +11,7 @@ export default function DevelopmentStages() {
         <li className="text-[#92400E]">قيد التطوير <span className="block text-[#52647A]">التيم عم يشتغل عليها</span></li>
         <li className="text-[#166534]">تم الإطلاق <span className="block text-[#52647A]">صارت متاحة بالموقع</span></li>
       </ul>
-      <button type="button" onClick={showComingSoon} className={infoButtonClasses}>
-        شرح مراحل التطوير
-      </button>
+      <button type="button" onClick={showComingSoon} className={infoButtonClasses}>شرح مراحل التطوير</button>
     </section>
   );
 }

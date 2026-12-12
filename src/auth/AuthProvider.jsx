@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { adminUid, auth } from "./firebase.js";
 
-/** @typedef {{ user: import("firebase/auth").User | null, isAdmin: boolean, loading: boolean }} AuthSession */
-/** @type {AuthSession} */
 const initialSession = { user: null, isAdmin: false, loading: Boolean(auth) };
 const AuthContext = createContext(initialSession);
 

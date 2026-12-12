@@ -11,9 +11,7 @@ export default function FeaturedScholarship({ scholarshipsUrl, buttonClasses, li
           <h2 id="najah-title" className="mt-1 text-2xl font-bold sm:text-3xl">جامعة النجاح الوطنية</h2>
           <p className="mt-2 text-[#EAF1FF]">تعرّف على منح الجامعة واستكشف التخصصات اللي بتناسبك.</p>
         </div>
-        <button id="toggle-terms" type="button" aria-expanded={showTerms} aria-controls="terms" onClick={toggleTerms} className={buttonClasses}>
-          {showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}
-        </button>
+        <button id="toggle-terms" type="button" aria-expanded={showTerms} aria-controls="terms" onClick={toggleTerms} className={buttonClasses}>{showTerms ? "إخفاء شروط المنحة" : "عرض شروط المنحة"}</button>
       </div>
 
       <h2 className="mt-5 text-lg font-bold">منحة التفوق الدراسي</h2>
