@@ -3,11 +3,14 @@ function getSponsorshipLogoUrl(logoUrl) {
     return logoUrl;
   }
 
-  return `/${logoUrl.replace(/^\/+/, "")}`;
+  const basePath = import.meta.env.BASE_URL;
+  const imagePath = `/${logoUrl.replace(/^\/+/, "")}`;
+  return imagePath.startsWith(basePath) ? imagePath : basePath + imagePath.slice(1);
 }
 
 export default function SponsorshipCard({ sponsorship }) {
   const isNajahUniversity = sponsorship.name === "جامعة النجاح الوطنية";
+  const logoUrl = sponsorship.logoUrl ? getSponsorshipLogoUrl(sponsorship.logoUrl) : "";
   const subtitle =
     sponsorship.subtitle ||
     (isNajahUniversity ? "An-Najah National University" : "");
@@ -28,9 +31,9 @@ export default function SponsorshipCard({ sponsorship }) {
       <div className="min-w-0 flex-1 text-right">
         <div className="mb-4 flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#cbdedb] bg-white text-[25px] font-bold text-[#08766d] shadow-sm">
-            {sponsorship.logoUrl ? (
+            {logoUrl ? (
               <img
-                src={getSponsorshipLogoUrl(sponsorship.logoUrl)}
+                src={logoUrl}
                 alt=""
                 aria-hidden="true"
                 className="h-full w-full rounded-[14px] object-contain p-1"
@@ -60,9 +63,9 @@ export default function SponsorshipCard({ sponsorship }) {
           <p className="mt-4 text-[12px] text-[#7890a0]">{disclaimer}</p>
         )}
       </div>
-      {sponsorship.logoUrl && (
+      {logoUrl && (
         <div className="flex h-52 w-60 shrink-0 items-center justify-center overflow-hidden rounded-[18px] bg-transparent">
-          <img src={getSponsorshipLogoUrl(sponsorship.logoUrl)} alt={sponsorship.name} className="h-44 w-44 object-contain mix-blend-multiply" />
+          <img src={logoUrl} alt={sponsorship.name} className="h-44 w-44 object-contain mix-blend-multiply" />
         </div>
       )}
     </article>
