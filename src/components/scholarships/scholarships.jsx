@@ -3,7 +3,7 @@ import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../../sty
 import FeaturedScholarship from "./FeaturedScholarship.jsx";
 import UniversityPrograms from "./UniversityPrograms.jsx";
 import ScholarshipFilters from "./ScholarshipFilters.jsx";
-import showComingSoon from "../showComingSoon.js";
+import showComingSoon from "../../pages/showComingSoon.js";
 
 const scholarshipsUrl = "https://www.najah.edu/ar/about/nnu-offices/finance-department/scholarships-and-grants/";
 

@@ -14,9 +14,9 @@ import SmartAssistant from "./pages/SmartAssistant";
 import Challenges from "./pages/Challenges";
 
 import Header from "./components/header/Sticky-Header.jsx";
-import Scholarships from "./pages/scholarships/scholarships.jsx";
-import AdminDashboard from "./pages/admin/admin-dashboard.jsx";
-import DevelopmentRoadmap from "./pages/roadmap/development-roadmap.jsx";
+import Scholarships from "./components/scholarships/scholarships.jsx";
+import AdminDashboard from "./components/admin/admin-dashboard.jsx";
+import DevelopmentRoadmap from "./components/roadmap/development-roadmap.jsx";
 import Home from "./pages/Home.jsx";
 import ProfilePage from "./pages/Profile.jsx";
 import RescuePage from "./pages/madarik-aniqadh.jsx";
