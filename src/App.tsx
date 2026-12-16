@@ -8,7 +8,6 @@ import {
 } from "react-router";
 import AuthProvider, { useAuth } from "./auth/AuthProvider.jsx";
 import AuthPage from "./auth/AuthPage.jsx";
-import SignOutButton from "./auth/SignOutButton.jsx";
 import Subjects from "./pages/Subjects";
 import SmartAssistant from "./pages/SmartAssistant";
 import Challenges from "./pages/Challenges";
@@ -30,71 +29,23 @@ import KnowledgeLab from "./pages/KnowledgeLab.jsx";
 import CurriculumSearch from "./pages/CurriculumSearch.jsx";
 
 function PageRoutes() {
-  const { pathname, search, hash } = useLocation();
-  const { user, isAdmin, loading } = useAuth();
-  const accountClasses = "shrink-0 rounded-lg border border-white/25 px-2 py-2 text-xs font-bold hover:bg-white/10 sm:px-3";
-  const accountAction = loading ? null : user ? (
-    <SignOutButton className={accountClasses} />
-  ) : (
-    <Link to="/login" className={accountClasses}>تسجيل الدخول</Link>
-  );
+  const { search, hash } = useLocation();
 
   return (
     <>
-      <div id="header">
-        <Header
-          pathname={pathname}
-          basePath={import.meta.env.BASE_URL.slice(0, -1)}
-          isAdmin={isAdmin}
-          accountAction={accountAction}
-          renderLink={(
-            path: string,
-            label: string,
-            classes: string,
-            current: boolean,
-          ) =>
-            path.startsWith("/react/") ? (
-              <Link
-                key={path}
-                to={path}
-                className={classes}
-                aria-current={current ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            ) : (
-              <a
-                key={path}
-                href={import.meta.env.BASE_URL + path.slice(1)}
-                className={classes}
-                aria-current={current ? "page" : undefined}
-              >
-                {label}
-              </a>
-            )
-          }
-        />
-      </div>
+      <Header />
       <Routes>
-        <Route path="/login" element={<AuthPage key="login" />} />
-        <Route path="/register" element={<AuthPage key="register" register />} />
+        <Route path="/login" element={<AuthPage />} />
+        <Route path="/register" element={<Navigate to="/login" replace />} />
         <Route path="/react/scholarships" element={<Scholarships />} />
         <Route path="/react/saved-items" element={<SavedItemsPage />} />
         <Route path="/react/madarik-aniqadh" element={<RescuePage />} />
         <Route path="/react/personal-profile" element={<ProfilePage />} />
-        <Route
-          path="/react/admin-dashboard"
-          element={
-            <AdminRoute />
-          }
-        />
+        <Route path="/react/admin-dashboard" element={<AdminRoute />} />
         <Route path="/react/level-analysis" element={<LevelAnalysis />} />
         <Route path="/react/notifications" element={<Notifications />} />
         <Route path="/react/sponsorships" element={<Sponsorships />} />
-        <Route
-          path="/react/development-roadmap"
-          element={<DevelopmentRoadmap />}
-        />
+        <Route path="/react/development-roadmap" element={<DevelopmentRoadmap />} />
         {["scholarships", "admin-dashboard", "development-roadmap", "saved-items", "madarik-aniqadh", "personal-profile", "my-study-plan", "madarik-lab", "curriculum-search"].map(
           (name) => (
             <Route
@@ -143,7 +94,7 @@ function AdminRoute() {
       <main dir="rtl" className="madarik-page">
         <h1>لوحة الإدارة</h1>
         <p className="mt-2">حسابك ما عنده صلاحية إدارة.</p>
-        <Link to="/" className="mt-4 inline-block text-[#2459DB] underline">العودة للرئيسية</Link>
+        <Link to="/" className="mt-4 inline-block text-primary underline">العودة للرئيسية</Link>
       </main>
     );
   }

@@ -1,13 +1,10 @@
 import { useState } from "react";
 import useMockData from "../../hooks/useMockData.js";
 import { readPageControls } from "../../services/pageControls.js";
-import { primaryButtonClasses } from "../../styles/tailwindClasses.js";
 import RoadmapStats from "./RoadmapStats.jsx";
 import ProposalList from "./ProposalList.jsx";
 import ProposalForm from "./ProposalForm.jsx";
 import DevelopmentStages from "./DevelopmentStages.jsx";
-
-const buttonClasses = primaryButtonClasses + " px-3 text-sm";
 
 function isRoadmapData(data) {
   return Array.isArray(data?.features)
@@ -17,7 +14,6 @@ function isRoadmapData(data) {
 
 export default function DevelopmentRoadmap() {
   const { roadmapVoting, roadmapSuggestions, pinnedProposal } = readPageControls();
-  const [featureName, setFeatureName] = useState("");
   const [editedFeatures, setEditedFeatures] = useState(null);
   const { data: initialData, error } = useMockData(
     "roadmap.txt", isRoadmapData, "تعذّر تحميل المقترحات."
@@ -28,36 +24,30 @@ export default function DevelopmentRoadmap() {
 
   function vote(index) {
     const updatedFeatures = [...features];
-    const feature = features[index];
+    const feature = updatedFeatures[index];
     updatedFeatures[index] = { ...feature, votes: feature.votes + 1 };
     setEditedFeatures(updatedFeatures);
   }
 
-  function addFeature(e) {
-    e.preventDefault();
-    const name = featureName.trim();
-    if (!roadmapSuggestions || !canEdit || name === "") {
-      return;
-    }
+  function addFeature(name) {
     setEditedFeatures([...features, { name, votes: 0 }]);
-    setFeatureName("");
   }
 
   return (
     <main dir="rtl" className="madarik-page">
       <header className="mb-5">
-        <p className="text-sm font-bold text-[#2459DB]">شاركنا أفكارك</p>
+        <p className="text-sm font-bold text-primary">شاركنا أفكارك</p>
         <h1 className="mt-1">خارطة تطوير مَدارك</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#52647A]">{roadmapVoting ? "استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية." : "استعرض المقترحات والميزات التي تدعم رحلتك التعليمية."}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{roadmapVoting ? "استعرض المقترحات وصوّت للميزات التي تدعم رحلتك التعليمية." : "استعرض المقترحات والميزات التي تدعم رحلتك التعليمية."}</p>
       </header>
 
       <RoadmapStats initialData={initialData} features={features} />
 
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-        <ProposalList features={features} pinnedProposal={pinnedProposal} roadmapVoting={roadmapVoting} canEdit={canEdit} error={error} vote={vote} buttonClasses={buttonClasses} />
+      <div className="grid items-start gap-4 lg:grid-cols-3">
+        <ProposalList features={features} pinnedProposal={pinnedProposal} roadmapVoting={roadmapVoting} canEdit={canEdit} error={error} vote={vote} />
 
         <div className="grid gap-4">
-          {roadmapSuggestions && <ProposalForm featureName={featureName} setFeatureName={setFeatureName} addFeature={addFeature} canEdit={canEdit} buttonClasses={buttonClasses} />}
+          {roadmapSuggestions && <ProposalForm addFeature={addFeature} canEdit={canEdit} />}
           <DevelopmentStages />
         </div>
       </div>

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { useChecklist } from "../hooks/useChecklist";
+import { usePageNotes } from "../hooks/usePageNotes";
 import NotificationItem from "../components/Notifications/NotificationItem";
 import {
   deleteNotification,
@@ -21,6 +23,7 @@ const filterOptions = [
 ];
 
 function Notifications() {
+  const { goal, notes } = usePageNotes("notifications");
   const { completedSteps, completedCount, setStepCompleted } =
     useChecklist(notificationSteps.length);
   const [notifications, setNotifications] = useState([]);
@@ -236,8 +239,8 @@ function Notifications() {
             </div>
 
             <div className="flex">
-              <a className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" href="/my-study-plan.html">الخطة الدراسية <span className="hvr-icon inline-block">&gt;</span></a>
-              <a className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" href="/Home.html">القائمة الرئيسية <span className="hvr-icon inline-block">&gt;</span></a>
+              <Link className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" to="/react/my-study-plan">الخطة الدراسية <span className="hvr-icon inline-block">&gt;</span></Link>
+              <Link className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" to="/">القائمة الرئيسية <span className="hvr-icon inline-block">&gt;</span></Link>
             </div>
             <hr className="my-2 border-gray-300" />
             <div>
@@ -265,12 +268,12 @@ function Notifications() {
 
             <div className="flex flex-col gap-1 p-1">
               <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
-              <input id="goal" type="text" placeholder="اكتب هدفك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
+              <input id="goal" type="text" placeholder="اكتب هدفك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" {...goal} />
             </div>
 
             <div className="flex flex-col gap-1">
               <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
-              <textarea id="notes" rows={3} placeholder="اكتب ملاحظاتك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
+              <textarea id="notes" rows={3} placeholder="اكتب ملاحظاتك هنا..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black" {...notes} />
             </div>
 
               <p className="mt-2 text-sm text-gray-600">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>

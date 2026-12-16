@@ -1,42 +1,32 @@
 import { useState } from "react";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import { Link, Navigate } from "react-router";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { Navigate } from "react-router";
 import { auth } from "./firebase.js";
 import { useAuth } from "./AuthProvider.jsx";
-import { panelClasses, primaryButtonClasses } from "../styles/tailwindClasses.js";
 
-const inputClasses = "mt-1 block w-full rounded-lg border border-[#D2DCEA] px-3 py-2";
-const messages = {
-  "auth/email-already-in-use": "هذا البريد مسجّل. جرّب تسجيل الدخول.",
-  "auth/invalid-email": "تأكد من كتابة البريد الإلكتروني بشكل صحيح.",
-  "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-  "auth/user-not-found": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-  "auth/wrong-password": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-  "auth/weak-password": "استخدم كلمة مرور من ستة أحرف على الأقل.",
-  "auth/password-does-not-meet-requirements": "كلمة المرور ما بتطابق شروط مشروع Firebase.",
-  "auth/too-many-requests": "في محاولات كثيرة. جرّب بعد شوي.",
-  "auth/network-request-failed": "تعذّر الاتصال. تأكد من الإنترنت وجرّب مرة ثانية.",
-  "auth/operation-not-allowed": "تسجيل الدخول بالبريد وكلمة المرور بحاجة للتفعيل في Firebase.",
-};
+const inputClasses = "block w-full rounded border p-2";
 
-export default function AuthPage({ register = false }) {
+export default function AuthPage() {
   const { user, isAdmin, loading } = useAuth();
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const title = register ? "إنشاء حساب" : "تسجيل الدخول";
+  const [pending, setPending] = useState(false);
+  const message = auth ? error : "تسجيل الدخول بحاجة لإعداد Firebase.";
 
-  async function handleSubmit(event) {
+  async function login(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    setBusy(true);
-    setError("");
+    if (!auth || pending) return;
 
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setError("");
+    setPending(true);
     try {
-      const authenticate = register ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
-      await authenticate(auth, form.get("email").trim(), form.get("password"));
-    } catch (error) {
-      setError(messages[error.code] || "تعذّر إكمال العملية. جرّب مرة ثانية.");
-      setBusy(false);
+      await signInWithEmailAndPassword(auth, data.get("email").trim(), data.get("password"));
+    } catch {
+      form.elements.namedItem("password").value = "";
+      setError("تعذّر تسجيل الدخول.");
+    } finally {
+      setPending(false);
     }
   }
 
@@ -45,21 +35,17 @@ export default function AuthPage({ register = false }) {
 
   return (
     <main dir="rtl" className="madarik-page">
-      <section aria-labelledby="auth-title" className={panelClasses + " mx-auto max-w-md"}>
-        <h1 id="auth-title">{title}</h1>
-        {!auth && <p role="alert" className="mt-3 text-sm text-[#B91C1C]">تسجيل الدخول بحاجة لإعداد Firebase.</p>}
-        <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
-          <label className="text-sm font-bold">البريد الإلكتروني
-            <input className={inputClasses} type="email" name="email" autoComplete="username" dir="ltr" required />
-          </label>
-          <label className="text-sm font-bold">كلمة المرور
-            <input className={inputClasses} type="password" name="password" autoComplete={register ? "new-password" : "current-password"} minLength={register ? 6 : undefined} required />
-          </label>
-          {error && <p role="alert" className="text-sm text-[#B91C1C]">{error}</p>}
-          <button type="submit" className={primaryButtonClasses + " px-4 disabled:opacity-50"} disabled={!auth || busy}>{busy ? "جاري التحقق…" : title}</button>
-        </form>
-        <Link to={register ? "/login" : "/register"} className="mt-4 inline-block text-sm font-bold text-[#2459DB] underline">{register ? "عندك حساب؟ سجّل الدخول" : "أول مرة؟ أنشئ حساب"}</Link>
-      </section>
+      <form onSubmit={login} className="mx-auto grid max-w-sm gap-3 rounded bg-white p-4">
+        <h1 id="auth-title">تسجيل الدخول</h1>
+        <label>البريد الإلكتروني
+          <input className={inputClasses} type="email" name="email" autoComplete="username" dir="ltr" required />
+        </label>
+        <label>كلمة المرور
+          <input className={inputClasses} type="password" name="password" autoComplete="current-password" required />
+        </label>
+        {message && <p role="alert" className="text-red-700">{message}</p>}
+        <button type="submit" className="rounded bg-primary p-2 text-white disabled:opacity-50" disabled={!auth || pending}>دخول</button>
+      </form>
     </main>
   );
 }

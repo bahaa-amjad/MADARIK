@@ -1,5 +1,5 @@
 import { readPageControls } from "../../services/pageControls.js";
-import { infoButtonClasses, panelClasses, primaryButtonClasses } from "../../styles/tailwindClasses.js";
+import { infoButtonClasses, panelClasses, textLinkClasses } from "../../styles/tailwindClasses.js";
 import FeaturedScholarship from "./FeaturedScholarship.jsx";
 import UniversityPrograms from "./UniversityPrograms.jsx";
 import ScholarshipFilters from "./ScholarshipFilters.jsx";
@@ -16,52 +16,49 @@ const scholarships = [
   { name: "منح الدراسات العليا", description: "خصومات لطلبة الماجستير المؤهلين ضمن اتفاقيات الجامعة مع جهات عملهم.", section: 534146 },
 ];
 
-const buttonClasses = "inline-block " + primaryButtonClasses + " px-4 text-sm";
-const linkClasses = "text-sm font-medium text-[#2459DB] underline hover:text-[#1D46AD]";
-
 export default function Scholarships() {
   const { scholarshipFilters, scholarshipAnnouncement } = readPageControls();
 
   return (
     <main dir="rtl" className="madarik-page">
       <header className="mb-5">
-        <h1 className="text-3xl font-extrabold text-[#142847]">المنح الدراسية</h1>
-        <p className="mt-2 text-base leading-relaxed text-[#52647A]">استكشف المنح الدراسية، وشروطها، والجامعات والتخصصات المتاحة.</p>
+        <h1 className="text-3xl font-extrabold text-navy">المنح الدراسية</h1>
+        <p className="mt-2 text-base leading-relaxed text-muted">استكشف المنح الدراسية، وشروطها، والجامعات والتخصصات المتاحة.</p>
       </header>
       {scholarshipAnnouncement && (
-        <section aria-label="إعلان المنح" className="mb-5 rounded-xl border border-[#D2DCEA] bg-[#EAF1FF] p-4">
-          <h2 className="font-bold text-[#142847]">إعلان المنح</h2>
-          <p className="mt-1 whitespace-pre-wrap break-words text-[#142847]">{scholarshipAnnouncement}</p>
+        <section aria-label="إعلان المنح" className="mb-5 rounded-xl border border-line bg-primary-soft p-4">
+          <h2 className="font-bold text-navy">إعلان المنح</h2>
+          <p className="mt-1 whitespace-pre-wrap break-words text-navy">{scholarshipAnnouncement}</p>
         </section>
       )}
 
-      <FeaturedScholarship scholarshipsUrl={scholarshipsUrl} buttonClasses={buttonClasses} linkClasses={linkClasses} />
+      <FeaturedScholarship scholarshipsUrl={scholarshipsUrl} />
 
       <section aria-labelledby="scholarship-list-title" className="mb-6">
-        <h2 id="scholarship-list-title" className="mb-1 text-xl font-bold text-[#142847]">منح جامعة النجاح</h2>
-        <p className="mb-3 text-sm text-[#52647A]">راجع الإعلان الرسمي للتأكد من الشروط ومواعيد التقديم.</p>
+        <h2 id="scholarship-list-title" className="mb-1 text-xl font-bold text-navy">منح جامعة النجاح</h2>
+        <p className="mb-3 text-sm text-muted">راجع الإعلان الرسمي للتأكد من الشروط ومواعيد التقديم.</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {scholarships.map((scholarship) => (
             <article key={scholarship.name} className={panelClasses}>
-              <h3 className="font-bold text-[#142847]">
-                <a href={scholarshipsUrl + "#heading--" + scholarship.section} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#2459DB]">{scholarship.name}</a>
+              <h3 className="font-bold text-navy">
+                <a href={scholarshipsUrl + "#heading--" + scholarship.section} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">{scholarship.name}</a>
               </h3>
-              <p className="mt-2 text-sm text-[#52647A]">{scholarship.description}</p>
+              <p className="mt-2 text-sm text-muted">{scholarship.description}</p>
             </article>
           ))}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={linkClasses}>المصدر الرسمي لمنح جامعة النجاح</a>
+          <a href={scholarshipsUrl} target="_blank" rel="noopener noreferrer" className={textLinkClasses}>المصدر الرسمي لمنح جامعة النجاح</a>
           <button type="button" onClick={showComingSoon} className={infoButtonClasses}>التقديم عبر مدارك</button>
         </div>
       </section>
 
-      <div className={"grid grid-cols-1 items-start gap-4" + (scholarshipFilters ? " lg:grid-cols-4" : "")}>
-        <UniversityPrograms buttonClasses={buttonClasses} linkClasses={linkClasses} />
-        {scholarshipFilters && <ScholarshipFilters buttonClasses={buttonClasses} />}
+      <div className={scholarshipFilters ? "grid items-start gap-4 lg:grid-cols-4" : ""}>
+        <UniversityPrograms />
+        {scholarshipFilters && <ScholarshipFilters />}
       </div>
 
-      <a href={import.meta.env.BASE_URL + "Home.html"} className={linkClasses + " mt-5 inline-block"}>العودة إلى الصفحة الرئيسية</a>
+      <a href={import.meta.env.BASE_URL + "Home.html"} className={textLinkClasses + " mt-5 inline-block"}>العودة إلى الصفحة الرئيسية</a>
     </main>
   );
 }
