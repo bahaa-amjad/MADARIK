@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { useChecklist } from "../hooks/useChecklist";
+import { usePageNotes } from "../hooks/usePageNotes";
 import { getSponsorships } from "../services/mokaApi";
 import SponsorshipCard from "../components/Sponsorships/SponsorshipCard";
 
@@ -10,11 +12,12 @@ const sponsorshipSteps = [
 ];
 
 const sponsorshipLinks = [
-  { href: "/Home.html", label: "القائمة الرئيسية" },
-  { href: "/development-roadmap.html", label: "خارطة التطوير" },
+  { to: "/", label: "القائمة الرئيسية" },
+  { to: "/react/development-roadmap", label: "خارطة التطوير" },
 ];
 
 function Sponsorships() {
+  const { goal, notes } = usePageNotes("sponsorships");
   const { completedSteps, completedCount, setStepCompleted } =
     useChecklist(sponsorshipSteps.length);
   const [sponsorships, setSponsorships] = useState([]);
@@ -113,9 +116,9 @@ function Sponsorships() {
 
             <div className="flex">
               {sponsorshipLinks.map((link) => (
-                <a key={link.href} className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" href={link.href}>
+                <Link key={link.to} className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" to={link.to}>
                   {link.label} <span className="hvr-icon inline-block">&gt;</span>
-                </a>
+                </Link>
               ))}
             </div>
             <hr className="my-2 border-gray-300" />
@@ -132,12 +135,12 @@ function Sponsorships() {
 
             <div className="flex flex-col gap-1 p-1">
               <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
-              <input id="goal" type="text" placeholder="مثال:أراجع 3 مواد ..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
+              <input id="goal" type="text" placeholder="مثال:أراجع 3 مواد ..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" {...goal} />
             </div>
 
             <div className="flex flex-col gap-1">
               <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
-              <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
+              <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black" {...notes} />
             </div>
 
               <p className="mt-2 text-sm text-gray-600">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>

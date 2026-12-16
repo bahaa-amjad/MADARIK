@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { useChecklist } from "../hooks/useChecklist";
+import { usePageNotes } from "../hooks/usePageNotes";
 import SubjectProgressRow from "../components/LevelAnalysis/SubjectProgressRow";
 
 const usageSteps = [
@@ -52,6 +54,7 @@ const labActivities = [
 ];
 
 function LevelAnalysis() {
+  const { goal, notes } = usePageNotes("level-analysis");
   const page = useRef(null);
   const { completedSteps, completedCount, setStepCompleted } =
     useChecklist(usageSteps.length);
@@ -110,8 +113,8 @@ function LevelAnalysis() {
             </div>
 
             <div className="flex">
-              <a className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" href="/subjects.html">حل سؤال <span className="hvr-icon inline-block">&gt;</span></a>
-              <a className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" href="/my-study-plan.html">خطة التحسن <span className="hvr-icon inline-block">&gt;</span></a>
+              <Link className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" to="/react/subjects">حل سؤال <span className="hvr-icon inline-block">&gt;</span></Link>
+              <Link className="hvr-grow-shadow hvr-icon-wobble-horizontal m-3 block rounded-[10px] bg-[#2459DB] p-3 text-[12px] font-bold text-white hover:bg-[#1D46AD]" to="/react/my-study-plan">خطة التحسن <span className="hvr-icon inline-block">&gt;</span></Link>
             </div>
             <hr className="my-2 border-gray-300" />
             <div>
@@ -127,12 +130,12 @@ function LevelAnalysis() {
 
             <div className="flex flex-col gap-1 p-1">
               <label htmlFor="goal" className="text-[12px] font-bold text-gray-700 p-1">هدفي لهذا الأسبوع</label>
-              <input id="goal" type="text" placeholder="مثال : أراجع 3 مواد" className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" />
+              <input id="goal" type="text" placeholder="مثال : أراجع 3 مواد" className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black p-1" {...goal} />
             </div>
 
             <div className="flex flex-col gap-1">
               <label htmlFor="notes" className="text-[12px] font-semibold text-gray-700 p-1">ملاحظاتي</label>
-              <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black"></textarea>
+              <textarea id="notes" rows={3} placeholder="اكتب ملاحظة قصيرة..." className="w-full rounded-[10px] border border-gray-200 bg-[#EAF1FF] p-2 text-[12px] text-black" {...notes} />
             </div>
 
               <p className="mt-2 text-sm text-gray-600">الملاحظات شخصية وتجريبية؛ لا تظهر للطلاب الآخرين.</p>
@@ -190,7 +193,7 @@ function LevelAnalysis() {
             <section className="flex flex-col rounded-[15px] border border-emerald-200 bg-[#E6F8EF] p-5">
               <strong className="mb-1 text-emerald-700">اقتراح المتابعة</strong>
               <p className="mb-4 text-[12px] text-gray-500">ابدأ بحل سؤال تدريبي من إحدى المواد لتظهر دقة إجاباتك هنا.</p>
-              <a className="hvr-grow-shadow hvr-icon-wobble-horizontal inline-flex items-center gap-2 self-end rounded-[10px] bg-[#2459DB] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#1D46AD]" href="/subjects.html">افتح موادي <span className="hvr-icon inline-block">&gt;</span></a>
+              <Link className="hvr-grow-shadow hvr-icon-wobble-horizontal inline-flex items-center gap-2 self-end rounded-[10px] bg-[#2459DB] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#1D46AD]" to="/react/subjects">افتح موادي <span className="hvr-icon inline-block">&gt;</span></Link>
             </section>
           </div>
         </div>
@@ -211,7 +214,7 @@ function LevelAnalysis() {
         <section className="m-4 flex flex-col gap-3 rounded-[15px] border border-gray-200 bg-white p-4">
           <div className="m-1 mb-5 flex items-center justify-between">
             <strong className="text-[16px]">تقدمي في مختبر مَدارك</strong>
-            <a href="/madarik-lab.html"><span className="text-[14px] font-bold text-[#2459DB]">افتح المختبر ←</span></a>
+            <Link to="/react/madarik-lab"><span className="text-[14px] font-bold text-[#2459DB]">افتح المختبر ←</span></Link>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -224,10 +227,10 @@ function LevelAnalysis() {
           </div>
 
           {labActivities.map((activity) => (
-            <a key={activity.label} href="/madarik-lab.html" className="m-1 flex items-center justify-between gap-4 rounded-[10px] border border-gray-200 bg-white p-4">
+            <Link key={activity.label} to="/react/madarik-lab" className="m-1 flex items-center justify-between gap-4 rounded-[10px] border border-gray-200 bg-white p-4">
               <h3 className="text-[12px] text-black">{activity.icon} {activity.label}</h3>
               <span className="text-[12px] text-gray-500">0 تجربة</span>
-            </a>
+            </Link>
           ))}
 
           <p className="text-[12px] text-gray-500">نتائج المختبر منفصلة عن دقة الامتحانات الرسمية داخل تحليل المستوى؛ بعض الأدوات تقيس المشاركة لا صحة الإجابة.</p>

@@ -1,42 +1,25 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { headerIconClasses } from "../../styles/tailwindClasses.js";
 
-export default function HeaderTools({ basePath, closeMenu }) {
+export default function HeaderTools({ closeMenu }) {
   const navigate = useNavigate();
-  const [searchValue, setSearchValue] = useState("");
-
-  function handleSearchKeyDown(event) {
-    if (
-      event.key !== "Enter" ||
-      event.nativeEvent.isComposing ||
-      event.keyCode === 229
-    ) {
-      return;
-    }
-
+  function search(event) {
     event.preventDefault();
-    const query = searchValue.trim();
-    navigate({
-      pathname: "/react/curriculum-search",
-      search: query ? `?q=${encodeURIComponent(query)}` : "",
-    });
+    const form = new FormData(event.currentTarget);
+    const query = form.get("query").trim();
+    const url = "/react/curriculum-search";
+    navigate(query ? url + "?q=" + encodeURIComponent(query) : url);
     closeMenu();
   }
 
   return (
     <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-4">
-      <div>
-        <input type="search" value={searchValue} onChange={(event) => setSearchValue(event.target.value)} onKeyDown={handleSearchKeyDown} placeholder="ابحث عن مادة أو درس" aria-label="ابحث عن مادة أو درس" className="bg-white text-[#1E293B] placeholder:text-[#52647A] w-40 rounded-lg border border-[#D2DCEA] p-2 text-sm xl:w-56" />
-      </div>
+      <form onSubmit={search}>
+        <input type="search" name="query" placeholder="ابحث عن مادة أو درس" aria-label="ابحث عن مادة أو درس" className="w-40 rounded-lg border border-line bg-white p-2 text-sm text-ink placeholder:text-muted xl:w-56" />
+      </form>
 
-      <div>
-        <a href={basePath + "/notifications.html"} aria-label="الإشعارات" className={headerIconClasses}><i data-lucide="bell" className="w-4 h-4" aria-hidden="true"></i></a>
-      </div>
-
-      <div>
-        <a href={basePath + "/react/personal-profile"} aria-label="الملف الشخصي" className={headerIconClasses}><i data-lucide="user-round" className="w-4 h-4" aria-hidden="true"></i></a>
-      </div>
+      <Link to="/react/notifications" aria-label="الإشعارات" className={headerIconClasses}><i data-lucide="bell" className="h-4 w-4" aria-hidden="true"></i></Link>
+      <Link to="/react/personal-profile" aria-label="الملف الشخصي" className={headerIconClasses}><i data-lucide="user-round" className="h-4 w-4" aria-hidden="true"></i></Link>
     </div>
   );
 }
